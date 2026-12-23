@@ -4,6 +4,15 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 ## 2026-12-23
 
+### Carte de joueur
+
+- **Sauvegarde** : elle devient une image à garder dans ses photos. Le jeu la relit, même après un envoi par messagerie ou une capture d'écran. Elle remplace le fichier et la zone de texte, qui affichaient un contenu technique.
+- **Nouvel appareil** : l'écran de bienvenue propose de reprendre avec une carte, et retrouve aussi le prénom, le club et les réglages.
+- **Retour en arrière** : trois jours de jeu au lieu d'un.
+- **Alerte** quand l'appareil n'enregistre pas la progression.
+- **Textes** : plus aucun mot technique dans les écrans, crédits repliés.
+- **À savoir** : les anciens fichiers de sauvegarde ne sont plus relus. La progression déjà enregistrée sur l'appareil est conservée.
+
 ### Nuit de match
 
 - **Compétitions** : tableau de score avec le film du match, jauge d'élan, moments forts qui comptent double, choix "Tout ou rien", contre-attaques, temps additionnel, chocs contre les rivaux, but à la 90e, course au titre, questions en or et question bonus. Cinq nouveaux succès.

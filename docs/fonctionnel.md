@@ -36,7 +36,7 @@ Trois principes guident toutes les règles :
 | École | `ecole` | séance de révision, sept chapitres, jeux d'entraînement |
 | Album | `album` | les vignettes, avec recherche et filtres |
 | Vitrine | `vitrine` | "Mon palmarès" (trophées, succès) et "Ma progression" (courbe, réussite par jeu) |
-| Réglages | `reglages` | préférences, sauvegarde, remise à zéro |
+| Réglages | `reglages` | préférences, carte de joueur, retour en arrière, remise à zéro |
 | Partage | `partage` | défi entre copains, envoi du jeu, duel |
 | Règles et sources | `infos` | règles résumées, précisions, sources et licences |
 
@@ -363,13 +363,18 @@ L'époque s'applique aux jeux libres et au grand mélange. Les compétitions ont
 
 ## Sauvegarder, recharger, effacer
 
-- **Automatique** : la progression s'enregistre dans le navigateur après chaque question. Une copie de secours est faite une fois par jour. Si l'enregistrement principal devient illisible, elle prend le relais.
-- **Fichier** : "Sauvegarder ma progression" crée un fichier `carton-plein-sauvegarde-AAAA-MM-JJ.json`. Sur téléphone, le menu de partage s'ouvre. Un copier-coller de texte sert de solution de repli.
-- **Recharger** : les deux progressions sont fusionnées et le meilleur résultat est gardé. Une vieille sauvegarde n'efface donc rien.
-- **Rappel** : l'accueil propose de sauvegarder après 4 000 points gagnés depuis la dernière fois.
-- **Remise à zéro** : records, album, trophées et succès, statistiques, leçons de l'école, ou tout. Il faut confirmer, et un bouton permet d'annuler la dernière remise à zéro.
+- **Automatique** : la progression s'enregistre sur l'appareil après chaque réponse. Si l'appareil refuse de l'enregistrer, par exemple en navigation privée, un message le signale.
+- **Carte de joueur** : "Créer ma carte" dessine une image avec le prénom, le rang et les vignettes. Toute la progression est contenue dans son motif. Sur téléphone, le menu de partage permet de la ranger dans les photos ou de l'envoyer.
+- **Reprendre avec une carte** : il suffit de choisir l'image, dans les réglages ou sur l'écran de bienvenue d'un nouvel appareil. Le jeu montre ce qu'il a trouvé et demande l'accord avant de changer quoi que ce soit.
+- **Fusion** : la progression de la carte et celle de l'appareil sont réunies, et le meilleur résultat est gardé. Une vieille carte n'efface donc rien. Sur un appareil neuf, elle rend aussi le prénom, le club et les réglages.
+- **Revenir en arrière** : le jeu garde l'état du début des trois derniers jours de jeu. Le plus récent prend le relais tout seul si l'enregistrement est abîmé.
+- **Rappel** : l'accueil propose de refaire la carte après 4 000 points gagnés depuis la dernière.
+- **Remise à zéro** : records, album, trophées et succès, statistiques, leçons de l'école, ou tout. Il faut confirmer.
+- **Annuler** : un bouton annule le dernier changement, qu'il vienne d'une remise à zéro, d'un retour en arrière ou d'une carte.
 
-La sauvegarde contient la progression. Elle laisse de côté les réglages, le prénom et la compétition en cours.
+La carte accepte les images recompressées par une messagerie, réduites, ou une capture d'écran. Il lui faut l'image entière, droite et nette : la photo d'un écran prise avec un autre appareil n'est pas prévue. Elle contient les 120 derniers jours de l'historique, et laisse de côté la compétition en cours.
+
+Aucun écran du jeu n'affiche de contenu technique. Les crédits et les licences sont repliés en bas de "Règles et sources".
 
 ## Partager et offrir
 
@@ -392,7 +397,7 @@ Tout passe par le lien. Le prénom et le score y sont lisibles, et rien ne trans
 
 ## Limites connues
 
-- **La progression vit sur un appareil.** Changer de téléphone ou de navigateur demande un fichier de sauvegarde. Safari peut effacer les données d'un site après une semaine sans visite.
+- **La progression vit sur un appareil.** Changer de téléphone ou de navigateur demande une carte de joueur. Safari peut effacer les données d'un site après une semaine sans visite.
 - **Une question de compétition quittée est remplacée** par une autre à la reprise, sans pénalité.
 - **Une date de téléphone modifiée** change le défi du jour.
 - **Les époques anciennes sont moins fournies** que les années récentes, car les bases ouvertes couvrent mal les années 1970 et 1980.

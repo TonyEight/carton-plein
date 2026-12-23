@@ -10,6 +10,7 @@
 - [Les appuis et la navigation](#les-appuis-et-la-navigation)
 - [L'animation des gestes](#lanimation-des-gestes)
 - [La mémoire locale](#la-mémoire-locale)
+- [La carte de joueur](#la-carte-de-joueur)
 - [Les liens](#les-liens)
 - [Le hors réseau](#le-hors-réseau)
 - [Sécurité et vie privée](#sécurité-et-vie-privée)
@@ -123,7 +124,8 @@ FIN
 | Compétitions | `COMPS`, `commence`, `joue`, `enjeu`, `compte`, `affiche` |
 | Tirs au but | `eclair`, `tirs` |
 | Partie | `lance`, `question`, `tic`, `dessine`, `repond`, `fin`, `bilan` |
-| Partage et sauvegarde | `lienDefi`, `lisDefi`, `exporte`, `importe` |
+| Partage | `lienDefi`, `lisDefi`, `envoie` |
+| Sauvegarde et carte de joueur | `importe`, `range`, `deplie`, `motif`, `dessineCarte`, `litMotif`, `creeCarte`, `brancheReprise` |
 | Écrans | `accueil`, `ecole`, `vitrine`, `album`, `reglages`, `infos`, `partage`, rassemblés dans `VUES` |
 | Démarrage | écouteurs, garde contre le double appui, choix du premier écran |
 
@@ -268,29 +270,61 @@ Chaque geste de `gestes.json` décrit des positions clés entre 0 (début) et 1 
 | Clé du navigateur | Contenu |
 |---|---|
 | `carton-plein` | toute la mémoire |
-| `carton-plein-secours` | copie du jour : `{date, m}` |
-| `carton-plein-avant` | état avant la dernière remise à zéro : `{date, m}` |
+| `carton-plein-secours` | points de retour, trois au plus : `{points: [{date, m}]}` |
+| `carton-plein-avant` | état avant le dernier changement important : `{date, m}` |
 
-| Champ | Format | Sauvegardé dans le fichier |
+| Champ | Format | Dans la carte |
 |---|---|---|
-| `niv`, `vit`, `nb`, `ep`, `son`, `vib`, `anim`, `grand` | réglages | non |
-| `prenom`, `club`, `accueilli`, `duel`, `noms` | profil et duel | non |
+| `niv`, `vit`, `nb`, `ep`, `son`, `vib`, `anim`, `grand` | réglages | oui, repris sur un appareil neuf |
+| `prenom`, `club` | profil | oui, repris sur un appareil neuf |
+| `accueilli`, `duel`, `noms` | première visite faite, duel | non |
 | `album` | `{clé: 1 à revoir, 2 gagnée, 3 brillante}` | oui |
 | `rec` | `{jeu-niveau ou jeu-niveau-longueur: score}` | oui |
-| `jour` | `{date-niveau: score}` | oui |
+| `jour` | `{date-niveau: score}` | 120 derniers jours |
 | `tro` | `{compétition-niveau: victoires}` | oui |
 | `suc` | `{succès: 1}` | oui |
 | `xp`, `tab` | points de rang, record aux tirs au but | oui |
 | `stat` | `{jeu: [bonnes, total]}` | oui |
-| `hist` | `{date: [points, bonnes, total]}`, 400 jours au plus | oui |
+| `hist` | `{date: [points, bonnes, total]}`, 400 jours au plus | 120 derniers jours |
 | `eco` | `{exercice: [palier de 0 à 5, date de révision]}` | oui |
 | `coupe` | compétition en cours | non |
 | `vus` | sujets récents par jeu | non |
-| `xpc`, `copie` | points et date de la dernière sauvegarde en fichier | non |
+| `xpc`, `copie` | points et date de la dernière carte | non |
 
-`remplit` contrôle chaque champ relu et remplace une valeur invalide par la valeur de `BASE`. `importe` contrôle chaque ligne d'un fichier rechargé, ignore ce qui est inconnu et garde le meilleur des deux résultats.
+`remplit` contrôle chaque champ relu et remplace une valeur invalide par la valeur de `BASE`. `importe` contrôle chaque valeur lue dans une carte, ignore ce qui est inconnu et garde le meilleur des deux résultats.
 
-Si le navigateur refuse l'enregistrement, le jeu continue avec une mémoire limitée à la visite.
+`points` relit les points de retour, y compris l'ancien format à une seule copie. Un point est créé au premier lancement de chaque jour. Si la place manque, seul le plus récent est gardé.
+
+Si le navigateur refuse l'enregistrement, le jeu continue avec une mémoire limitée à la visite et `garde` affiche une alerte. Quand le jeu est ouvert deux fois, l'écran au repos reprend la progression enregistrée par l'autre.
+
+## La carte de joueur
+
+La sauvegarde est une image, choisie pour trois raisons : tout le monde sait la garder et l'envoyer, le menu de partage des téléphones l'accepte, et elle ne montre rien de technique.
+
+```mermaid
+flowchart LR
+  M[Progression] --> R[range<br>suite d'octets]
+  R --> C[motif<br>code correcteur et cases]
+  C --> D[dessineCarte<br>image]
+  D --> V{creeCarte<br>se relit ?}
+  V -- oui --> P[Proposée]
+  I[Image choisie] --> L[litMotif<br>repères, cases, réparation]
+  L --> O[deplie]
+  O --> F[importe<br>contrôle et fusion]
+```
+
+| Étape | Fonctionnement |
+|---|---|
+| Contenu | `range` écrit la version, la date, le profil, puis chaque liste. Un élément est désigné par une empreinte de 20 bits de sa clé (`cleH`), et les empreintes triées sont codées par écarts. Une carte reste donc lisible quand le jeu gagne du contenu, et ce qui a disparu est ignoré |
+| Taille | environ 40 octets pour une partie neuve, 1,9 Ko pour un quart du jeu, 6 Ko pour un jeu fini |
+| Protection | longueur, somme de contrôle de 32 bits, puis un code de Reed-Solomon par bloc de 255 octets au plus : 64 octets de secours, donc 32 octets faux réparables par bloc. Les blocs sont entrelacés |
+| Dessin | un carré de 72 à 288 cases de côté (`TAILLES`), le plus petit possible, avec un repère rond dans chaque coin |
+| Lecture | `litMotif` cherche les quatre repères, en déduit la position des cases, puis essaie chaque taille. L'image peut être réduite, recadrée autour du motif ou entourée d'autre chose |
+| Contrôle | `creeCarte` relit chaque carte avant de la proposer |
+
+**Changer le format** : augmenter le numéro de version écrit par `range`, et garder la lecture de l'ancien dans `deplie`. Un test vérifie que deux éléments n'ont pas la même empreinte. S'il échoue après un ajout, il faut une nouvelle version avec un autre préfixe dans `cleH`.
+
+La carte n'est pas chiffrée : une personne qui connaît le code du jeu peut y lire le prénom et les scores.
 
 ## Les liens
 
@@ -311,7 +345,7 @@ L'adresse partagée est `ADR`. Si le dépôt ou le compte change, il faut modifi
 
 - **Aucune donnée envoyée** : ni mesure d'audience, ni compte, ni cookie. L'hébergeur de la page voit une visite, comme pour tout site.
 - **Textes venus de l'extérieur** : les prénoms et les noms passent par `propre`, puis par `E` avant d'entrer dans la page.
-- **Fichiers rechargés** : 2 Mo au plus, valeurs contrôlées une par une.
+- **Cartes relues** : contenu contrôlé valeur par valeur, et rien ne change sans l'accord de la personne. Une image sans motif valide est refusée.
 - **Scores** : ils sont modifiables par une personne qui sait le faire, dans son navigateur ou dans un lien. C'est sans conséquence pour un jeu entre amis.
 - **Prénom d'un enfant** : il reste sur l'appareil, et dans les liens que la personne envoie elle-même. Ce dépôt n'en contient aucun.
 

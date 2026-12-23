@@ -22,7 +22,7 @@ Les tests lisent `index.html` : reconstruire le jeu avant de les lancer. Chaque 
 | `boutons.js` | chaque bouton de chaque écran réagit, reste visible et mesure au moins 44 pixels ; la bonne réponse est prise en compte dans tous les jeux à choix, même avec une horloge décalée ; un double appui ne déclenche rien sur l'écran suivant ; clavier, retour du téléphone, fiche de l'album |
 | `competitions.js` | des compétitions entières, aux trois niveaux et à trois taux de réussite ; chaque but, point et bonus est recalculé ; aucune partie ne reste bloquée |
 | `questions.js` | des milliers de questions tirées ; réponse présente une seule fois, aucune réponse visible dans les indices, vignette existante ; situations créées par le jeu sans ambiguïté ; aucune requête réseau |
-| `parcours.js` | cadeau, jeu sans réseau, défi entre copains (mêmes questions des deux côtés), sauvegarde et recharge, fichier invalide, remise à zéro et annulation, reprise d'une compétition |
+| `parcours.js` | cadeau, jeu sans réseau, défi entre copains (mêmes questions des deux côtés), carte de joueur créée puis relue après recompression, réduction et capture d'écran, points de retour, mémoire abîmée ou refusée, remise à zéro et annulation, absence de mot technique à l'écran, reprise d'une compétition |
 | `affichage.js` | 33 écrans à quatre largeurs, dont une en grand texte ; aucun débordement ; règles d'accessibilité automatiques |
 | `documentation.js` | chaque jeu, compétition, succès, réglage, chapitre, rang, écran et fichier est cité dans la documentation ; les liens internes existent |
 | `outils.js` | fonctions communes. Il ouvre une copie temporaire du jeu dont les fonctions internes sont accessibles |
@@ -31,7 +31,8 @@ Les tests lisent `index.html` : reconstruire le jeu avant de les lancer. Chaque 
 
 - Une partie et une compétition sur un vrai iPhone et un vrai téléphone Android.
 - Le son et les vibrations.
-- L'envoi d'un défi et d'une sauvegarde par le menu de partage du téléphone.
+- L'envoi d'un défi par le menu de partage du téléphone.
+- Une carte de joueur : l'enregistrer dans les photos, l'envoyer par messagerie, puis la reprendre sur un autre téléphone.
 - L'ouverture sans réseau, après une première visite en ligne.
 - La lecture des nouveaux contenus par une personne qui connaît le football.
 

@@ -1,8 +1,8 @@
-// Parcours complets : cadeau, hors reseau, defi entre copains, sauvegarde, remise a zero, reprise d'une competition
-const fs = require('fs'), http = require('http'), path = require('path');
+// Parcours complets : cadeau, hors reseau, defi entre copains, carte de joueur, retour en arriere, reprise d'une competition
+const fs = require('fs'), os = require('os'), http = require('http'), path = require('path');
 const { chromium, devices } = require('playwright');
 const { ouvre, bilan } = require('./outils');
-const racine = path.join(__dirname, '..'), pause = (p, t = 560) => p.waitForTimeout(t);
+const racine = path.join(__dirname, '..'), lis = f => fs.readFileSync(path.join(racine, f), 'utf8'), pause = (p, t = 560) => p.waitForTimeout(t);
 
 async function horsReseau(dit) {
   const type = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.png': 'image/png' };
@@ -20,14 +20,61 @@ async function horsReseau(dit) {
 async function progression(dit) {
   const { nav, onglet, erreurs } = await ouvre();
   const p = await onglet({ xp: 700, album: { 'j:Pelé': 3 }, tro: { 'cm-pro': 2 }, suc: { but: 1 } });
-  const texte = await p.evaluate(() => T.exporte()); await p.evaluate(() => T.reglages()); await pause(p);
+  const objet = () => p.evaluate(() => T.deplie(T.range(T.M, T.clesAlbum()), T.clesAlbum())), texte = await objet(); await p.evaluate(() => T.reglages()); await pause(p);
   await p.click('[data-zero=tout]'); await pause(p); await p.click('[data-zero=tout]'); await pause(p);
   dit(await p.evaluate(() => T.M.xp === 0 && !Object.keys(T.M.album).length), 'tout effacer efface');
   await p.click('#annule'); await pause(p); dit(await p.evaluate(() => T.M.xp === 700 && T.M.album['j:Pelé'] === 3), 'annuler retablit');
   const b = await onglet({ xp: 900, album: { 'j:Pelé': 1, 'j:Zico': 2 } });
   dit(await b.evaluate(t => { T.importe(t, T.clesAlbum()); return T.M.xp === 900 && T.M.album['j:Pelé'] === 3 && T.M.album['j:Zico'] === 2 && T.M.tro['cm-pro'] === 2; }, texte), 'la recharge garde le meilleur des deux');
-  dit(await b.evaluate(() => { const a = JSON.stringify(T.M); return !T.importe('{"jeu":"autre"}', T.clesAlbum()).ok && T.importe('{"jeu":"carton-plein","xp":-5,"tro":{"x-y":9},"album":{"faux":3},"suc":{"zz":1}}', T.clesAlbum()).ok && a === JSON.stringify(T.M); }), 'un fichier invalide ne change rien');
+  dit(await b.evaluate(() => { const a = JSON.stringify(T.M); return !T.importe({ jeu: 'autre' }, T.clesAlbum()).ok && T.importe({ jeu: 'carton-plein', xp: -5, tro: { 'x-y': 9 }, album: { faux: 3 }, suc: { zz: 1 } }, T.clesAlbum()).ok && a === JSON.stringify(T.M); }), 'une progression invalide ne change rien');
   await nav.close(); erreurs.forEach(e => dit(false, e));
+}
+/* la carte de joueur : dessin, relecture apres recompression, reduction ou capture d'ecran, puis reprise sur un autre appareil */
+async function carte(dit) {
+  const { nav, onglet, erreurs } = await ouvre(), dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'carte-'));
+  const a = await onglet({ prenom: 'Zoé', club: 'Lens', niv: 'pro', xp: 5200, tab: 9, anim: false, grand: true });
+  dit(await a.evaluate(() => Object.values(T.listeC(T.clesAlbum())).concat([T.D.clubs.map(c => c.n)]).every(l => new Set(l.map(T.cleH)).size === l.length)), 'deux elements ont la meme empreinte');
+  for (const [part, reduite] of [[0.2, 0.5], [1, 0.68]]) {
+    const r = await a.evaluate(async ([part, reduite]) => {
+      const cles = T.clesAlbum(), L = T.listeC(cles), M = T.M, tri = o => JSON.stringify(Object.entries(o).sort((x, y) => x[0] < y[0] ? -1 : 1)), pris = l => l.filter((_, i) => i % 100 < part * 100), jour = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+      pris(L.album).forEach((k, i) => M.album[k] = 1 + i % 3); pris(L.eco).forEach((k, i) => M.eco[k] = [i % 6, jour(-1 - i % 35)]); pris(L.suc).forEach(k => M.suc[k] = 1); pris(L.tro).forEach((k, i) => M.tro[k] = 1 + i); pris(L.rec).forEach((k, i) => M.rec[k] = i * 37); pris(L.stat).forEach((k, i) => M.stat[k] = [i, 40 + i]);
+      for (let i = 1; i < 110 * part; i++) { M.hist[jour(i)] = [i * 9, i % 20, 20]; M.jour[jour(i) + '-pro'] = i * 5; }
+      const c = await T.creeCarte(); if (!c) return ['carte non creee']; window.U = c.url; const im = new Image(); im.src = c.url; await im.decode(); const pb = [];
+      const essai = async (nom, W, H, x, y, l, q) => { const k = document.createElement('canvas'); k.width = W; k.height = H; const g = k.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(im, x, y, l, l * im.height / im.width); const d = await T.litImage(await new Promise(o => k.toBlob(o, 'image/jpeg', q)), cles); if (!d) return pb.push(nom + ' : illisible'); for (const z of T.PROG) if (typeof M[z] === 'object' ? tri(M[z]) !== tri(d[z]) : M[z] !== d[z]) pb.push(nom + ' : ' + z); if (d.prenom !== M.prenom || d.club !== M.club || d.niv !== 'pro' || d.grand !== true) pb.push(nom + ' : profil'); };
+      await essai('recompressee', 1200, 1880, 0, 0, 1200, 0.6); await essai('reduite', Math.round(1200 * reduite), Math.round(1880 * reduite), 0, 0, 1200 * reduite, 0.75); await essai('capture d\'ecran', 1080, 2340, 56.5, 180.3, 968, 0.92); return pb;
+    }, [part, reduite]);
+    dit(!r.length, `carte remplie a ${part * 100} % : ${r.join(', ')}`);
+  }
+  const f = path.join(dossier, 'carte.png'), g = path.join(dossier, 'autre.png'); fs.writeFileSync(f, Buffer.from((await a.evaluate(() => U)).split(',')[1], 'base64')); fs.copyFileSync(path.join(racine, 'icone.png'), g);
+  await a.evaluate(() => T.reglages()); await pause(a); await a.click('#sauve'); await a.waitForSelector('#garder'); dit(await a.evaluate(() => !!T.M.copie), 'la date de la carte est retenue');
+  const [t] = await Promise.all([a.waitForEvent('download'), a.click('#garder')]); dit(/^Carton plein, ma carte du \d\d-\d\d-\d{4}\.png$/.test(t.suggestedFilename()), 'nom de l\'image : ' + t.suggestedFilename());
+  const b = await onglet({ accueilli: false }); await pause(b); await b.setInputFiles('#fichier', g); await b.waitForFunction(() => /ne reconnais pas/.test(document.querySelector('#etat').textContent)); dit(await b.evaluate(() => T.M.xp === 0), 'une autre image ne change rien');
+  await b.setInputFiles('#fichier', f); await b.waitForSelector('#oui'); dit(await b.evaluate(() => T.M.xp === 0), 'rien ne change avant l\'accord'); await pause(b); await b.click('#oui'); await pause(b);
+  dit(await b.evaluate(() => T.M.xp === 5200 && T.M.prenom === 'Zoé' && T.M.club === 'Lens' && T.M.niv === 'pro' && Object.keys(T.M.album).length === T.clesAlbum().size && !!document.querySelector('.hero')), 'la progression et le profil sont repris');
+  await nav.close(); fs.rmSync(dossier, { recursive: true }); erreurs.forEach(e => dit(false, e));
+}
+/* points de retour : ancien format relu, trois jours gardes, reprise si la memoire principale est abimee, alerte si rien ne s'enregistre */
+async function retour(dit) {
+  const { nav, onglet, erreurs } = await ouvre(), jours = p => p.evaluate(() => T.points().map(x => x.date + ':' + x.m.xp).join());
+  const pose = async (principal, points) => { const p = await onglet(); await p.addInitScript(([a, b]) => { if (sessionStorage.fait) return; sessionStorage.fait = 1; localStorage.setItem('carton-plein', a); localStorage.setItem('carton-plein-secours', JSON.stringify(b)); }, [principal, points]); await p.reload(); return p; };
+  const m = xp => ({ accueilli: true, xp, album: {} }), a = await pose(JSON.stringify(m(500)), { date: '2026-01-05', m: m(400) });
+  dit(/^\d{4}-\d\d-\d\d:500,2026-01-05:400$/.test(await jours(a)), 'l\'ancienne copie devient un point de retour');
+  await a.evaluate(() => T.reglages()); await pause(a); await a.click('[data-point="1"]'); await pause(a); await a.click('[data-point="1"]'); await pause(a); dit(await a.evaluate(() => T.M.xp === 400), 'le retour en arriere fonctionne'); await a.click('#annule'); await pause(a); dit(await a.evaluate(() => T.M.xp === 500), 'le retour s\'annule');
+  const b = await pose(JSON.stringify(m(900)), { points: [4, 3, 2].map(n => ({ date: `2026-01-0${n}`, m: m(n) })) }); dit(/:900,2026-01-04:4,2026-01-03:3$/.test(await jours(b)), 'trois points au plus');
+  const c = await pose('{abime', { points: [{ date: '2026-01-04', m: m(777) }] }); dit(await c.evaluate(() => T.M.xp === 777), 'la progression abimee est retrouvee');
+  const d = await onglet(); await d.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('plein'); }; T.lance('mix'); T.fin(true); }); await pause(d, 200); dit(/ne garde pas ta progression/.test(await d.evaluate(() => document.body.innerText)), 'une alerte previent si rien ne s\'enregistre');
+  const e = await onglet({ xp: 10 }), f = await e.context().newPage(); await f.goto(e.url()); await f.evaluate(() => { const m = JSON.parse(localStorage.getItem('carton-plein')); m.xp = 60; localStorage.setItem('carton-plein', JSON.stringify(m)); }); await pause(e, 200); dit(await e.evaluate(() => T.M.xp === 60), 'le jeu ouvert deux fois reste d\'accord');
+  await nav.close(); erreurs.forEach(e => dit(false, e));
+}
+/* aucun mot de technicien ni contenu brut a l'ecran, textes caches compris */
+async function mots(dit) {
+  const { nav, onglet } = await ouvre(), p = await onglet({ prenom: 'Test', xp: 9000, copie: '2026-01-01' }), n = await onglet({ accueilli: false });
+  const lit = () => { const z = document.querySelector('#app').cloneNode(true); z.querySelectorAll('details').forEach(d => d.remove()); return z.textContent + [...z.querySelectorAll('*')].flatMap(e => ['aria-label', 'placeholder', 'title', 'alt', 'value'].map(a => e.getAttribute(a) || '')).join(' ') + [...document.querySelectorAll('#app textarea')].map(t => t.value).join(' '); };
+  const interdits = /json|\{"|"\}|\[object|undefined|\bNaN\b|\bnull\b|navigateur|serveur|fichier|\bcache\b|\bdonnées\b|\bstockage\b|\bURL\b|html|javascript|github|t[ée]l[ée]charg|\bcode source\b/i, voit = (t, ou) => { const m = t.match(interdits); dit(!m, `mot technique (${ou}) : ${m && t.slice(Math.max(0, m.index - 30), m.index + 40)}`); };
+  voit(await n.evaluate(lit), 'bienvenue');
+  for (const v of ['accueil', 'ecole', 'album', 'vitrine', 'reglages', 'partage', 'infos']) { await p.evaluate(v => T[v](), v); voit(await p.evaluate(lit), v); }
+  await p.evaluate(() => T.reglages()); await pause(p); await p.click('#sauve'); await p.waitForSelector('#garder'); voit(await p.evaluate(lit), 'carte creee');
+  voit(lis('index.html').match(/<noscript>([^]*?)<\/noscript>/)[1].replace(/<[^>]+>/g, ''), 'jeu bloque'); await nav.close();
 }
 async function defi(dit) {
   const { nav, onglet, erreurs } = await ouvre(), liens = [];
@@ -54,7 +101,7 @@ async function reprise(dit) {
   await nav.close(); erreurs.forEach(e => dit(false, e));
 }
 (async () => {
-  await Promise.all([['cadeau et hors reseau', horsReseau], ['sauvegarde et remise a zero', progression], ['defi entre copains', defi], ['reprise d\'une competition', reprise]].map(async ([nom, f]) => {
+  await Promise.all([['cadeau et hors reseau', horsReseau], ['remise a zero et fusion', progression], ['carte de joueur', carte], ['points de retour', retour], ['mots techniques', mots], ['defi entre copains', defi], ['reprise d\'une competition', reprise]].map(async ([nom, f]) => {
     const pb = []; let n = 0; try { await f((ok, t) => { n++; if (!ok) pb.push(t); }); } catch (e) { pb.push('interrompu : ' + e.message.slice(0, 300)); } bilan(nom, pb, n + ' controles');
   }));
   process.exit(process.exitCode || 0);
