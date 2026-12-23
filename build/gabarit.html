@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carton plein, le quiz foot</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*POLICES*/
+:root{color-scheme:light;--bleu:#1a3fc4;--nuit:#0f2478;--jaune:#ffde3b;--encre:#10183a;--rouge:#dd2c2f;--vert:#1f8f4e;--gris:#5a6283;--filet:#d5daec;--pale:#eef1fb}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bleu);color:var(--encre);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px;box-shadow:0 0 0 3px var(--encre)}
+#app{max-width:1080px;margin:auto;padding:18px max(16px,2.5vw) 48px;min-height:100%}
+.haut{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;color:#fff;margin-bottom:18px}
+.haut .logo{font-size:26px;background:none;color:#fff;padding:0 4px 0 0;margin-right:auto}
+.lien{background:none;color:#fff;text-decoration:underline;text-underline-offset:4px;padding:0 6px}
+.hero{color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center;margin:6px 0 26px}
+.hero h1{font-size:clamp(44px,8vw,76px)}
+.hero p{font-size:19px;max-width:34em;margin:.6em 0 1.1em}
+.corde{width:100%;height:auto;display:block}
+.btn{background:var(--jaune);color:var(--encre);font-weight:600;padding:10px 20px;border-radius:8px}
+.btn:hover{background:#fff}.carte .btn:not(.sec):hover{background:#f2c900}
+.btn.sec{background:#fff;border:2px solid var(--encre)}.btn.sec:hover{background:var(--pale)}
+.rang{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.modes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.modes button{grid-column:span 2;background:#fff;border-radius:10px;padding:0 0 14px;text-align:left;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.modes button:nth-child(n+4){grid-column:span 3}
+.modes button:hover{transform:translateY(-3px)}
+.modes svg{width:100%;height:120px;display:block}
+.modes h2{font-size:27px;padding:12px 16px 2px}
+.modes span{padding:0 16px;color:var(--gris);line-height:1.35}
+.regl{background:var(--nuit);color:#fff;border-radius:10px;padding:16px 18px;margin:18px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px 24px}
+.regl b{display:block;margin-bottom:6px;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:transparent;border:1.5px solid #8ea1ea;border-radius:7px;padding:4px 12px;color:#fff}
+.seg button[aria-pressed=true]{background:var(--jaune);border-color:var(--jaune);color:var(--encre);font-weight:600}
+.regl small{display:block;margin-top:6px;color:#cfd8ff;font-size:14.5px}
+.regl input{background:#fff;color:var(--encre);border:0;border-radius:7px;padding:8px 10px;width:100%;font-size:16px;margin-top:6px}
+.carte{background:#fff;border-radius:12px;padding:clamp(16px,3vw,28px)}
+.tete{display:flex;gap:16px;align-items:flex-end;justify-content:space-between}
+.tete h2{font-size:clamp(28px,5vw,40px)}
+.tete p{margin:2px 0 0;color:var(--gris)}
+.pts{text-align:right;flex:none}.pts b{font:700 54px/0.9 'Barlow Condensed',Impact,sans-serif;font-variant-numeric:tabular-nums;display:block}
+.pts span{font-size:14.5px;color:var(--gris)}
+.tete{margin-bottom:14px}.jauge{height:12px;background:var(--pale);border-radius:6px;margin:0 0 20px;position:relative;overflow:hidden}
+.jauge i{position:absolute;inset:0;background:var(--vert);transform-origin:left;border-radius:6px}
+.jauge.tard i{background:var(--rouge)}
+.jauge u{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+.clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.clubs li{border:2px solid var(--filet);border-radius:9px;padding:8px 6px 10px;text-align:center;line-height:1.2}
+.clubs svg{width:62px;height:58px;display:block;margin:0 auto 6px}
+.clubs b{font-weight:600;display:block;overflow-wrap:anywhere}
+.clubs small{color:var(--gris);font-size:14px;display:block;margin-top:2px}
+.clubs li.cache{border-style:dashed;color:#8b93b5}
+.neuf{animation:pose .28s ease-out}
+@keyframes pose{from{transform:scale(.86) rotate(-3deg);opacity:.2}}
+.ind{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ind li{padding:10px 14px;background:var(--pale);border-radius:8px}
+.ind li b{font-weight:600}
+.ind li.cache{color:#6d759a;background:none;border:2px dashed var(--filet);padding:8px 14px}
+.ind .an{display:inline-block;background:var(--encre);color:#fff;border-radius:4px;padding:0 7px;margin:2px 3px 2px 0;font-size:15px;font-variant-numeric:tabular-nums}
+.duo{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start}
+.duo.onze{grid-template-columns:minmax(0,430px) minmax(0,1fr)}
+.pitch{width:100%;height:auto;display:block;border-radius:10px}
+.score{background:var(--encre);color:#fff;border-radius:10px;padding:16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin-bottom:12px}
+.score b{font:700 25px/1.1 'Barlow Condensed',Impact,sans-serif}
+.score .n{font:700 46px/1 'Barlow Condensed',Impact,sans-serif;color:var(--jaune);white-space:nowrap;font-variant-numeric:tabular-nums}
+.act{margin-top:20px;border-top:2px solid var(--filet);padding-top:18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{background:#fff;border:2px solid var(--encre);border-radius:9px;padding:10px 14px;text-align:left;font-weight:600;line-height:1.25}
+.opts button:hover:not(:disabled){background:var(--jaune)}
+.opts button:disabled{border-color:var(--filet);color:#8b93b5;text-decoration:line-through;cursor:default}
+.saisie{position:relative}
+.saisie input{width:100%;border:2px solid var(--encre);border-radius:9px;padding:12px 14px;font-size:18px;background:#fff}
+.sugg{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.sugg button{width:100%;text-align:left;background:var(--pale);border-radius:7px;padding:8px 14px}
+.sugg button:hover,.sugg li:first-child button{background:var(--jaune)}
+.bas{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.msg{min-height:1.5em;margin:10px 0 0;font-weight:600;color:var(--rouge)}
+.verdict{border-radius:10px;padding:18px 20px;margin-top:20px;background:var(--jaune)}
+.verdict.non{background:#ffd9d5}
+.verdict h3{font-size:34px}
+.verdict p{margin:6px 0}
+.verdict .btn{background:var(--encre);color:#fff;margin-top:8px}
+.verdict .btn:hover{background:var(--bleu)}
+.frise{list-style:none;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px}
+.frise li{background:#fff;border-radius:6px;padding:4px 10px;font-size:15.5px}
+.album .frise li{background:var(--pale)}.frise small{color:var(--gris);font-size:14px}
+table{border-collapse:collapse;width:100%;margin:16px 0}
+td{padding:9px 6px;border-bottom:1px solid var(--filet);vertical-align:top}td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:16px}
+.album article{border:2px solid var(--filet);border-radius:9px;padding:12px 14px}
+.album h3{font-size:23px}.album p{margin:4px 0;font-size:15.5px;line-height:1.4}
+.fil{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:14px}
+.fil input,.fil select{border:2px solid var(--encre);border-radius:8px;padding:8px 12px;background:#fff;font-size:16px;min-height:44px;width:100%}
+.prose{max-width:68ch}.prose h3{font-size:24px;margin:20px 0 4px}.prose p,.prose li{margin:6px 0}
+a{color:var(--bleu)}
+.duel{display:flex;gap:10px;margin-bottom:12px}.duel span{flex:1;background:var(--nuit);color:#fff;border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;gap:8px}
+.duel span.on{background:var(--jaune);color:var(--encre);font-weight:600}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr);gap:10px}.corde{order:-1}.duo,.duo.onze{grid-template-columns:minmax(0,1fr)}.duo:not(.onze) .pitch{max-width:230px;margin:auto}
+.modes{grid-template-columns:minmax(0,1fr)}.modes button,.modes button:nth-child(n+4){grid-column:auto;display:grid;grid-template-columns:110px 1fr;grid-template-rows:auto 1fr;padding:0}.modes svg{height:100%;min-height:96px;grid-row:1/3}.modes span{padding-bottom:12px}
+.clubs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pts b{font-size:44px}}
+@media(max-width:440px){.opts{grid-template-columns:minmax(0,1fr)}.fil{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"><h1 style="color:#fff">Carton plein</h1><noscript><p style="color:#fff">Ce jeu a besoin de JavaScript. Sur iPhone ou iPad, l'aperçu de fichiers le bloque : ouvre le jeu depuis un ordinateur ou depuis une adresse web.</p></noscript></main>
+<script id="donnees" type="application/json">"__DONNEES__"</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('donnees').textContent),app=document.getElementById('app'),$=s=>app.querySelector(s);
+const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ø/g,'o').replace(/ł/g,'l').replace(/ı/g,'i').replace(/đ/g,'d').replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,' ').trim();
+const POSTE={G:'gardien',D:'défenseur',M:'milieu',A:'attaquant'};
+/* ---------- memoire locale, avec repli si le navigateur la refuse ---------- */
+const CLE='carton-plein',BASE={niv:'espoir',chrono:true,ep:'tout',duel:false,noms:['Joueur 1','Joueur 2'],rec:{},jour:{},vus:{},album:{}};
+let M=structuredClone(BASE);try{M=Object.assign(M,JSON.parse(localStorage.getItem(CLE)||'{}'))}catch(e){}
+const garde=()=>{try{localStorage.setItem(CLE,JSON.stringify(M))}catch(e){}};
+/* ---------- hasard, avec graine pour le defi du jour ---------- */
+let R=Math.random;
+const graine=t=>{let a=2166136261;for(const c of t)a=Math.imul(a^c.charCodeAt(0),16777619);return()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}};
+const pioche=a=>a[Math.floor(R()*a.length)],melange=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const jourISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+/* ---------- niveaux et epoques ---------- */
+const NIV={espoir:{n:'Espoir',t:1,s:13,essais:2,x:1,d:'4 réponses proposées, sujets les plus connus'},pro:{n:'Pro',t:2,s:11,essais:3,x:1.5,d:'Réponse à écrire, points x 1,5'},legende:{n:'Légende',t:3,s:9,essais:3,x:2,d:'Réponse à écrire, tous les sujets, points x 2'}};
+const EP={tout:['Toutes',0,9999],a:['1970-1989',0,1989],b:['1990-2009',1990,2009],c:['Depuis 2010',2010,9999]};
+const anJ=j=>(j.a?j.a+27:j.c[0][1]+7);
+const dans=y=>y>=EP[M.ep][1]&&y<=EP[M.ep][2];
+D.joueurs.forEach((j,i)=>j.i=i);
+const per=c=>c[1]+(c[2]===0?' à aujourd\'hui':c[2]!==c[1]?'-'+c[2]:'');
+const ord=n=>n===1?'1er':n+'e';
+const ans=l=>[...l].sort((a,b)=>a-b).map(y=>`<span class="an">${y}</span>`).join('');
+const pl=(n,s,p)=>n+' '+(n>1?p||s+'s':s);
+/* ---------- dessins ---------- */
+const maillot=(a,b,x='')=>`<svg viewBox="0 0 62 58" aria-hidden="true"><path d="M20 5 4 14l6 14 8-4v29h26V24l8 4 6-14L42 5c-3 5-19 5-22 0z" fill="${a}" stroke="#10183a" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 5c3 5 19 5 22 0l4 2.300c-4 8-26 8-30 0z" fill="${b}"/><path d="M4 14l6 14 4-2L8 11.700zM58 14l-6 14-4-2 6-14.300z" fill="${b}"/>${x}</svg>`;
+const maiClub=c=>{const k=D.coul[c];return k?maillot(k[0],k[1]):maillot('#c9d0e8','#8b96c0')};
+const mystere=maillot('#f3f5fc','#d5daec','<text x="31" y="42" text-anchor="middle" font-family="Barlow Condensed,Impact" font-weight="700" font-size="24" fill="#8b93b5">?</text>');
+const fond=(w,h)=>{let s=`<rect width="${w}" height="${h}" fill="#2a9a55"/>`;for(let i=0;i<h;i+=h/5)s+=`<rect y="${i}" width="${w}" height="${h/10}" fill="#258c4d"/>`;const m=w/2;return s+`<g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2"><rect x="8" y="8" width="${w-16}" height="${h-16}"/><path d="M8 ${h/2}h${w-16}"/><circle cx="${m}" cy="${h/2}" r="${w*.13}"/><rect x="${m-w*.24}" y="8" width="${w*.48}" height="${h*.13}"/><rect x="${m-w*.24}" y="${h*.87-8}" width="${w*.48}" height="${h*.13}"/></g>`};
+/* place les joueurs ligne par ligne, du gardien (bas) vers l'attaque (haut) */
+const place=(li,w,h)=>{const o=[],k=li.length;li.forEach((n,l)=>{const y=h*.80-(k>1?l*(h*.66/(k-1)):0);for(let i=0;i<n;i++){const e=n===1?0:n===2?w*.3:n===3?w*.32:w*.74/(n-1);const x=w/2+(i-(n-1)/2)*e;const c=Math.abs(i-(n-1)/2)/((n-1)/2||1);o.push([x,y-(n>3?c*h*.025:0),l])}});return o};
+const schema=(s,vis)=>{const li=s.split('-').map(Number),w=260,h=350;let t=fond(w,h)+`<circle cx="130" cy="326" r="11" fill="#ffde3b" stroke="#10183a" stroke-width="2"/>`;for(const[x,y,l]of place(li,w,h))if(l<vis)t+=`<circle cx="${x}" cy="${y}" r="13" fill="#fff" stroke="#10183a" stroke-width="2.500"/>`;return`<svg class="pitch" viewBox="0 0 ${w} ${h}" role="img" aria-label="Terrain vu du ciel, attaque vers le haut">${t}</svg>`};
+const terrain11=(j,cache,vu)=>{const w=430,h=520,li=['D','M','A'].map(p=>j.filter(x=>x[2]===p));const rangs=[];li.forEach(l=>{if(l.length>5){const m=Math.ceil(l.length/2);rangs.push(l.slice(0,m),l.slice(m))}else if(l.length)rangs.push(l)});const po=place(rangs.map(l=>l.length),w,h*.96),pl=rangs.flat();const un=(p,x,y)=>{const c=p===cache&&!vu,nom=p[0].split(' ');let court=nom.length>1?nom.slice(nom.length>2&&/^(van|de|di|da|del|der|el|mac|dos)$/i.test(nom[nom.length-2])?-2:-1).join(' '):p[0];if(court.length>11)court=court.split(' ').pop();return`<circle cx="${x}" cy="${y}" r="17" fill="${c?'#ffde3b':p===cache?'#ffde3b':'#fff'}" stroke="#10183a" stroke-width="2.500"/><text x="${x}" y="${y+7}" text-anchor="middle" font-family="Barlow Condensed,Impact" font-weight="700" font-size="20" fill="#10183a">${c?'?':p[1]||''}</text><text x="${x}" y="${y+33}" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="600" font-size="14.500" fill="#fff" stroke="#145c31" stroke-width="3.500" paint-order="stroke">${c?'Qui est-ce ?':E(court)}</text>`};let t=fond(w,h)+un(j.find(x=>x[2]==='G'),w/2,h*.905);pl.forEach((p,i)=>t+=un(p,po[i][0],po[i][1]*.98));return`<svg class="pitch" viewBox="0 0 ${w} ${h}" role="img" aria-label="Onze de départ">${t}</svg>`};
+/* ---------- fiches ---------- */
+const ficheJ=j=>{const o=[];if(j.b)o.push(j.b[1]===1?`Ballon d'Or ${j.b[2]}.`:`Meilleur classement au Ballon d'Or : ${ord(j.b[1])} en ${j.b[2]}.`);if(j.m){const g=j.m[1]+j.m[2];if(j.m[0].length)o.push(`Dans les listes de Coupe du monde en ${j.m[0].join(', ')}${j.m[2]?', buteur aussi en 2026':''}.`);if(g)o.push(`${pl(g,'but')} en Coupe du monde.`)}
+return`<p>${E(j.p)}, ${POSTE[j.o]}${j.a?', génération '+j.a:''}.</p><ol class="frise">${j.c.map(c=>`<li>${E(c[0])} <small>${per(c)}${c[3]?', prêt':''}</small></li>`).join('')}</ol>${o.length?`<p>${E(o.join(' '))}</p>`:''}`};
+const LIGNES=[['c4','Ligue Conférence'],['cf','Coupe de France'],['c2','Coupe des vainqueurs de coupe (C2)'],['c3','Coupe de l\'UEFA ou Ligue Europa (C3)'],['l','Championnat national'],['c1','Ligue des champions ou Coupe des clubs champions (C1)']];
+const LS=[['d','Demi-finaliste de la Coupe du monde (3e ou 4e)'],['f','Finaliste battu en Coupe du monde'],['af','Coupe d\'Afrique des nations'],['ca','Copa América'],['eu','Championnat d\'Europe'],['w','Champion du monde']];
+const lig=(c,L)=>L.filter(l=>c[l[0]]).map(l=>`<b>${l[1]}</b> ${ans(c[l[0]])}`);
+const ficheC=c=>c.z?`<p>${E(c.z)}, maillot ${E(c.co)}.${c.bt?` Meilleur buteur en Coupe du monde depuis 1970 : ${E(c.bt[0])}, ${pl(c.bt[1],'but')}.`:''}</p>`+lig(c,LS).map(x=>`<p>${x}</p>`).join(''):`<p>${E(c.p)}, ${E(c.co)}. Stade : ${E(c.s)}. Surnom : ${E(c.su)}.</p>`+lig(c,LIGNES).map(x=>`<p>${x}</p>`).join('');
+const but=g=>`${E(g[0])} ${g[1]}'${g[3].includes('p')?' (sur penalty)':''}${g[3].includes('c')?' (contre son camp)':''}`;
+const nomM=m=>`${m.a} - ${m.b}, ${m.y}`;
+const ficheM=m=>`<p>${m.c}, ${m.s}, à ${E(m.v)} (${E(m.h)}). Score : ${m.r.join('-')}${m.w?`, vainqueur aux tirs au but : ${E(m.w)}`:''}.</p>${m.g.length?`<ol class="frise">${m.g.map(g=>`<li>${but(g)} <small>pour ${E(g[2]?m.b:m.a)}</small></li>`).join('')}</ol>`:'<p>Aucun but pendant le match.</p>'}`;
+const ficheT=t=>`<p>Schéma ${t.schema}. ${E(t.exemple)}.</p><p>${E(t.fiche)}</p>`;
+/* ---------- choix d'une question ---------- */
+const max=()=>NIV[M.niv].t;
+function tire(mode,liste,id){const v=M.vus[mode]||[];let l=liste.filter(x=>!v.includes(id(x)));if(sess&&sess.jour)l=liste;else if(!l.length){M.vus[mode]=[];l=liste}const x=pioche(l);if(!(sess&&sess.jour)){M.vus[mode]=[...(M.vus[mode]||[]),id(x)].slice(-Math.floor(liste.length*.7));garde()}return x}
+const filtre=(l,f)=>{if(sess&&sess.jour)return l;const r=l.filter(f);return r.length>=6?r:l};
+const paquets=(l,k)=>{const o=[],n=Math.min(k,l.length);for(let i=0,d=0;i<n;i++){const t=Math.ceil((l.length-d)/(n-i));o.push(d+=t)}return o};
+const MODES={
+carriere:{n:'Carrière mystère',q:'Quel joueur a porté ces maillots ?',d:'Ses clubs se dévoilent un par un, dans l\'ordre.',
+ noms:()=>D.joueurs.map(j=>j.n),
+ cree(){const j=tire('carriere',filtre(D.joueurs.filter(j=>j.t<=max()&&j.c.length>1),j=>dans(anJ(j))),j=>j.n);
+  const et=paquets(j.c,6),n=et.length,cl=j.c.map(c=>c[0]).join('|');
+  const pr=D.joueurs.filter(x=>x!==j&&x.c.map(c=>c[0]).join('|')!==cl).map(x=>[Math.abs(anJ(x)-anJ(j))+(x.o===j.o?0:9)+(x.p===j.p?0:7)+Math.abs(x.t-j.t)*14+R()*10,x]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1].n);
+  const ini=j.n.replace(/ \(.*/,'').split(/[ -]/).map(x=>x[0]+'.').join(' ');
+  return{etapes:n+2,rep:j.n,faux:pr,cle:'j:'+j.n,fiche:()=>ficheJ(j),
+   vue(k){const v=k>=n?j.c.length:et[k-1],a=k>n||k<=1?(k>n?99:0):et[k-2];return`<ol class="clubs">${j.c.map((c,i)=>i<v?`<li class="${i>=a&&k<=n?'neuf':''}">${maiClub(c[0])}<b>${E(c[0])}</b><small>${per(c)}${c[3]?', prêt':''}</small></li>`:`<li class="cache">${mystere}<b>Club ${i+1}</b><small>à venir</small></li>`).join('')}</ol><ul class="ind" style="margin-top:14px">${k>n?`<li class="neuf"><b>${E(j.p)}</b>, ${POSTE[j.o]}</li>`:'<li class="cache">Pays et poste</li>'}${k>n+1?`<li class="neuf">Initiales : <b>${E(ini)}</b></li>`:'<li class="cache">Initiales</li>'}</ul>`}}}},
+palmares:{n:'Palmarès mystère',q:'Quelle équipe a gagné tout cela ?',d:'Un club ou une sélection, titre après titre depuis 1970.',
+ noms:()=>[...D.clubs,...D.sel].map(c=>c.n),
+ cree(){const c=tire('palmares',[...D.clubs,...D.sel].filter(c=>c.t<=max()),c=>c.n),s=!!c.z;let l;
+  if(s){l=lig(c,LS);if(l.length===1)l.unshift(`<b>${E({Europe:'Sélection européenne',Afrique:'Sélection africaine',Asie:'Sélection asiatique','Amérique du Sud':'Sélection sud-américaine'}[c.z])}</b>`);else l.push(`<b>Continent</b> ${E(c.z)}`);if(c.bt)l.push(`<b>Meilleur buteur en Coupe du monde depuis 1970</b> ${E(c.bt[0])}, ${pl(c.bt[1],'but')}`);l.push(`<b>Maillot</b> ${E(c.co)}`)}
+  else{l=lig(c,LIGNES);l.push(`<b>Pays</b> ${E(c.p)}`,`<b>Couleurs</b> ${E(c.co)}`,`<b>Stade et surnom</b> ${E(c.s)}, ${E(c.su)}`)}
+  const pool=s?D.sel:D.clubs,pr=pool.filter(x=>x!==c).map(x=>[(s?x.z===c.z:x.p===c.p)?R()*2:1+R()*2+x.t*.3,x]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1].n);
+  return{etapes:l.length,sous:s?'Sélection nationale, titres depuis 1970':'Club, titres depuis 1970, année de fin de saison',rep:c.n,faux:pr,cle:'c:'+c.n,fiche:()=>ficheC(c),vue:k=>liste(l,k)}}},
+tactique:{n:'Tableau noir',q:'Quel est ce système de jeu ?',d:'Le schéma se dessine, les indices arrivent.',
+ noms:()=>D.tac.map(t=>t.nom),
+ cree(){const t=tire('tactique',D.tac,t=>t.nom),l=t.indices.map(E),nl=t.schema.split('-').length;
+  const pr=D.tac.filter(x=>x!==t).map(x=>[(x.schema===t.schema?0:1)+R()*2.5,x]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1].nom);
+  return{etapes:l.length,rep:t.nom,faux:pr,cle:'t:'+t.nom,fiche:()=>ficheT(t),vue:k=>`<div class="duo">${schema(t.schema,Math.max(1,Math.round(k/3*nl)))}${liste(l,k)}</div>`}}},
+onze:{n:'L\'absent du onze',q:'Qui manque dans cette équipe ?',d:'Un onze de demi-finale ou de finale de Coupe du monde, moins un joueur.',
+ noms:()=>[...new Set(D.onze.flatMap(o=>[...o.j,...o.b].map(x=>x[0])))],
+ cree(){const seuil={1:18,2:4,3:0}[max()],o=tire('onze',filtre(D.onze.filter(o=>o.j.some(x=>x[3]>=seuil)),o=>dans(o.y)),o=>o.e+o.y+o.s);
+  const x=pioche(o.j.filter(x=>x[3]>=seuil)),m=x[0].split(' ');
+  let pr=melange(o.b.filter(b=>b[1]===x[2])).concat(melange(o.b.filter(b=>b[1]!==x[2]))).slice(0,3).map(b=>b[0]);
+  const l=[`<b>${E(o.e)}</b>, Coupe du monde ${o.y}, ${o.s}. <span style="white-space:nowrap">${E(o.e)} - ${E(o.v)}</span> : ${E(o.r).replace(/-/g,'\u2011')}`,x[1]?`Il porte le <b>numéro ${x[1]}</b>`:`C'est un ${POSTE[x[2]]}`,x[3]?`Il a été classé ou nommé <b>${x[4]} fois</b> au Ballon d'Or`:'Il n\'a pas été classé au Ballon d\'Or',`Initiales : <b>${E(m.map(q=>q[0]+'.').join(' '))}</b>`,`Son nom : <b>${E(x[0].split(' ').map(q=>q.length>2?q[0]+' '+'_ '.repeat(q.length-2)+q[q.length-1]:q).join('   '))}</b>`];
+  return{etapes:l.length,rep:x[0],faux:pr,cle:'o:'+o.e+' '+o.y+' '+o.s,titreA:`${o.e} ${o.y}, ${o.s}`,fiche:()=>`<p>${E(o.e)}, ${o.s} de la Coupe du monde ${o.y}. ${E(o.e)} - ${E(o.v)} : ${E(o.r)}.</p><ol class="frise">${o.j.map(p=>`<li>${p[1]?p[1]+' ':''}${E(p[0])}</li>`).join('')}</ol>`,vue:(k,f)=>`<div class="duo onze">${terrain11(o.j,x,f)}${liste(l,k)}</div>`}}},
+match:{n:'Match de légende',q:'Quel est ce grand match ?',d:'Le score, les buteurs, le lieu : retrouve l\'affiche et l\'année.',
+ noms:()=>D.matchs.map(nomM),
+ cree(){const m=tire('match',filtre(D.matchs.filter(m=>m.t<=max()),m=>dans(m.y)),nomM);
+  const pr=D.matchs.filter(x=>x!==m&&nomM(x)!==nomM(m)).map(x=>[(x.c===m.c?0:3)+(x.s===m.s?0:2)+Math.abs(x.y-m.y)/8+(x.y===m.y&&0)+R()*3,x]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>nomM(x[1]));
+  const b=m.g.length?paquets(m.g,3):[],l=[`<b>${m.c}</b>, ${m.s}`,...b.map((f,i)=>m.g.slice(i?b[i-1]:0,f).map(but).join('<br>')),...(m.w?['Le match se décide aux <b>tirs au but</b>']:[]),`Joué à <b>${E(m.v)}</b>, ${E(m.h)}`,`Année : <b>${m.y}</b>`];
+  return{etapes:l.length,rep:nomM(m),faux:pr,cle:'m:'+m.c+' '+m.s+' '+nomM(m),fiche:()=>ficheM(m),vue:(k,f)=>`<div class="score"><b>${f?E(m.a):'Équipe A'}</b><span class="n">${m.r.join(' - ')}</span><b>${f?E(m.b):'Équipe B'}</b></div>${liste(l,k)}`}}}
+};
+const liste=(l,k)=>`<ul class="ind">${l.map((x,i)=>i<k?`<li class="${i===k-1?'neuf':''}">${x}</li>`:`<li class="cache">Indice ${i+1}</li>`).join('')}</ul>`;
+/* ---------- partie ---------- */
+let sess=null,q=null,boucle=0;
+const total=i=>sess.res.filter(r=>r.j===i).reduce((s,r)=>s+r.p,0);
+function lance(mode,jour){cancelAnimationFrame(boucle);const ord=['carriere','palmares','tactique','onze','match'];
+ sess={mode,jour:jour?jourISO():null,niv:M.niv,duel:M.duel&&!jour,liste:jour?ord:Array(M.duel?10:8).fill(mode).map(m=>m==='mix'?null:m),i:0,res:[]};
+ if(mode==='mix'){R=Math.random;sess.liste=melange([...ord,...ord]).slice(0,M.duel?10:8)}
+ question()}
+function question(){const m=sess.liste[sess.i];R=sess.jour?graine(sess.jour+m+sess.niv):Math.random;const niv=NIV[sess.niv];
+ q=MODES[m].cree();q.m=m;q.T=q.etapes*niv.s;q.t=0;q.k=1;q.err=0;q.fini=false;q.choix=sess.niv==='espoir'?melange([q.rep,...q.faux]):null;q.niv=niv;
+ q.der=performance.now();dessine();if(M.chrono||sess.jour)boucle=requestAnimationFrame(tic);const s=$('#rep');if(s&&matchMedia('(hover:hover)').matches)s.focus()}
+const valeur=()=>Math.max(5,Math.round((100-80*q.t/q.T)*q.niv.x));
+function tic(t){if(!q||q.fini)return;const d=Math.min(1000,t-q.der);q.der=t;if(!document.hidden)q.t+=d/1000;maj();if(!q.fini)boucle=requestAnimationFrame(tic)}
+function maj(){if(q.t>=q.T&&(M.chrono||sess.jour))return fin(false,'Temps écoulé');const k=Math.min(q.etapes,1+Math.floor(q.t/q.niv.s+1e-6));if(k!==q.k){q.k=k;$('#vue').innerHTML=q.vue(k);const b=$('#ind');if(b&&k>=q.etapes)b.hidden=true}
+ const v=valeur();if(v!==q.v){q.v=v;$('#pts').textContent=v}const j=$('#jauge');j.firstElementChild.style.transform=`scaleX(${1-Math.min(1,q.t/q.T)})`;j.classList.toggle('tard',q.t/q.T>.7)}
+function dessine(){const md=MODES[q.m],tr=sess.duel?sess.i%2:0;
+ app.innerHTML=entete()+(sess.duel?`<div class="duel">${[0,1].map(i=>`<span class="${i===tr?'on':''}">${E(M.noms[i])}<b>${total(i)}</b></span>`).join('')}</div>`:'')+`<section class="carte"><div class="tete"><div><h2>${md.q}</h2><p>${sess.jour?'Défi du jour, ':''}question ${sess.i+1} sur ${sess.liste.length}${q.sous?'. '+q.sous:''}</p></div><div class="pts"><b id="pts">${valeur()}</b><span>points à prendre</span></div></div>
+ <div class="jauge" id="jauge"><i></i>${Array.from({length:q.etapes-1},(_,i)=>`<u style="left:${100-(i+1)*100/q.etapes}%"></u>`).join('')}</div>
+ <div id="vue">${q.vue(1)}</div><div class="act" id="act">${q.choix?`<div class="opts">${q.choix.map((c,i)=>`<button data-r="${i}">${E(c)}</button>`).join('')}</div>`:`<div class="saisie"><label for="rep"><b>Ta réponse</b></label><input id="rep" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Écris au moins 2 lettres, puis choisis"><ul class="sugg" id="sugg"></ul></div>`}
+ <p class="msg" id="msg" role="status"></p><div class="bas"><button class="btn" id="ind">Indice suivant</button><button class="btn sec" id="passe">Je donne ma langue au chat</button></div></div></section>`;
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>repond(q.choix[b.dataset.r],b));
+ $('#ind').onclick=()=>{q.t=Math.max(q.t,q.k*q.niv.s+.001);maj()};
+ $('#passe').onclick=()=>fin(false,'Passé');
+ const s=$('#rep');if(s){q.noms=q.noms||MODES[q.m].noms().map(x=>[x,N(x)]);const propose=()=>{const v=N(s.value),mots=v.split(' ');const l=v.length<2?[]:q.noms.filter(x=>mots.every(m=>(' '+x[1]).includes(' '+m))).sort((a,b)=>(b[1].startsWith(v)-a[1].startsWith(v))||a[0].localeCompare(b[0],'fr')).slice(0,6);$('#sugg').innerHTML=l.map((x,i)=>`<li><button data-s="${i}">${E(x[0])}</button></li>`).join('')||(v.length>1?'<li>Aucun nom ne correspond dans le jeu</li>':'');$('#sugg').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>repond(l[i][0]));return l};s.oninput=propose;s.onkeydown=e=>{if(e.key==='Enter'){const l=propose();if(l.length)repond(l[0][0])}}}
+ maj();scrollTo(0,0)}
+function repond(r,b){if(q.fini)return;if(r===q.rep)return fin(true);q.err++;if(b)b.disabled=true;if(q.err>=q.niv.essais)return fin(false,'Plus d\'essai');
+ const reste=q.niv.essais-q.err;$('#msg').textContent=`Ce n'est pas ${r}. Encore ${pl(reste,'essai')}.`;const s=$('#rep');if(s){s.value='';$('#sugg').innerHTML='';s.focus()}
+ q.t=Math.min(q.t+q.niv.s/2,q.T-.5);maj()}
+function fin(ok,pourquoi){if(q.fini)return;q.fini=true;cancelAnimationFrame(boucle);const p=ok?valeur():0,j=sess.duel?sess.i%2:0;sess.res.push({m:q.m,r:q.titreA?q.rep+' ('+q.titreA+')':q.rep,p,ok,j});
+ const nv=!(q.cle in M.album);M.album[q.cle]=Math.max(M.album[q.cle]||0,ok?2:1);garde();
+ $('#vue').innerHTML=q.vue(q.etapes,true).replace(/neuf/g,'');$('#pts').textContent=p;$('#jauge').hidden=true;$('.pts span').textContent='points gagnés';
+ $('#act').outerHTML=`<div class="verdict ${ok?'':'non'}" role="status"><p><b>${ok?'Bien joué !':pourquoi+'. La réponse était :'}</b></p><h3>${E(q.rep)}</h3>${q.fiche()}${nv?'<p><small>Nouvelle vignette dans ton album.</small></p>':''}<button class="btn" id="suite">${sess.i+1<sess.liste.length?'Question suivante':'Voir le résultat'}</button></div>`;
+ const b=$('#suite');b.onclick=()=>{sess.i++;sess.i<sess.liste.length?question():bilan()};b.focus({preventScroll:true});$('.verdict').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function bilan(){const s=sess.res.reduce((a,r)=>a+r.p,0),bons=sess.res.filter(r=>r.ok).length;let titre,txt;
+ if(sess.duel){const a=total(0),b=total(1);titre=a===b?'Match nul':`${M.noms[a>b?0:1]} gagne le duel`;txt=`${M.noms[0]} : ${a} points. ${M.noms[1]} : ${b} points.`}
+ else{const k=sess.jour?null:sess.mode+'-'+sess.niv,av=k?M.rec[k]||0:0;titre=`${s} points`;txt=`${bons} bonnes réponses sur ${sess.res.length}.`.replace(/^([01]) bonnes réponses/,'$1 bonne réponse');if(k){if(s>av){M.rec[k]=s;txt+=av?` Nouveau record, l'ancien était de ${av}.`:' Premier record enregistré.'}else txt+=` Ton record est de ${av}.`}
+  if(sess.jour){const c=sess.jour+'-'+sess.niv;if(!(c in M.jour))M.jour[c]=s;else txt+=` Score retenu pour aujourd'hui : ${M.jour[c]}, celui de ta première partie.`}garde()}
+ const part=`Carton plein, ${sess.jour?'défi du '+sess.jour.split('-').reverse().join('/'):sess.mode==='mix'?'grand mélange':MODES[sess.mode].n.toLowerCase()}, niveau ${NIV[sess.niv].n} : ${sess.duel?txt:s+' points, '+bons+' sur '+sess.res.length}`;
+ app.innerHTML=entete()+`<section class="carte"><h2 style="font-size:clamp(40px,8vw,64px)">${E(titre)}</h2><p>${E(txt)}</p><table>${sess.res.map(r=>`<tr><td>${sess.duel?E(M.noms[r.j])+'<br>':''}<small>${MODES[r.m].n}</small></td><td>${E(r.r)}</td><td>${r.ok?r.p:'0'}</td></tr>`).join('')}</table><div class="rang">${sess.jour?'':'<button class="btn" id="re">Rejouer</button>'}<button class="btn sec" id="copie">Copier mon résultat</button><button class="btn sec" data-v="accueil">Changer de jeu</button></div><p id="cp" role="status"></p></section>`;
+ const a=$('#re');if(a){const m=sess.mode;a.onclick=()=>lance(m)}$('#copie').onclick=async()=>{try{await navigator.clipboard.writeText(part);$('#cp').textContent='Copié.'}catch(e){$('#cp').textContent=part}};scrollTo(0,0)}
+/* ---------- ecrans ---------- */
+const entete=()=>`<header class="haut"><button class="logo cond" data-v="accueil">Carton plein</button><button class="lien" data-v="album">Mon album</button><button class="lien" data-v="infos">Règles</button></header>`;
+const corde=()=>{const c=['FC Barcelone','Paris SG','AC Milan','Borussia Dortmund','Marseille','Juventus','Liverpool','Nantes'];let s='<path d="M0 26Q300 74 600 26" fill="none" stroke="#fff" stroke-width="4"/><path d="M0 176Q300 224 600 176" fill="none" stroke="#fff" stroke-width="4"/>';
+ c.forEach((n,i)=>{const r=i>>2,x=18+(i%4)*146+(r?18:0),y=(r?168:18)+[14,24,24,14][i%4],k=D.coul[n],my=i===2||i===5;s+=`<g transform="translate(${x} ${y}) rotate(${[-4,2,-2,4][i%4]} 62 0) scale(2)">${(my?mystere.replace('#f3f5fc','#ffde3b').replace(/#d5daec/g,'#10183a').replace('#8b93b5','#10183a'):maillot(k[0],k[1])).replace(/<\/?svg[^>]*>/g,'')}</g>`});return`<svg class="corde" viewBox="0 0 600 320" role="img" aria-label="Des maillots suspendus, dont deux mystères">${s}</svg>`};
+const vign={carriere:()=>`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect width="300" height="120" fill="#ffde3b"/>${['Monaco','Juventus','Arsenal'].map((n,i)=>`<g transform="translate(${22+i*88} 18) scale(1.400)">${(i<2?maiClub(n):mystere).replace(/<\/?svg[^>]*>/g,'')}</g>`).join('')}</svg>`,
+ palmares:()=>`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect width="300" height="120" fill="#dd2c2f"/><rect y="100" width="300" height="20" fill="#a81d22"/>${[[70,.8],[150,1.1],[230,.8]].map(([x,k])=>`<g transform="translate(${x} 100) scale(${k})"><path d="M-22-62c-22-4-22 26 6 28M22-62c22-4 22 26-6 28" fill="none" stroke="#10183a" stroke-width="5"/><path d="M-24-72h48c0 32-8 46-18 50v10h12v12h-36v-12h12v-10c-10-4-18-18-18-50z" fill="#ffde3b"/><path d="M6-22c10-4 18-18 18-50H8c2 24 0 40-2 50z" fill="#e6b800"/></g>`).join('')}</svg>`,
+ tactique:()=>`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect width="300" height="120" fill="#1f7a45"/><path d="M150 0v120M0 60" stroke="#fff" stroke-width="3" opacity=".6"/><circle cx="150" cy="60" r="34" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>${[[40,30],[40,90],[95,60],[205,30]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#fff"/>`).join('')}<path d="M108 58Q165 70 192 38M205 46Q220 84 258 78" fill="none" stroke="#ffde3b" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 9"/><path d="M252 66l14 11-16 8z" fill="#ffde3b"/></svg>`,
+ onze:()=>`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect width="300" height="120" fill="#6fb7ec"/><rect y="84" width="300" height="36" fill="#1f7a45"/>${[0,1,2,3,4].map(i=>`<g transform="translate(${30+i*60} 0)"><circle cx="0" cy="34" r="12" fill="${i===2?'#ffde3b':['#8d5a3a','#e8b58f','','#5b3a26','#d99a6c'][i]}"/><path d="M-20 52q20-10 40 0l4 36h-48z" fill="${i===2?'#ffde3b':'#1a3fc4'}"/><path d="M-17 88h34v18h-34z" fill="${i===2?'#ffde3b':'#fff'}"/>${i===2?'<text y="80" text-anchor="middle" font-family="Barlow Condensed,Impact" font-weight="700" font-size="34" fill="#10183a">?</text>':''}</g>`).join('')}</svg>`,
+ match:()=>`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect width="300" height="120" fill="#0f2478"/><path d="M0 0l110 120H0zM300 0L190 120h110z" fill="#fff" opacity=".12"/><rect x="62" y="24" width="176" height="72" rx="8" fill="#10183a" stroke="#fff" stroke-width="3"/><text x="150" y="80" text-anchor="middle" font-family="Barlow Condensed,Impact" font-weight="700" font-size="58" fill="#ffde3b">3 - 3</text></svg>`};
+const seg=(k,o)=>`<div class="seg" role="group">${o.map(([v,n])=>`<button data-k="${k}" data-x="${v}" aria-pressed="${String(M[k])===String(v)}">${n}</button>`).join('')}</div>`;
+function accueil(){cancelAnimationFrame(boucle);q=sess=null;const fait=M.jour[jourISO()+'-'+M.niv];
+ app.innerHTML=entete()+`<section class="hero"><div><h1>Qui a porté ces maillots ?</h1><p>Plus de 50 ans de football à deviner, de 1970 à aujourd'hui. Les indices tombent un par un. Réponds tôt, tu marques plus de points.</p><div class="rang"><button class="btn" id="jour">${fait===undefined?'Jouer le défi du jour':'Refaire le défi du jour'}</button><button class="btn sec" id="mix">Grand mélange</button></div>${fait!==undefined?`<p style="margin-bottom:0">Ton score du jour : ${fait} points.</p>`:''}</div>${corde()}</section>
+ <section class="modes">${Object.entries(MODES).map(([k,m])=>`<button data-m="${k}">${vign[k]()}<h2>${m.n}</h2><span>${m.d}${M.rec[k+'-'+M.niv]?` Record : ${M.rec[k+'-'+M.niv]}.`:''}</span></button>`).join('')}</section>
+ <section class="regl"><div><b>Niveau</b>${seg('niv',Object.entries(NIV).map(([k,v])=>[k,v.n]))}<small>${NIV[M.niv].d}</small></div><div><b>Époque</b>${seg('ep',Object.entries(EP).map(([k,v])=>[k,v[0]]))}<small>Pour les joueurs, les onze et les matchs</small></div><div><b>Chrono</b>${seg('chrono',[[true,'Avec'],[false,'Sans']])}<small>${M.chrono?'Les indices arrivent tout seuls':'Tu demandes les indices à ton rythme'}</small></div><div><b>Joueurs</b>${seg('duel',[[false,'Solo'],[true,'Duel']])}${M.duel?`<label><small>Chacun son tour sur le même écran</small><input id="n0" maxlength="16" aria-label="Nom du premier joueur" value="${E(M.noms[0])}"></label><input id="n1" maxlength="16" aria-label="Nom du second joueur" value="${E(M.noms[1])}">`:'<small>Le duel se joue à deux sur le même écran</small>'}</div></section>`;
+ app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>lance(b.dataset.m));$('#jour').onclick=()=>lance('jour',true);$('#mix').onclick=()=>lance('mix');
+ app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const x=b.dataset.x,y=scrollY;M[b.dataset.k]=x==='true'?true:x==='false'?false:x;garde();accueil();scrollTo(0,y);const f=$(`[data-k="${b.dataset.k}"][data-x="${x}"]`);if(f)f.focus({preventScroll:true})});
+ for(const i of[0,1]){const e=$('#n'+i);if(e)e.oninput=()=>{M.noms[i]=e.value.trim()||'Joueur '+(i+1);garde()}}}
+function album(){cancelAnimationFrame(boucle);q=sess=null;
+ const T={j:['Joueurs',D.joueurs.filter(j=>j.c.length>1).map(j=>['j:'+j.n,j.n,()=>ficheJ(j)])],c:['Équipes',[...D.clubs,...D.sel].map(c=>['c:'+c.n,c.n,()=>ficheC(c)])],t:['Systèmes',D.tac.map(t=>['t:'+t.nom,t.nom,()=>ficheT(t)])],o:['Onze de départ',D.onze.map(o=>['o:'+o.e+' '+o.y+' '+o.s,`${o.e} ${o.y}, ${o.s}`,()=>`<p>${E(o.e)} - ${E(o.v)} : ${E(o.r)}.</p><p>${o.j.map(p=>E(p[0])).join(', ')}.</p>`])],m:['Matchs',D.matchs.map(m=>['m:'+m.c+' '+m.s+' '+nomM(m),nomM(m),()=>ficheM(m)])]};
+ const tout=Object.values(T).reduce((s,x)=>s+x[1].length,0),eu=Object.values(T).reduce((s,x)=>s+x[1].filter(v=>v[0]in M.album).length,0);
+ app.innerHTML=entete()+`<section class="carte"><h2 style="font-size:clamp(34px,6vw,50px)">Mon album</h2><p>${eu} vignettes sur ${tout}. Chaque sujet rencontré en jeu rejoint l'album avec sa fiche. Les pages déjà ouvertes servent à réviser.</p><div class="fil"><input id="cherche" type="search" placeholder="Chercher dans mes vignettes" aria-label="Chercher"><select id="cat" aria-label="Catégorie">${Object.entries(T).map(([k,v])=>`<option value="${k}">${v[0]} (${v[1].filter(x=>x[0]in M.album).length} sur ${v[1].length})</option>`).join('')}</select></div><div class="album" id="al"></div><div class="bas"><button class="btn sec" id="plus">Afficher la suite</button><button class="btn sec" id="efface">Effacer ma progression</button></div></section>`;
+ let nb=30;const f=()=>{const v=N($('#cherche').value),l=T[$('#cat').value][1].filter(x=>x[0]in M.album&&N(x[1]).includes(v)).sort((a,b)=>a[1].localeCompare(b[1],'fr'));$('#al').innerHTML=l.slice(0,nb).map(x=>`<article><h3>${E(x[1])}</h3><p><small>${M.album[x[0]]===2?'Trouvé':'À revoir'}</small></p>${x[2]()}</article>`).join('')||'<p>Rien ici pour le moment. Joue une partie pour décrocher tes premières vignettes.</p>';$('#plus').hidden=l.length<=nb};
+ $('#cherche').oninput=()=>{nb=30;f()};$('#cat').onchange=()=>{nb=30;f()};$('#plus').onclick=()=>{nb+=30;f()};let sur=false;$('#efface').onclick=e=>{if(!sur){sur=true;e.target.textContent='Confirmer : tout effacer';return}M.album={};M.rec={};M.jour={};M.vus={};garde();album()};f();scrollTo(0,0)}
+function infos(){cancelAnimationFrame(boucle);q=sess=null;app.innerHTML=entete()+`<section class="carte prose"><h2 style="font-size:clamp(34px,6vw,50px)">Règles et sources</h2>
+ <h3>Comment on marque</h3><p>Chaque question part de 100 points et la valeur baisse à mesure que les indices tombent. Une erreur fait perdre du temps. Le niveau Pro multiplie les points par 1,5 et le niveau Légende par 2.</p><p>Le défi du jour propose les cinq mêmes questions à tous ceux qui jouent au même niveau. Seule la première partie compte.</p>
+ <h3>Ce qu'il faut savoir</h3><ul><li>Les carrières couvrent les clubs seniors. Les équipes réserves sont retirées et quelques passages très courts en fin de carrière peuvent manquer. La mention "prêt" est déduite des dates pour une partie des joueurs.</li><li>La base des joueurs en activité est une photographie prise avant les transferts de l'été 2026.</li><li>Un palmarès compte depuis 1970. L'année indiquée est celle de la fin de saison. Les titres retirés ou non attribués (France 1993, Italie 2005) sont exclus, et le titre italien 2006 revient à l'Inter.</li><li>La Coupe d'Afrique 2025 est absente, car son vainqueur a été contesté après la finale.</li><li>L'Allemagne regroupe les titres de l'Allemagne de l'Ouest.</li><li>Les maillots sont des dessins simplifiés.</li></ul>
+ <h3>Données ouvertes utilisées</h3><ul><li><a href="https://github.com/jfjelstul/worldcup">Fjelstul World Cup Database</a>, © 2023 Joshua C. Fjelstul, Ph.D., licence <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode">CC BY-SA 4.0</a> : onze, listes et buteurs. Données filtrées depuis 1970 et traduites.</li><li><a href="https://github.com/martj42/international_results">International football results</a> de Mart Jürisoo, licence CC0 : matchs et buteurs internationaux.</li><li><a href="https://github.com/HaimiRich99/footguess">FootGuess</a>, licence Apache 2.0, carrières issues de Wikipédia, licence CC BY-SA : clubs filtrés et traduits.</li><li><a href="https://github.com/withqwerty/reep">Reep</a>, d'après Wikidata, licence CC0 : pays, poste et année de naissance.</li><li><a href="https://github.com/SpoicyCurri/ballon-d-ata">Ballon d'ata</a>, licence MIT : classements du Ballon d'Or.</li><li><a href="https://github.com/openfootball">openfootball</a> et <a href="https://github.com/jalapic/engsoccerdata">engsoccerdata</a> : contrôle des championnats.</li><li>Polices Barlow, licence OFL 1.1.</li></ul><p>Les carrières des joueurs d'avant 2000, les fiches tactiques et les palmarès ont été rédigés pour ce jeu. Les carrières ont été contrôlées avec Wikidata. Les données de ce fichier dérivées de sources CC BY-SA restent sous cette licence.</p><button class="btn" data-v="accueil">Retour au jeu</button><p><small>Version du __DATE__.</small></p></section>`;scrollTo(0,0)}
+const VUES={accueil,album,infos};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)VUES[b.dataset.v]()});
+addEventListener('keydown',e=>{if(q&&!q.fini&&q.choix&&/^[1-4]$/.test(e.key)){const b=app.querySelectorAll('[data-r]')[e.key-1];if(b&&!b.disabled)b.click()}});
+accueil();
+}
+</script>
+</body>
+</html>
