@@ -16,6 +16,7 @@
 - [Le son](#le-son)
 - [Le mouvement](#le-mouvement)
 - [Le temps de jeu](#le-temps-de-jeu)
+- [L'espace parent](#lespace-parent)
 - [L'installation et les autorisations](#linstallation-et-les-autorisations)
 - [Le hors réseau](#le-hors-réseau)
 - [Sécurité et vie privée](#sécurité-et-vie-privée)
@@ -66,7 +67,7 @@ flowchart LR
 | `sw.js` | copie hors réseau, active seulement en ligne |
 | `carton.webmanifest`, `icone-192.png`, `icone-512.png` | fiche et icônes d'installation |
 | `icone.png` | icône de l'écran d'accueil du téléphone |
-| `build/gabarit.html` | tout le code et tout le style, avec trois repères remplacés à la construction |
+| `build/gabarit.html` | tout le code et tout le style, avec quatre repères remplacés à la construction |
 | `build/construire.py` | croise les données, les contrôle et produit la page |
 | `build/donnees.json` | les données finales, produites par la construction |
 | `build/` (autres fichiers) | données saisies, décrites dans [Données](donnees.md) |
@@ -109,6 +110,7 @@ Le script réécrit `build/donnees.json` et `index.html`. Il s'arrête sur une i
 | `/*POLICES*/` | les polices en base64 |
 | `"__DONNEES__"` | le JSON des données, avec `</` neutralisé |
 | `__DATE__` | la date de construction |
+| `__SECOURS__` | `secours.json`, les empreintes des codes de secours, voir [L'espace parent](#lespace-parent) |
 
 ### Vérifier une construction
 
@@ -280,6 +282,7 @@ Chaque geste de `gestes.json` décrit des positions clés entre 0 (début) et 1 
 | `carton-plein` | toute la mémoire |
 | `carton-plein-secours` | points de retour, trois au plus : `{points: [{date, m}]}` |
 | `carton-plein-temps` | temps de jeu, voir [Le temps de jeu](#le-temps-de-jeu) |
+| `carton-plein-parent` | réglages de l'espace parent, voir [L'espace parent](#lespace-parent) |
 | `carton-plein-partie` | partie interrompue, voir [La résistance aux pannes](#la-résistance-aux-pannes) |
 | `carton-plein-avant` | état avant le dernier changement important : `{date, m}` |
 
@@ -390,6 +393,35 @@ Il vit dans sa propre clé, `carton-plein-temps`, pour rester à l'écart des re
 | `m` | secondes par minute, sur les deux dernières heures |
 
 `releve` ajoute le temps toutes les 10 secondes et quand le jeu quitte l'écran. `bilanTemps` calcule les totaux affichés. La carte de joueur les contient depuis la version 2 de son format. La version 1 reste lisible.
+
+## L'espace parent
+
+Il vit dans sa propre clé, `carton-plein-parent`, hors des remises à zéro et de la carte de joueur. `lisPar` contrôle chaque valeur et passe au jour suivant.
+
+| Champ | Contenu |
+|---|---|
+| `h`, `sel` | empreinte du code parental ; `h` vide veut dire désactivé |
+| `lim`, `we` | minutes par jour, week-end libre |
+| `bloc` | jour du retour, `x` pour une pause sans fin, ou rien |
+| `u` | jour en cours : date `d`, secondes jouées `s`, minutes ajoutées `m` (999 : libre) |
+| `es` | codes faux et heure du prochain essai |
+| `dem`, `uses` | numéro de demande affiché, numéros déjà servis |
+| `dep` | jour de l'activation |
+
+- **Surveiller** : `surveille` passe chaque seconde. Il prévient, laisse finir la question, puis `voile` couvre le jeu avec `#verrou`. La zone de jeu devient inerte, et `absent()` arrête le chrono et la musique.
+- **Compter** : `passe` ajoute les secondes au temps de jeu et au jour en cours.
+- **Horloge** : le jour enregistré ne recule jamais. En ligne, `heureSure` lit l'heure du site du jeu et corrige un écart de plus de 15 minutes.
+- **Code parental** : il est gardé sous forme d'empreinte PBKDF2. Quelqu'un qui sait modifier la mémoire du navigateur peut l'effacer.
+
+### Les codes de secours
+
+Le code du jeu est public : un code universel y serait lisible. Il existe donc 400 codes, un par numéro de demande de 100 à 499. Le jeu contient seulement leurs empreintes, dans `build/secours.json`.
+
+```
+python3 -I build/secours.py ../codes-de-secours.html
+```
+
+Cette commande tire de nouveaux codes, remplace `secours.json` et écrit une page privée, hors du dépôt. La page donne le code d'un numéro de demande, même sans connexion. Elle contient tous les codes en clair : la garder pour soi. Si elle est perdue ou divulguée, relancer la commande, reconstruire le jeu et le mettre en ligne. Les anciens codes ne marchent alors plus.
 
 ## L'installation et les autorisations
 

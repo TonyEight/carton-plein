@@ -15,6 +15,7 @@ Ce que fait Carton plein, vu par la personne qui joue. Les noms entre `accents g
 - [Les réglages](#les-réglages)
 - [Son et mouvement](#son-et-mouvement)
 - [Le temps de jeu](#le-temps-de-jeu)
+- [L'espace parent](#lespace-parent)
 - [Installer sur l'écran d'accueil](#installer-sur-lécran-daccueil)
 - [Les autorisations](#les-autorisations)
 - [Quand quelque chose se passe mal](#quand-quelque-chose-se-passe-mal)
@@ -422,7 +423,35 @@ La zone "Temps de jeu" des réglages s'adresse au joueur et à ses parents. Elle
 - **Ce qui ne l'efface pas** : la remise à zéro et le retour en arrière.
 - **Départ** : le compteur commence à la première ouverture du jeu sur l'appareil.
 - **Changement d'appareil** : la carte de joueur transporte le total et les 120 derniers jours. Si deux appareils ont servi, le plus grand des deux temps est gardé, sans les additionner.
-- **Limite** : c'est un repère, pas un contrôle parental. Effacer les données du site, jouer ailleurs ou en navigation privée échappe au compteur.
+- **Limite** : effacer les données du site, jouer ailleurs ou en navigation privée échappe au compteur. Pour fixer une durée, voir [L'espace parent](#lespace-parent).
+
+## L'espace parent
+
+Il se trouve dans les réglages, zone "Parents". Il est désactivé au départ : un parent l'active en choisissant un code de 4 à 8 chiffres. Tout se passe sur l'appareil de la personne qui joue.
+
+| Réglage | Choix | Au départ |
+|---|---|---|
+| Temps de jeu par jour | 30, 35, 40 ou 45 minutes | 45 minutes |
+| Week-end libre | oui ou non, du samedi au dimanche soir | oui |
+| Aujourd'hui seulement | + 15 min, + 30 min, libre jusqu'à ce soir, annuler l'ajout | aucun ajout |
+| Mettre le jeu en pause | jusqu'à demain, 3 jours, 1 semaine, jusqu'à nouvel ordre | pas de pause |
+| Le code | le changer, désactiver l'espace parent | |
+
+**Ce que voit la personne qui joue** :
+
+- **Le temps restant**, en haut de l'écran. Il devient jaune à 10 minutes et rouge à la dernière.
+- **Trois alertes**, avec un son et une vibration : 10 minutes, 5 minutes, dernière minute.
+- **Une fin en douceur** : la question en cours peut se terminer, pendant une minute au plus. Le jeu affiche ensuite "À demain sur le terrain !".
+- **Une pause** : l'écran donne le jour du retour, sans parler de punition. Elle vaut aussi le week-end.
+- **Une bonne nouvelle** : un message annonce le temps ajouté par le parent.
+
+La progression est gardée dans tous les cas. Le temps compte comme dans [Le temps de jeu](#le-temps-de-jeu), à partir de l'activation.
+
+**Code oublié** : le jeu affiche un numéro de demande. Le parent le donne à la personne qui lui a envoyé le jeu, qui répond avec un code de secours. Ce code marche une seule fois et sert à choisir un nouveau code parental. Les réglages restent. Après cinq codes parentaux faux, il faut attendre, d'abord une minute, puis de plus en plus.
+
+**Ce qui ne le contourne pas** : recharger la page, le bouton retour, "Repartir de zéro", reprendre une carte de joueur, reculer l'horloge, ou l'avancer quand l'appareil est connecté.
+
+**Ce qui le contourne** : effacer les données du navigateur, une navigation privée, un autre navigateur ou un autre appareil. Hors connexion, avancer la date du téléphone aussi. Pour un blocage plus solide, ajouter le contrôle parental du téléphone.
 
 ## Installer sur l'écran d'accueil
 

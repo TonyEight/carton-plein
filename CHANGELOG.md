@@ -4,6 +4,13 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 ## 2026-12-23
 
+### Espace parent
+
+- **Temps de jeu** : de 30 à 45 minutes par jour, libre le week-end si le parent le souhaite.
+- **Alertes** : le temps restant s'affiche en haut de l'écran, avec un message à 10 minutes, 5 minutes et à la dernière.
+- **Un parent peut**, avec son code : ajouter du temps pour la journée ou mettre le jeu en pause.
+- **Code oublié** : un code de secours à usage unique permet d'en choisir un nouveau.
+
 ### Surprise
 
 - Quelque chose se cache dans le jeu. À chacun de le trouver.

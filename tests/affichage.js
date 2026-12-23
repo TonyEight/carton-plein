@@ -9,7 +9,10 @@ const ECRANS = {
   reponse: 'T.lance("carriere");T.fin(true)', erreur: 'T.lance("onze");T.fin(false,"Raté")', tirs: 'T.tirs(null)', tableau: 'T.commence("cm","France")',
   fort: 'T.commence("c1","Borussia Mönchengladbach");T.M.coupe.fort=[0];T.joue()', choix: `T.commence("cm","France");Object.assign(T.M.coupe,{nq:3,sc:[2,2],${FILM}});T.joue()`, contre: `T.commence("cm","France");Object.assign(T.M.coupe,{nq:3,att:"contre",sc:[2,2],${FILM}});T.joue()`,
   temps: `T.commence("cm","France");Object.assign(T.M.coupe,{nq:4,vu:4,sc:[3,2],${FILM}});T.joue()`, championnat: 'T.commence("FRA","Lens");T.joue()', defi: 'T.commence("sifflet",null)',
-  victoire: `T.commence("cm","France");Object.assign(T.M.coupe,{nq:5,sc:[4,2],${FILM}});T.joue()`, trophee: 'T.commence("bleus",null);Object.assign(T.M.coupe,{j:10,ok:11,bons:9});T.joue()'
+  victoire: `T.commence("cm","France");Object.assign(T.M.coupe,{nq:5,sc:[4,2],${FILM}});T.joue()`, trophee: 'T.commence("bleus",null);Object.assign(T.M.coupe,{j:10,ok:11,bons:9});T.joue()',
+  /* l'espace parent passe par-dessus le jeu : a garder en dernier */
+  compteur: 'T.passe(1);localStorage.setItem("carton-plein-parent",JSON.stringify({h:"x",sel:"x",lim:45,we:false,u:{d:T.isoJ(),s:2200,m:0}}));T.lance("carriere")', codeParent: 'T.parent()', panneauParent: 'T.panneauP("Enregistré.")', codeOublie: 'document.querySelector("#verrou [data-p=sort]").click();T.parent();document.querySelector("#verrou [data-p=oubli]").click()',
+  tempsFini: 'T.passe(3000);document.querySelector("#verrou [data-p=entre]").click();document.querySelector("#verrou [data-p=sort]").click()', activation: 'localStorage.removeItem("carton-plein-parent");T.parent()'
 };
 const M = { prenom: 'Test', anim: false, vit: 'sans', xp: 2600, tro: { 'cm-espoir': 1 }, suc: { but: 1 }, album: { 'j:Pelé': 3, 'j:Zinédine Zidane': 1 }, stat: { carriere: [5, 9], onze: [1, 6] }, hist: { '2026-12-22': [100, 3, 5] } };
 (async () => {

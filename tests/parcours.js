@@ -55,7 +55,7 @@ async function carte(dit) {
 }
 /* points de retour : ancien format relu, trois jours gardes, reprise si la memoire principale est abimee, alerte si rien ne s'enregistre */
 async function retour(dit) {
-  const { nav, onglet, erreurs } = await ouvre(), jours = p => p.evaluate(() => T.points().map(x => x.date + ':' + x.m.xp).join());
+  const { nav, onglet, erreurs } = await ouvre({ servi: true }), jours = p => p.evaluate(() => T.points().map(x => x.date + ':' + x.m.xp).join());
   const pose = async (principal, points) => { const p = await onglet(); await p.addInitScript(([a, b]) => { if (sessionStorage.fait) return; sessionStorage.fait = 1; localStorage.setItem('carton-plein', a); localStorage.setItem('carton-plein-secours', JSON.stringify(b)); }, [principal, points]); await p.reload(); return p; };
   const m = xp => ({ accueilli: true, xp, album: {} }), a = await pose(JSON.stringify(m(500)), { date: '2026-01-05', m: m(400) });
   dit(/^\d{4}-\d\d-\d\d:500,2026-01-05:400$/.test(await jours(a)), 'l\'ancienne copie devient un point de retour');
@@ -63,7 +63,7 @@ async function retour(dit) {
   const b = await pose(JSON.stringify(m(900)), { points: [4, 3, 2].map(n => ({ date: `2026-01-0${n}`, m: m(n) })) }); dit(/:900,2026-01-04:4,2026-01-03:3$/.test(await jours(b)), 'trois points au plus');
   const c = await pose('{abime', { points: [{ date: '2026-01-04', m: m(777) }] }); dit(await c.evaluate(() => T.M.xp === 777), 'la progression abimee est retrouvee');
   const d = await onglet(); await d.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('plein'); }; T.lance('mix'); T.fin(true); }); await pause(d, 200); dit(/ne garde pas ta progression/.test(await d.evaluate(() => document.body.innerText)), 'une alerte previent si rien ne s\'enregistre');
-  const e = await onglet({ xp: 10 }), f = await e.context().newPage(); await f.goto(e.url()); await f.evaluate(() => { const m = JSON.parse(localStorage.getItem('carton-plein')); m.xp = 60; localStorage.setItem('carton-plein', JSON.stringify(m)); }); await pause(e, 200); dit(await e.evaluate(() => T.M.xp === 60), 'le jeu ouvert deux fois reste d\'accord');
+  const e = await onglet({ xp: 10 }), f = await e.context().newPage(); await pause(e, 1500); await f.goto(e.url()); await f.evaluate(() => { const m = JSON.parse(localStorage.getItem('carton-plein')); m.xp = 60; localStorage.setItem('carton-plein', JSON.stringify(m)); }); await pause(e, 200); dit(await e.evaluate(() => T.M.xp === 60), 'le jeu ouvert deux fois reste d\'accord');
   await nav.close(); erreurs.forEach(e => dit(false, e));
 }
 /* aucun mot de technicien ni contenu brut a l'ecran, textes caches compris */
