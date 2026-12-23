@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path');
 const { ouvre, bilan } = require('./outils');
 const racine = path.join(__dirname, '..'), lis = f => fs.readFileSync(path.join(racine, f), 'utf8');
-const DOCS = ['README.md', 'CHANGELOG.md', ...fs.readdirSync(path.join(racine, 'docs')).filter(f => f.endsWith('.md')).map(f => 'docs/' + f)];
+const DOCS = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', ...fs.readdirSync(path.join(racine, 'docs')).filter(f => f.endsWith('.md')).map(f => 'docs/' + f)];
 const ancre = t => t.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-');
 (async () => {
   const pb = [], f = lis('docs/fonctionnel.md'), t = lis('docs/technique.md'), d = lis('docs/donnees.md'), x = lis('docs/tests.md');

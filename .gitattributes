@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+# Fichiers produits : replies dans les demandes de fusion, sans effet sur les statistiques
+index.html linguist-generated
+build/donnees.json linguist-generated

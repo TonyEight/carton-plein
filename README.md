@@ -79,9 +79,9 @@ Il faut Python 3.9 ou plus récent, sans rien installer d'autre.
 
 `index.html` est un fichier produit : une modification faite directement dedans disparaît à la construction suivante. Pour changer les données, suivre [Construire le jeu](docs/technique.md#construire-le-jeu).
 
-## Signaler une erreur
+## Signaler une erreur ou contribuer
 
-Une carrière incomplète, une date fausse, un bouton qui ne répond pas : ouvrir un ticket dans l'onglet "Issues", avec le nom du jeu, la question et, si possible, une source. Les tickets sont publics : retirer tout prénom des captures et garder sa carte de joueur pour soi, car elle contient le prénom et la progression.
+Une carrière incomplète, une date fausse, un bouton qui ne répond pas, une idée : ouvrir un [ticket](https://github.com/TonyEight/carton-plein/issues/new/choose). [Contribuer](CONTRIBUTING.md) explique comment proposer un changement, et [Sécurité](SECURITY.md) comment signaler une faille en privé. Les tickets sont publics : retirer tout prénom des captures et garder sa carte de joueur pour soi, car elle contient le prénom et la progression.
 
 ## Licences
 

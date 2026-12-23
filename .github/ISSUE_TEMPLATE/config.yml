@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Faille de sécurité ou donnée privée exposée
+    url: https://github.com/TonyEight/carton-plein/security/advisories/new
+    about: Signalement en privé. Ne pas ouvrir de ticket public.

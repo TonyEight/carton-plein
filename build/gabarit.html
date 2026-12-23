@@ -3,6 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="__PROTECTION__"><meta name="referrer" content="no-referrer">
 <title>Carton plein, le quiz foot</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b1c"><meta name="description" content="Un quiz sur le football de 1970 à aujourd'hui : carrières, palmarès, compétitions, gestes techniques, arbitrage et tactique.">
@@ -243,7 +244,7 @@ body.grand .btn{font-size:24px}
 .opts button,.zones button{border:2.500px solid var(--encre);border-radius:4px}
 .opts button.bon{background:#b9f0c8;border-color:#14703a}.opts button.mauvais{background:#ffd9d5;border-color:var(--rouge)}.opts button.bon,.opts button.mauvais{color:var(--encre);text-decoration:none}
 .jauge{height:16px;border-radius:0;transform:skewX(-22deg);background:#dde3f8}.jauge i{border-radius:0;background:linear-gradient(90deg,var(--bleu),var(--bleu))}.jauge.tard i{background:var(--rouge)}.jauge u{width:4px}
-.pts b{font-size:66px}.tete h2{font-size:clamp(31px,5.400vw,46px);line-height:.98}
+.pts b{font-size:66px}.tete h2{font-size:clamp(31px,5.400vw,46px);line-height:.98;overflow-wrap:anywhere}@media(max-width:345px){.tete h2{font-size:26px}}
 .mot{border-radius:4px;background:radial-gradient(circle,#ffffff1f 0 1.600px,transparent 2.100px) 0 0/11px 11px,var(--encre)}
 .verdict{background:radial-gradient(circle,#0b102626 0 2px,transparent 2.500px) 0 0/12px 12px,linear-gradient(100deg,var(--jaune) 62%,transparent),var(--jaune)}.verdict.non{background:#ffe0de}.verdict .der{font-size:27px;line-height:1.05;margin-bottom:10px;text-wrap:balance}.verdict .frise li{color:var(--encre)}
 .meuble{background:var(--nuit)}.etagere{border-image:linear-gradient(90deg,var(--jaune) 70%,var(--rouge) 70%) 1}
@@ -315,7 +316,7 @@ body.grand .btn{font-size:24px}
 <body>
 <script>
 /* ecrit pour les appareils anciens : si le jeu n'a pas demarre, un message le dit au lieu d'un ecran vide */
-addEventListener('load',function(){if(window.cartonPret)return;var a=document.getElementById('app');if(a)a.innerHTML='<section class="carte" style="margin-top:40px"><h1>Carton plein</h1><p>Le jeu n\'a pas pu démarrer. Vérifie ta connexion, puis essaie encore.</p><p>Si le message revient, cet appareil a peut-être besoin d\'une mise à jour. Le jeu marche aussi sur un autre téléphone ou un ordinateur.</p><button class="btn" onclick="location.reload()">Essayer encore</button></section>'});
+addEventListener('load',function(){if(window.cartonPret)return;var a=document.getElementById('app');if(a)a.innerHTML='<section class="carte" style="margin-top:40px"><h1>Carton plein</h1><p>Le jeu n\'a pas pu démarrer. Vérifie ta connexion, puis essaie encore.</p><p>Si le message revient, cet appareil a peut-être besoin d\'une mise à jour. Le jeu marche aussi sur un autre téléphone ou un ordinateur.</p><button class="btn">Essayer encore</button></section>',a.querySelector('button').onclick=function(){location.reload()}});
 </script>
 <main id="app"><h1 style="color:#fff">Carton plein</h1><noscript><p style="color:#fff">Le jeu ne peut pas démarrer ici. Sur iPhone ou iPad, un simple aperçu ne suffit pas : ouvre son lien dans Safari, ou joue sur un ordinateur.</p></noscript></main>
 <script id="donnees" type="application/json">"__DONNEES__"</script>
