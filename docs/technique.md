@@ -176,7 +176,7 @@ Chaque jeu est une entrée de `MODES`.
 | `cle` | la vignette de l'album, ou rien |
 | `choix`, `tap` | choix imposés, et réponse à toucher sur l'image |
 | `titre`, `sous`, `consigne`, `montre`, `titreA` | textes qui remplacent ceux du jeu |
-| `eco` | l'exercice de l'école à faire progresser |
+| `eco` | l'exercice de tactique à faire progresser |
 
 ```mermaid
 sequenceDiagram
@@ -303,7 +303,8 @@ Chaque geste de `gestes.json` décrit des positions clés entre 0 (début) et 1 
 | `stat` | `{jeu: [bonnes, total]}` | oui |
 | `hist` | `{date: [points, bonnes, total]}`, 400 jours au plus | 120 derniers jours |
 | `eco` | `{exercice: [palier de 0 à 5, date de révision]}` | oui |
-| `coupe` | compétition en cours | non |
+| `coupe` | compétition active | non |
+| `cote` | compétition qui attend : une avec équipe et une sans équipe peuvent coexister | non |
 | `vus` | sujets récents par jeu | non |
 | `xpc`, `copie` | points et date de la dernière carte | non |
 
@@ -461,7 +462,7 @@ Chaque envoi sur `main` met ensuite la page à jour. Un autre hébergeur de fich
 | Ajouter un geste | `build/gestes.json` | l'animation, puis `d` dans `MODES` si le nombre est cité |
 | Ajouter une règle | `build/arbitre.json` | le titre court est unique |
 | Ajouter un exercice | `build/ecole.json` | une seule bonne réponse |
-| Ajouter un jeu | `MODES`, une vignette dans `vign`, puis `LIBRES2` ou `COURS` | les mauvaises réponses, la fiche, la clé d'album |
+| Ajouter un jeu | `MODES`, une vignette dans `vign`, puis sa place dans `ESPACES` | les mauvaises réponses, la fiche, la clé d'album |
 | Ajouter une compétition | `COMPS`, puis la liste de `accueil` | le trophée (`forme`) et les filtres de questions |
 | Ajouter un succès | `SUCCES`, avec une condition ou un appel à `donne` | la condition se produit vraiment |
 | Changer l'équilibre | `NIV`, `CIBLE`, `OR`, `pousse`, forces des rivaux dans `commence` | les tests de compétition |

@@ -18,7 +18,7 @@ Il est gratuit et en français. Il ne demande ni compte ni installation, n'affic
 
 - **Deviner** : les indices tombent un à un, et plus la réponse est rapide, plus elle rapporte.
 - **Gagner** : des coupes, des championnats et des défis, avec contre-attaques, temps additionnel et tirs au but.
-- **Apprendre** : chaque réponse ouvre une fiche. L'école du foot explique les postes, les choix et les systèmes.
+- **Apprendre** : chaque réponse ouvre une fiche. L'entraînement fait travailler les gestes, l'arbitrage et la tactique.
 - **Collectionner** : un album de vignettes, des trophées et des rangs.
 - **Se défier** : un lien envoie les mêmes questions et le score à battre.
 
@@ -35,7 +35,7 @@ Trois niveaux, un chrono réglable et un mode grand texte permettent de jouer à
 | Joueurs et clubs | 1 250 joueurs avec leur carrière, 206 clubs avec leur fiche |
 | Gestes techniques | 61, animés |
 | Arbitrage | 184 situations et règles, 13 signaux |
-| École du foot | 219 exercices en 7 chapitres |
+| Tactique | 219 exercices en 7 chapitres |
 | Album | 2 211 vignettes |
 
 ## Jouer

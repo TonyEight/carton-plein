@@ -4,10 +4,19 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 ## 2026-12-23
 
+### Choisir son jeu
+
+- **Trois espaces** : "Compétitions", "Quiz" et "Entraînement". Chaque jeu a une seule place, rangée par sujet.
+- **Premier essai** : une page explique le but, les points et les aides avant que le chrono parte.
+- **Équipes** : l'équipe favorite est en premier, et une recherche trouve les autres.
+- **Pendant la partie** : le nom du jeu et le fil des bonnes et mauvaises réponses restent visibles.
+- **Résultat** : des étoiles, un bouton principal et une idée pour la suite.
+- **Deux parties en attente** : une épreuve n'efface plus la coupe en cours.
+- **Trois jeux de plus en accès direct** : "Champion de l'année", "Finale de légende" et "Machine à remonter le temps".
+
 ### Accueil et réglages
 
 - **Accueil** : la partie à reprendre passe en premier, et une seule action est mise en avant.
-- **Choisir une partie** : trois onglets, "Compétitions", "Défis" et "Jeux", remplacent une longue page.
 - **Réglages** : une liste courte montre chaque valeur en cours, et chaque zone a son petit écran.
 - **Bouton retour du téléphone** : dans une zone, il ramène à la liste des réglages.
 

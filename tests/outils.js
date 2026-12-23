@@ -5,7 +5,7 @@ const { chromium, devices } = require('playwright');
 const EXPOSE = ['creeLec', 'creeOeil', 'creeHJ', 'LEC', 'MODES', 'COMPS', 'SUCCES', 'CHAP', 'EXOS', 'REGLES', 'SIGN', 'NIV', 'VIT', 'EP', 'RANGS', 'ZERO', 'BASE', 'DEFIS', 'LIBE', 'CIBLE', 'VUES', 'D',
   'N', 'eclair', 'enjeu', 'choisitQ', 'catalogue', 'clesAlbum', 'lance', 'fin', 'commence', 'joue', 'choisit', 'tirs', 'tableau', 'importe', 'range', 'deplie', 'motif', 'litImage', 'creeCarte', 'dessineCarte', 'cleH', 'listeC', 'points', 'PROG',
   'moteur', 'composer', 'DOSE', 'SONS', 'effet', 'ambiance', 'musique', 'annonce', 'ajouteTemps', 'bilanTemps', 'lisTemps', 'duree', 'installe', 'autorise', 'bandes',
-  'accueil', 'ecole', 'album', 'vitrine', 'reglages', 'partage', 'infos', 'lienDefi', 'SIG', 'pannes', 'coupeOk', 'remplit', 'lisPartie', 'question', 'garde', 'copie', 'envoie', 'reve', 'route', 'tire', 'heros1', 'parent', 'lisPar', 'surveille', 'isoJ', 'finSem', 'reprendPartie', 'passe', 'panneauP'];
+  'accueil', 'competitions', 'quiz', 'ecole', 'espace', 'ESPACES', 'ouvreJeu', 'attente', 'album', 'vitrine', 'reglages', 'partage', 'infos', 'lienDefi', 'SIG', 'pannes', 'coupeOk', 'remplit', 'lisPartie', 'question', 'garde', 'copie', 'envoie', 'reve', 'route', 'tire', 'heros1', 'parent', 'lisPar', 'surveille', 'isoJ', 'finSem', 'reprendPartie', 'passe', 'panneauP'];
 
 function expose(html, avant = '') {
   const i = html.lastIndexOf('habille();try{if(!saine');

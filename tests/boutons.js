@@ -1,7 +1,7 @@
 // Chaque controle repond a un vrai appui du doigt, une seule fois, et reste assez grand
 const { ouvre, touche, centre, bilan } = require('./outils');
 const ECRANS = {
-  accueil: 'T.accueil()', ecole: 'T.ecole()', album: 'T.album()', vitrine: 'T.vitrine()', reglages: 'T.reglages()', ...Object.fromEntries(['profil', 'partie', 'son', 'prog', 'inst', 'auto', 'zero'].map(z => ['reglages ' + z, `T.reglages("${z}")`])), defis: 'T.accueil();document.querySelector("[data-oa=def]").click()', jeux: 'T.accueil();document.querySelector("[data-oa=jeux]").click()', partage: 'T.partage()', regles: 'T.infos()',
+  accueil: 'T.accueil()', ecole: 'T.ecole()', album: 'T.album()', vitrine: 'T.vitrine()', reglages: 'T.reglages()', ...Object.fromEntries(['profil', 'partie', 'son', 'prog', 'inst', 'auto', 'zero'].map(z => ['reglages ' + z, `T.reglages("${z}")`])), competitions: 'T.competitions()', championnats: 'T.competitions();document.querySelector("[data-oa=champ]").click()', quiz: 'T.quiz()', themes: 'T.quiz();document.querySelector("[data-oa=themes]").click()', arbitrage: 'T.ecole();document.querySelector("[data-oa=arbitrage]").click()', tactique: 'T.ecole();document.querySelector("[data-oa=tactique]").click()', consigne: 'T.ouvreJeu("blason")', resultat: 'T.quiz();T.lance("match");while(T.sess.i<T.sess.liste.length&&T.q&&!document.querySelector(".bil")){T.fin(true);document.querySelector("#suite").click()}', attente: 'T.commence("cm","France");T.commence("bleus",null);T.choisit("c1")', partage: 'T.partage()', regles: 'T.infos()',
   equipes: 'T.choisit("c1")', carriere: 'T.lance("carriere")', gestes: 'T.lance("geste")', lecture: 'T.lance("lecture")', tirs: 'T.tirs(null)', tableau: 'T.commence("cm","France")', defi: 'T.commence("bleus",null)',
   fort: 'T.commence("cm","France");T.M.coupe.fort=[0];T.joue()', choix: 'T.commence("cm","France");T.M.coupe.nq=3;T.joue()', contre: 'T.commence("cm","France");T.M.coupe.att="contre";T.joue()'
 };
@@ -43,10 +43,10 @@ async function doubles() {
   const { nav, onglet, erreurs } = await ouvre(), pb = [];
   const cas = [
     ['le cadeau montre sa surprise', '', '#boite', '!!document.querySelector("#boite.ouvert")', { accueilli: false }, '#pour=Test'],
-    ['la coupe ne choisit pas une equipe', 'T.accueil()', '[data-c=c1]', '!T.M.coupe'],
-    ['le championnat ne choisit pas une equipe', 'T.accueil()', '[data-c=POR]', '!T.M.coupe'],
+    ['la coupe ne choisit pas une equipe', 'T.competitions()', '[data-c=c1]', '!T.M.coupe'],
+    ['le championnat ne choisit pas une equipe', 'T.competitions();document.querySelector("[data-oa=champ]").click()', '[data-c=POR]', '!T.M.coupe'],
     ['tout effacer demande une confirmation', 'T.reglages("zero")', '[data-zero=tout]', 'T.M.xp===500', { xp: 500 }],
-    ['le tir ne part pas seul', 'T.accueil();document.querySelector("[data-oa=def]").click()', '#tirs', '!document.querySelector("[data-z]:disabled")'],
+    ['le tir ne part pas seul', 'T.competitions()', '#tirs', '!document.querySelector("[data-z]:disabled")'],
     ['la vignette reste ouverte', 'T.album()', '[data-f]', 'document.querySelector("#fic").open', { album: { 'j:Pelé': 3, 'j:Zinédine Zidane': 3 } }],
     ['la reponse reste affichee', 'T.lance("carriere")', '#passe', '!!document.querySelector(".verdict")'],
     ['le choix tout ou rien ne repond pas a la question', 'T.commence("cm","France");T.M.coupe.nq=3;T.joue()', '#non', '!!T.q&&!T.q.fini&&T.q.err===0'],
@@ -86,7 +86,8 @@ async function divers() {
   dit(await p.evaluate(() => !!document.querySelector('.verdict:not(.non)')), 'Entree au clavier saute l\'explication');
   p = await onglet(); await p.waitForTimeout(400); await touche(p, '#mix'); await p.waitForTimeout(400); await p.goBack().catch(() => {}); await p.waitForTimeout(150);
   dit(await p.evaluate(() => !!document.querySelector('.hero')), 'le retour du telephone ne ramene pas a l\'accueil');
-  await touche(p, '[data-c=eu]'); await p.waitForTimeout(400); await touche(p, '.haut [data-v=accueil]'); await p.waitForTimeout(250);
+  await touche(p, '.portes [data-v=competitions]'); await p.waitForTimeout(450); await touche(p, '[data-c=eu]'); await p.waitForTimeout(450); await p.goBack().catch(() => {}); await p.waitForTimeout(450);
+  dit(await p.evaluate(() => !!document.querySelector('.espace [data-c=eu]')), 'le retour du telephone ne ramene pas a l\'espace'); await touche(p, '.haut [data-v=accueil]'); await p.waitForTimeout(250);
   dit(await p.evaluate(() => !!document.querySelector('.hero') && !(history.state && history.state.cp)), 'l\'historique garde une etape de trop');
   p = await onglet(); await p.evaluate(() => { do T.lance('geste'); while (T.q.etapes !== 4); document.querySelector('[data-ral=r]').marque = 1; document.querySelector('#ind').click(); });
   dit(await p.evaluate(() => document.querySelector('[data-ral=r]').marque === 1), 'un indice remplace le bouton Ralenti');
@@ -102,9 +103,16 @@ async function divers() {
   await p.goBack().catch(() => {}); await p.waitForTimeout(450); dit(await p.evaluate(() => !!document.querySelector('.hero')), 'la liste des reglages ne ramene pas a l\'accueil');
   /* accueil : l'onglet choisi est retenu, l'action en jaune est la bonne */
   const jaune = () => p.evaluate(() => [...document.querySelectorAll('.hero .btn:not(.sec)')].map(b => b.id).join()); dit(await jaune() === 'jour', 'le defi du jour n\'est pas mis en avant');
-  await touche(p, '[data-oa=jeux]'); await p.waitForTimeout(450); await touche(p, '[data-m=match]'); await p.waitForTimeout(450); await p.evaluate(() => T.fin(true)); await p.waitForTimeout(450); await touche(p, '.haut [data-v=accueil]'); await p.waitForTimeout(450);
-  dit(await p.evaluate(() => document.querySelector('[data-pa=jeux]').checkVisibility() && !document.querySelector('[data-pa=comp]').checkVisibility()), 'l\'accueil oublie l\'onglet'); dit(await jaune() === 'reprendP', 'la partie a reprendre n\'est pas mise en avant : ' + await jaune());
+  /* un espace : l'onglet est retenu, la consigne ne vient qu'au premier essai, et Quitter ramene d'ou l'on vient */
+  await touche(p, '.portes [data-v=quiz]'); await p.waitForTimeout(450); await touche(p, '[data-oa=matchs]'); await p.waitForTimeout(450); await touche(p, '[data-m=match]'); await p.waitForTimeout(450);
+  dit(await p.evaluate(() => !!document.querySelector('.regle') && !T.q), 'le premier essai ne montre pas la consigne'); await touche(p, '#go'); await p.waitForTimeout(450); await p.evaluate(() => T.fin(true)); await p.waitForTimeout(450); await touche(p, '.haut [data-v=retour]'); await p.waitForTimeout(450);
+  dit(await p.evaluate(() => document.querySelector('[data-pa=matchs]').checkVisibility() && !document.querySelector('[data-pa=joueurs]').checkVisibility() && !!document.querySelector('#reprendP')), 'Quitter ne ramene pas a l\'onglet d\'ou l\'on vient');
+  await p.goBack().catch(() => {}); await p.waitForTimeout(450); dit(await p.evaluate(() => !!document.querySelector('.hero')), 'un espace ne ramene pas a l\'accueil'); dit(await jaune() === 'reprendP', 'la partie a reprendre n\'est pas mise en avant : ' + await jaune());
   dit(await p.evaluate(() => { const r = document.querySelector('#reprendP').getBoundingClientRect(); return r.bottom < innerHeight - 70; }), 'le bouton Reprendre n\'est pas visible sans defiler');
+  p = await onglet({ club: 'Paris SG' }); await p.evaluate(() => { T.commence('cm', 'France'); T.commence('bleus', null); T.accueil(); }); await p.waitForTimeout(400);
+  dit(await p.evaluate(() => document.querySelectorAll('[data-rep]').length === 2), 'une epreuve efface la coupe en cours'); await touche(p, '[data-rep=cote]'); await p.waitForTimeout(450);
+  dit(await p.evaluate(() => T.M.coupe.id === 'cm' && T.M.cote.id === 'bleus'), 'la coupe en attente ne reprend pas');
+  await p.evaluate(() => T.choisit('c1')); await p.waitForTimeout(450); await touche(p, '#nv'); await p.waitForTimeout(450); await p.fill('#che', 'munchen'); dit(await p.evaluate(() => /Paris SG/.test(document.querySelector('.monclub').textContent) && [...document.querySelectorAll('.equipes button')].filter(b => b.checkVisibility()).length < 3 && T.M.cote.id === 'bleus'), 'la recherche d\'equipe ne filtre pas');
   await nav.close(); bilan('clavier, retour, indices, fiche', [...pb, ...erreurs]);
 }
 (async () => {
