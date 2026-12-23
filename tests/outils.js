@@ -1,5 +1,5 @@
 // Outils communs : ouvre une copie du jeu dont les fonctions internes sont exposees dans window.T
-const { createHash } = require('crypto'), fs = require('fs'), os = require('os'), path = require('path');
+const fs = require('fs'), os = require('os'), path = require('path');
 const { chromium, devices } = require('playwright');
 
 const EXPOSE = ['creeLec', 'creeOeil', 'creeHJ', 'LEC', 'MODES', 'COMPS', 'SUCCES', 'CHAP', 'EXOS', 'REGLES', 'SIGN', 'NIV', 'VIT', 'EP', 'RANGS', 'ZERO', 'BASE', 'DEFIS', 'LIBE', 'CIBLE', 'VUES', 'D',
@@ -7,12 +7,10 @@ const EXPOSE = ['creeLec', 'creeOeil', 'creeHJ', 'LEC', 'MODES', 'COMPS', 'SUCCE
   'moteur', 'composer', 'DOSE', 'SONS', 'effet', 'ambiance', 'musique', 'annonce', 'ajouteTemps', 'bilanTemps', 'lisTemps', 'duree', 'installe', 'autorise', 'bandes',
   'accueil', 'ecole', 'album', 'vitrine', 'reglages', 'partage', 'infos', 'lienDefi', 'SIG', 'pannes', 'coupeOk', 'remplit', 'lisPartie', 'question', 'garde', 'copie', 'envoie', 'reve', 'route', 'tire', 'heros1'];
 
-const empreinte = h => createHash('sha256').update(h.slice(h.lastIndexOf('<script>') + 8, h.lastIndexOf('</script>'))).digest('base64');
 function expose(html, avant = '') {
   const i = html.lastIndexOf('habille();try{if(!saine');
   if (i < 0) throw new Error('point d\'insertion introuvable dans index.html');
-  const page = html.slice(0, i) + `window.T={${EXPOSE.join(',')},get M(){return M},get q(){return q},get ac(){return ac},get mix(){return mix},get tension(){return tension},get combo(){return combo},get sess(){return sess},setSess(s){sess=s}};${avant}\n` + html.slice(i);
-  return page.replace(/'sha256-[^']+'(?=;)/, `'sha256-${empreinte(page)}'`); // le script a change, son empreinte aussi : la protection reste active pendant les tests
+  return html.slice(0, i) + `window.T={${EXPOSE.join(',')},get M(){return M},get q(){return q},get ac(){return ac},get mix(){return mix},get tension(){return tension},get combo(){return combo},get sess(){return sess},setSess(s){sess=s}};${avant}\n` + html.slice(i);
 }
 function page() {
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'carton-')), 'essai.html');

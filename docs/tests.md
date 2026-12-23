@@ -8,7 +8,7 @@ Il faut Node.js 20 ou plus récent.
 
 ```bash
 cd tests
-npm ci
+npm install
 npx playwright install chromium
 npm test
 ```
@@ -29,16 +29,11 @@ Pour une recherche de pannes plus longue : `SINGE=150 GRAINE=42 TOUT=1 node robu
 | `parcours.js` | cadeau, jeu sans réseau, défi entre copains (mêmes questions des deux côtés), carte de joueur créée puis relue après recompression, réduction et capture d'écran, points de retour, mémoire abîmée ou refusée, remise à zéro et annulation, absence de mot technique à l'écran, reprise d'une compétition, surprise invisible au départ puis atteignable |
 | `appareil.js` | musique selon la tension, silence hors de l'écran, niveau de chaque effet ; jauge fidèle au chrono, effets retirés ou absents si les animations sont coupées ; temps de jeu avec une horloge simulée ; installation et ouverture avec un réseau lent ; aucune autorisation sensible demandée |
 | `robustesse.js` | appuis au hasard sur tous les écrans ; mémoire abîmée valeur par valeur ; coupure à chaque étape d'une partie et d'une compétition ; jeu ouvert deux fois ; appareil ancien, mémoire refusée ou pleine ; écran de secours ; réponses défaillantes du réseau |
-| `securite.js` | textes piégés dans les liens et dans la mémoire, sur tous les écrans ; script inconnu refusé ; aucun envoi vers un autre site |
 | `webkit.js` | à part de la suite : tous les jeux, les compétitions, la carte et le son sur WebKit, le moteur de Safari |
 | `affichage.js` | 33 écrans à quatre largeurs, dont une en grand texte ; aucun débordement ; règles d'accessibilité automatiques |
 | `documentation.js` | chaque jeu, compétition, succès, réglage, chapitre, rang, écran et fichier est cité dans la documentation ; les liens internes et les images existent ; aucun fichier du dépôt ne contient de donnée privée |
 | `images.js` | à part de la suite : refait les images du README |
 | `outils.js` | fonctions communes. Il ouvre une copie temporaire du jeu dont les fonctions internes sont accessibles |
-
-## Sur GitHub
-
-La suite se lance seule à chaque envoi sur `main` et à chaque demande de fusion. La mise en ligne attend qu'elle passe, voir [Mettre en ligne](technique.md#mettre-en-ligne).
 
 ## Contrôles à faire à la main
 

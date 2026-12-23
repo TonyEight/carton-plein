@@ -8,7 +8,7 @@ const ECRANS = {
   ...Object.fromEntries(['carriere', 'palmares', 'onze', 'match', 'geste', 'arbitre', 'oeil', 'lecture', 'ecole', 'extreme', 'blason', 'champion'].map(m => ['jeu ' + m, `T.lance("${m}")`])),
   reponse: 'T.lance("carriere");T.fin(true)', erreur: 'T.lance("onze");T.fin(false,"Raté")', tirs: 'T.tirs(null)', tableau: 'T.commence("cm","France")',
   fort: 'T.commence("c1","Borussia Mönchengladbach");T.M.coupe.fort=[0];T.joue()', choix: `T.commence("cm","France");Object.assign(T.M.coupe,{nq:3,sc:[2,2],${FILM}});T.joue()`, contre: `T.commence("cm","France");Object.assign(T.M.coupe,{nq:3,att:"contre",sc:[2,2],${FILM}});T.joue()`,
-  temps: `T.commence("cm","France");Object.assign(T.M.coupe,{nq:4,vu:4,sc:[3,2],${FILM}});T.joue()`, championnat: 'T.commence("FRA","Lens");T.joue()', defi: 'T.commence("sifflet",null)', signal: 'for(let i=0;i<4000;i++){T.lance("arbitre");if(/Montre le signal : remplacement/.test(T.q.titre))break}',
+  temps: `T.commence("cm","France");Object.assign(T.M.coupe,{nq:4,vu:4,sc:[3,2],${FILM}});T.joue()`, championnat: 'T.commence("FRA","Lens");T.joue()', defi: 'T.commence("sifflet",null)',
   victoire: `T.commence("cm","France");Object.assign(T.M.coupe,{nq:5,sc:[4,2],${FILM}});T.joue()`, trophee: 'T.commence("bleus",null);Object.assign(T.M.coupe,{j:10,ok:11,bons:9});T.joue()'
 };
 const M = { prenom: 'Test', anim: false, vit: 'sans', xp: 2600, tro: { 'cm-espoir': 1 }, suc: { but: 1 }, album: { 'j:Pelé': 3, 'j:Zinédine Zidane': 1 }, stat: { carriere: [5, 9], onze: [1, 6] }, hist: { '2026-12-22': [100, 3, 5] } };

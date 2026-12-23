@@ -66,13 +66,11 @@ flowchart LR
 | `sw.js` | copie hors réseau, active seulement en ligne |
 | `carton.webmanifest`, `icone-192.png`, `icone-512.png` | fiche et icônes d'installation |
 | `icone.png` | icône de l'écran d'accueil du téléphone |
-| `build/gabarit.html` | tout le code et tout le style, avec quatre repères remplacés à la construction |
+| `build/gabarit.html` | tout le code et tout le style, avec trois repères remplacés à la construction |
 | `build/construire.py` | croise les données, les contrôle et produit la page |
 | `build/donnees.json` | les données finales, produites par la construction |
 | `build/` (autres fichiers) | données saisies, décrites dans [Données](donnees.md) |
 | `tests/` | tests automatiques, décrits dans [Tests](tests.md) |
-| `.github/` | contrôle et mise en ligne automatiques, modèles de tickets, règles de la branche `main` |
-| `SECURITY.md`, `CONTRIBUTING.md` | signaler une faille, proposer un changement |
 | `docs/` | cette documentation, et les images du README dans `docs/images/` |
 
 ## Construire le jeu
@@ -111,7 +109,6 @@ Le script réécrit `build/donnees.json` et `index.html`. Il s'arrête sur une i
 | `/*POLICES*/` | les polices en base64 |
 | `"__DONNEES__"` | le JSON des données, avec `</` neutralisé |
 | `__DATE__` | la date de construction |
-| `__PROTECTION__` | la règle de sécurité de la page, voir [Sécurité et vie privée](#sécurité-et-vie-privée) |
 
 ### Vérifier une construction
 
@@ -407,8 +404,6 @@ Le jeu garde l'évènement `beforeinstallprompt` dans `invite` et affiche un bou
 ## Sécurité et vie privée
 
 - **Aucune donnée envoyée** : ni mesure d'audience, ni compte, ni cookie. L'hébergeur de la page voit une visite, comme pour tout site.
-- **Page verrouillée** : une règle de sécurité (Content-Security-Policy) placée en tête de page autorise seulement les deux scripts du jeu, reconnus à leur empreinte. Tout autre script est refusé, et rien ne peut être envoyé à un autre site. `construire.py` calcule ces empreintes : un script modifié à la main dans `index.html` ne démarre pas.
-- **Adresse partagée** : toutes les pages GitHub d'un même compte partagent la mémoire du navigateur. Une autre page du compte pourrait donc lire la progression : y publier seulement du code de confiance.
 - **Textes venus de l'extérieur** : les prénoms et les noms passent par `propre`, puis par `E` avant d'entrer dans la page.
 - **Cartes relues** : contenu contrôlé valeur par valeur, et rien ne change sans l'accord de la personne. Une image sans motif valide est refusée.
 - **Scores** : ils sont modifiables par une personne qui sait le faire, dans son navigateur ou dans un lien. C'est sans conséquence pour un jeu entre amis.
@@ -417,31 +412,13 @@ Le jeu garde l'évènement `beforeinstallprompt` dans `invite` et affiche un bou
 
 ## Mettre en ligne
 
-`.github/workflows/jeu.yml` s'en charge à chaque envoi sur `main` :
+1. Rendre le dépôt public si le compte GitHub est gratuit : "Settings", "Change visibility".
+2. Dans "Settings", "Pages", choisir "Deploy from a branch", la branche `main` et le dossier `/ (root)`.
+3. Ouvrir l'adresse au bout de quelques minutes et jouer une partie sur un téléphone.
 
-1. Il vérifie que `index.html` correspond au code, avec `python3 -I build/construire.py --verifie`.
-2. Il lance tous les tests.
-3. Si tout passe et que le dépôt est public, il met en ligne les seuls fichiers utiles : la page, `sw.js`, la fiche d'installation, les icônes et la licence.
+Un dépôt public montre aussi son historique : chaque commit porte le nom et l'adresse mail de son auteur. GitHub fournit une adresse anonyme pour éviter de montrer la sienne, dans "Settings", "Emails".
 
-Un envoi qui casse le jeu n'arrive donc pas jusqu'aux personnes qui jouent. Une demande de fusion passe les deux premières étapes, sans mise en ligne. Un bouton "Run workflow", dans l'onglet "Actions", relance le tout à la main.
-
-Les outils externes du contrôle sont fixés à une version exacte, et chaque tâche reçoit seulement les droits nécessaires. Dependabot propose les mises à jour une fois par mois.
-
-Un autre hébergeur de fichiers convient aussi. Hors `.github.io`, il faut adapter `ADR`, le lien du README et la condition d'enregistrement de `sw.js`.
-
-### Les réglages du dépôt
-
-Ces réglages vivent sur GitHub et non dans les fichiers. Pour une copie du projet, les refaire dans cet ordre. Plusieurs n'existent, avec un compte gratuit, qu'une fois le dépôt public.
-
-| Où, dans "Settings" | Réglage |
-|---|---|
-| General | dépôt public ; "Projects" et "Wiki" décochés ; fusion par "squash" seulement ; branches supprimées après fusion |
-| Rules, Rulesets | "Import a ruleset" avec `.github/rulesets/main.json` : `main` ne peut être ni supprimée ni réécrite |
-| Actions, General | approbation demandée pour toute contribution externe ; droits en lecture seule ; Actions ne peut pas approuver une fusion |
-| Advanced Security | signalement privé des failles, alertes Dependabot, analyse CodeQL par défaut, détection et blocage des secrets |
-| Pages | source "GitHub Actions" ; HTTPS imposé |
-
-Un dépôt public montre aussi son historique : chaque commit porte le nom et l'adresse mail de son auteur. GitHub fournit une adresse anonyme pour éviter de montrer la sienne, dans "Settings", "Emails" du compte.
+Chaque envoi sur `main` met ensuite la page à jour. Un autre hébergeur de fichiers convient aussi : `index.html`, `sw.js`, `carton.webmanifest` et les trois icônes suffisent. Hors `.github.io`, il faut adapter `ADR`, le lien du README et la condition d'enregistrement de `sw.js`.
 
 ## Recettes de modification
 

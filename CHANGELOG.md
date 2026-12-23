@@ -4,12 +4,6 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 ## 2026-12-23
 
-### Sécurité
-
-- **Page verrouillée** : seuls les scripts du jeu s'exécutent, et rien ne peut partir vers un autre site.
-- **Mise en ligne contrôlée** : elle se fait seulement si la page correspond au code et si tous les tests passent.
-- **Projet** : guide de contribution, signalement privé des failles, modèles de tickets et mises à jour automatiques des outils.
-
 ### Surprise
 
 - Quelque chose se cache dans le jeu. À chacun de le trouver.
