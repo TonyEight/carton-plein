@@ -103,6 +103,14 @@ async function divers() {
   await p.goBack().catch(() => {}); await p.waitForTimeout(450); dit(await p.evaluate(() => !!document.querySelector('.hero')), 'la liste des reglages ne ramene pas a l\'accueil');
   /* accueil : l'onglet choisi est retenu, l'action en jaune est la bonne */
   const jaune = () => p.evaluate(() => [...document.querySelectorAll('.hero .btn:not(.sec)')].map(b => b.id).join()); dit(await jaune() === 'jour', 'le defi du jour n\'est pas mis en avant');
+  /* chaque ligne des reglages ouvre le bon ecran, et le bouton comme le telephone ramenent a la liste */
+  { const g = await onglet({ xp: 900 }), liste = () => g.evaluate(() => [...document.querySelectorAll('[data-va]')].map(b => [b.dataset.va, b.querySelector('b').textContent])); await g.evaluate(() => T.reglages()); await g.waitForTimeout(400);
+    for (const [k, nom] of await liste()) for (const par of k === 'par' ? ['tel'] : ['bouton', 'tel']) {
+      await touche(g, `[data-va=${k}]`); await g.waitForTimeout(400); dit(await g.evaluate(n => [...document.querySelectorAll('h2')].some(h => h.checkVisibility() && h.textContent.trim() === n), nom), `reglages : "${nom}" n'ouvre pas son ecran`);
+      if (par === 'bouton') await touche(g, '.retz').catch(() => dit(false, `reglages : "${nom}" sans bouton de retour`)); else await g.goBack().catch(() => {}); await g.waitForTimeout(400);
+      if (!(await liste()).length) { dit(false, `reglages : "${nom}" ne ramene pas a la liste (${par})`); await g.evaluate(() => T.reglages()); await g.waitForTimeout(400); }
+    }
+    await g.evaluate(() => T.infos()); dit(await g.evaluate(() => { const l = [...document.querySelectorAll('#app a[href^=http]')]; return l.length > 5 && l.every(a => a.target === '_blank' && /noopener/.test(a.rel)); }), 'un lien des sources remplace le jeu'); }
   /* un espace : l'onglet est retenu, la consigne ne vient qu'au premier essai, et Quitter ramene d'ou l'on vient */
   await touche(p, '.portes [data-v=quiz]'); await p.waitForTimeout(450); await touche(p, '[data-oa=matchs]'); await p.waitForTimeout(450); await touche(p, '[data-m=match]'); await p.waitForTimeout(450);
   dit(await p.evaluate(() => !!document.querySelector('.regle') && !T.q), 'le premier essai ne montre pas la consigne'); await touche(p, '#go'); await p.waitForTimeout(450); await p.evaluate(() => T.fin(true)); await p.waitForTimeout(450); await touche(p, '.haut [data-v=retour]'); await p.waitForTimeout(450);

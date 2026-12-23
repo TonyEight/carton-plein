@@ -4,6 +4,16 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 ## 2026-12-23
 
+### L'arène, nouvel habillage
+
+- **Accueil** : le joueur est entouré d'une aura à la couleur du club, qui grandit avec le rang.
+- **Avant un match** : les deux maillots se percutent, puis le match commence.
+- **But** : l'écran passe au noir et se brise en éclats.
+- **Série de bonnes réponses** : un regard s'allume et traverse l'écran.
+- **Trophée** : la remise se fait de nuit, sous les projecteurs.
+- **Ton** : des phrases qui donnent envie de se dépasser.
+- Le réglage "Animations" coupe tout mouvement, comme avant.
+
 ### Choisir son jeu
 
 - **Trois espaces** : "Compétitions", "Quiz" et "Entraînement". Chaque jeu a une seule place, rangée par sujet.
@@ -19,6 +29,7 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 - **Accueil** : la partie à reprendre passe en premier, et une seule action est mise en avant.
 - **Réglages** : une liste courte montre chaque valeur en cours, et chaque zone a son petit écran.
 - **Bouton retour du téléphone** : dans une zone, il ramène à la liste des réglages.
+- **Corrections** : "Jouer avec un copain" a son bouton de retour, et les liens des sources s'ouvrent à part, sans remplacer le jeu.
 
 ### Espace parent
 

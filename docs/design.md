@@ -2,7 +2,7 @@
 
 ## L'intention
 
-Le jeu s'adresse d'abord à un public adolescent, et reste agréable pour un adulte. L'habillage s'appelle "nuit de match" : un stade éclairé, la tension d'un grand soir, l'énergie d'une page de manga sportif.
+Le jeu s'adresse d'abord à un public adolescent, et reste agréable pour un adulte. L'habillage s'appelle "l'arène" : un terrain fermé, la nuit, une lueur électrique et l'intensité d'un manga de compétition. Chaque écran dit la même chose : le match se joue sur toi.
 
 Quatre principes :
 
@@ -17,9 +17,13 @@ Quatre principes :
 |---|---|
 | Deux cartons, jaune et rouge | la marque, l'icône, les repères de titre |
 | Coupe diagonale | boutons, panneaux, fond, tableau de score |
-| Trame de points | profondeur des fonds et des cartes de compétition |
+| Filet hexagonal | le terrain fermé : fond de page, espaces, cartes de compétition |
+| Trame de points | profondeur de l'affiche et des fiches de réponse |
 | Lignes de vitesse | affiche de l'accueil, moments forts, but marqué, trophée |
-| Joueur de dos | affiche de l'accueil |
+| Joueur de dos et son aura | affiche de l'accueil. L'aura grandit avec le rang, de "Ramasseur de balles" à "Légende du foot" |
+| Regard qui s'allume | affiche de l'accueil, moments forts, séries de bonnes réponses |
+| Face-à-face | avant chaque match de coupe et chaque choc de championnat : les deux maillots se percutent |
+| Écran brisé | but, victoire, question en or |
 | Bandeau en travers | but, victoire, question en or |
 
 ## Les couleurs
@@ -30,13 +34,14 @@ Quatre principes :
 | Fond | `--fond` | `#080b1c` | arrière-plan |
 | Nuit | `--nuit` | `#141c5c` | grands aplats |
 | Bleu | `--bleu` | `#2338d6` | couleur principale, chrono |
+| Lueur | `--neon` | `#3fd0ff` | aura, regard, filet, liserés. Elle décore, l'information passe par le texte |
 | Jaune | `--jaune` | `#ffde3b` | action, réussite |
 | Rouge | `--rouge` | `#e3242f` | danger, but encaissé, moment fort |
 | Vert | `--vert` | `#1f8f4e` | terrain |
 | Gris | `--gris` | `#5a6283` | textes secondaires |
 | Filet, pâle | `--filet`, `--pale` | `#d5daec`, `#eef1fb` | traits et fonds de liste |
 
-**Les couleurs du club** : `habille()` choisit la couleur la plus vive du club préféré, puis l'assombrit pour obtenir `--bleu`, `--nuit` et `--fond`. Le texte blanc reste ainsi lisible avec tous les clubs. Le jaune et le rouge ne changent pas, car ils portent un sens.
+**Les couleurs du club** : `habille()` choisit la couleur la plus vive du club préféré, puis l'assombrit pour obtenir `--bleu`, `--nuit` et `--fond`. Le texte blanc reste ainsi lisible avec tous les clubs. La même couleur, poussée et éclaircie, donne `--neon`. Le jaune et le rouge ne changent pas, car ils portent un sens.
 
 **Les métaux** : bronze, argent et or correspondent aux niveaux Espoir, Pro et Légende.
 
@@ -57,15 +62,22 @@ Le rythme est celui d'une page de manga : arrivée brève, arrêt net, choc.
 | Moment | Effet | Durée |
 |---|---|---|
 | Nouvelle question | lame de lumière, blocs en cascade | 0,3 seconde |
-| Bonne réponse | éclair léger, traits depuis le doigt | 0,4 seconde |
-| But | le ballon fonce vers l'écran, puis le bandeau | 1,15 seconde |
+| Bonne réponse | éclair léger, une entaille et des traits partent du doigt | 0,4 seconde |
+| But | l'écran passe au noir, le ballon fonce, le bandeau tranche, puis tout se brise en éclats | 1,15 seconde |
+| Avant-match | les deux camps entrent de chaque côté, la foudre les sépare, "VS" claque | 0,65 seconde |
 | Moment fort | trois bandes, titre qui claque, rayons saccadés | 0,4 seconde, puis en boucle |
-| Série | compteur et liseré animé | tant que la série dure |
+| Série de 3, 5, 8, 12 ou 20 | le regard traverse l'écran | 1,05 seconde |
+| Pendant la série | en-tête de nuit, compteur, liseré animé, filet qui pulse | tant que la série dure |
+| Aura et regard | battement par à-coups, comme un dessin animé | en boucle |
 
 - Aucun effet ne retarde un appui.
 - Un seul éclair par réponse, bref et à demi transparent, pour ménager les yeux.
 - Les confettis sont réservés aux qualifications, aux trophées et aux parties parfaites.
 - Le réglage "Animations" et celui du système coupent tout mouvement décoratif.
+
+## La voix
+
+Le jeu parle d'ambition et encourage toujours : "Un seul numéro 10 sur le terrain. Prouve que c'est toi.", "Tu imposes ton jeu.", "Ça, c'était l'échauffement. Reviens plus fort." Une phrase par écran suffit. Les consignes, elles, restent neutres et claires.
 
 ## Le son
 
@@ -87,6 +99,6 @@ Ces images montrent toujours un jeu neuf, sans prénom ni progression.
 
 ## Œuvres et marques
 
-Tous les dessins sont écrits pour ce jeu. Les codes utilisés (lignes de vitesse, trame, plongée dans l'action) appartiennent au langage courant de la bande dessinée et de l'affiche sportive.
+Tous les dessins sont écrits pour ce jeu. Les codes utilisés (lignes de vitesse, trame, aura, regard en gros plan, plongée dans l'action) appartiennent au langage courant de la bande dessinée et de l'affiche sportive.
 
 Pour rester dans ce cadre, le jeu n'utilise aucun personnage, logo, titre, phrase ou symbole propre à une série existante. Il ne montre pas non plus de blason de club, de logo de compétition, de trophée officiel ni de visage de joueur. Les maillots et les trophées sont des formes simplifiées. La musique et les effets sont originaux et ne reprennent aucun thème existant. Toute nouvelle illustration ou musique doit suivre la même règle.
