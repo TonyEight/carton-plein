@@ -1295,10 +1295,10 @@ function panneauP(t=''){const o=lisPar(),b=bloqueP(o),we=o.we&&finSem(isoJ()),r=
  <h3>Temps de jeu par jour</h3>${segP('lim',LIMITES.map(m=>[m,m+' min']),o.lim)}<h3>Week-end libre</h3>${segP('we',[[true,'Oui'],[false,'Non']],o.we)}<p>Du samedi au dimanche soir, sans limite.</p>
  <h3>Le code</h3>${actP([['code','Changer le code'],['stop','Désactiver l\'espace parent']])}<p>Actif depuis le ${jma(o.dep)}. Si l'espace parent se retrouve désactivé tout seul, les données du navigateur ont été effacées.</p>`);if(t){verrou().scrollTop=y;VP('#pz').scrollIntoView({block:'nearest'})}}
 /* un geste du parent : il faut avoir donne le code juste avant */
-let stopP=0;
 function clicP(e){const b=e.target.closest('[data-p]');if(!b)return;const[k,x]=b.dataset.p.split(':');if(k==='sort'){cleP=null;return sortP()}if(k==='entre'){cleP=null;return parent()}if(k==='oubli')return oubliP();if(cleP!=='oui')return;
  if(k==='code')return nouveauP('change');const o=lisPar();let t='Enregistré.';
- if(k==='stop'){const n=performance.now();if(n-stopP>5000||n-stopP<400){if(n-stopP>5000){stopP=n;b.textContent='Confirmer : désactiver'}return}o.h=o.sel='';o.bloc=null;o.u.m=0;met(CLEP,o);cleP=null;const z=$('.tmp');if(z)z.remove();offre='L\'espace parent est désactivé.';if($('#r-par'))reglages();return sortP()}
+ if(k==='panneau')return panneauP();if(k==='stop')return voile('parent',`<h2 id="pt">Désactiver ?</h2><p>Il n'y aura plus de limite de temps, ni de compteur, ni de code. La progression est gardée.</p><div class="rang"><button class="btn" data-p="stopoui">Oui, désactiver</button><button class="btn sec" data-p="panneau">Non, garder</button></div>`);
+ if(k==='stopoui'){o.h=o.sel='';o.bloc=null;o.u.m=0;met(CLEP,o);cleP=null;const z=$('.tmp');if(z)z.remove();offre='L\'espace parent est désactivé.';if($('#r-par'))reglages();return sortP()}
  if(k==='plus'){const m=+x;if(!m){o.u.m=0;offre='';t='L\'ajout est annulé.'}else if(m===LIBRE){o.u.m=LIBRE;offre='Un parent t\'a laissé le <b>temps libre</b> jusqu\'à ce soir.';t='Temps libre jusqu\'à ce soir.'}else{o.u.m=Math.min(600,Math.max(o.u.m,Math.ceil(o.u.s/60)-o.lim)+m);offre=`Un parent t'a ajouté <b>${m} minutes</b>.`;t=`${m} minutes ajoutées.`}resteAv=null}
  if(k==='bloc'){o.bloc=x===''?null:x==='x'?'x':isoJ(+x);if(o.bloc)offre='';t=o.bloc?'Le jeu est en pause.':'Le jeu est relancé.'}
  if(k==='lim'){o.lim=+x;resteAv=null}if(k==='we')o.we=x==='true';met(CLEP,o);panneauP(t)}

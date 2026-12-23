@@ -9,6 +9,7 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 - **Temps de jeu** : de 30 à 45 minutes par jour, libre le week-end si le parent le souhaite.
 - **Alertes** : le temps restant s'affiche en haut de l'écran, avec un message à 10 minutes, 5 minutes et à la dernière.
 - **Un parent peut**, avec son code : ajouter du temps pour la journée ou mettre le jeu en pause.
+- **Désactiver** : une question claire le confirme, puis le compteur disparaît.
 - **Code oublié** : un code de secours à usage unique permet d'en choisir un nouveau.
 
 ### Surprise
