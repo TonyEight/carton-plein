@@ -111,3 +111,97 @@ Chicago Fire|États-Unis|rouge|Soldier Field|les Pompiers|#c8102e|#0a174a
 Orlando City|États-Unis|violet|Inter and Co Stadium|les Lions|#5e2a8c|#ffffff
 Real Salt Lake|États-Unis|bordeaux et bleu|America First Field|les Bordeaux|#b30838|#0a2240
 Colorado Rapids|États-Unis|bordeaux et bleu ciel|Dick's Sporting Goods Park|les Rapides|#862633|#8bb8e8
+Lorient|France|orange et noir|Le Moustoir|les Merlus|#f58113|#111111
+Le Havre|France|bleu ciel et bleu marine|Stade Océane|le club doyen|#8ccbf2|#14285a
+Angers|France|noir et blanc|Raymond-Kopa|le SCO|#111111|#ffffff
+Sochaux|France|jaune et bleu|Auguste-Bonal|les Lionceaux|#fbd917|#14285a
+Bastia|France|bleu|Armand-Cesari|les Bleus de Furiani|#1a4fb4|#ffffff
+Caen|France|bleu et rouge|Michel-d'Ornano|les Vikings|#14285a|#d8202c
+Troyes|France|bleu et blanc|Stade de l'Aube|l'ESTAC|#2a6fd0|#ffffff
+Le Mans|France|rouge et jaune|MMArena|les Sang et Or de la Sarthe|#d8202c|#f5c400
+AZ Alkmaar|Pays-Bas|rouge et blanc|AFAS Stadion|les Têtes de fromage|#d8202c|#ffffff
+FC Twente|Pays-Bas|rouge|De Grolsch Veste|les Tukkers|#d8202c|#ffffff
+Club Bruges|Belgique|bleu et noir|Jan-Breydel|les Blauw en Zwart|#1a5cc0|#111111
+Standard de Liège|Belgique|rouge et blanc|Maurice-Dufrasne, dit Sclessin|les Rouches|#d8202c|#ffffff
+Genk|Belgique|bleu et blanc|Cegeka Arena|les Bleus du Limbourg|#1a4fb4|#ffffff
+La Gantoise|Belgique|bleu et blanc|Planet Group Arena|les Buffalos|#1a4fb4|#ffffff
+Wolfsburg|Allemagne|vert et blanc|Volkswagen Arena|les Loups|#5fae2e|#ffffff
+RB Leipzig|Allemagne|blanc et rouge|Red Bull Arena de Saxe|les Taureaux rouges|#ffffff|#d8202c
+Mayence|Allemagne|rouge et blanc|Mewa Arena|les Carnavaliers|#d8202c|#ffffff
+Hoffenheim|Allemagne|bleu et blanc|PreZero Arena|le club du village|#1a4fb4|#ffffff
+SC Fribourg|Allemagne|rouge et blanc|Europa-Park Stadion|les Brésiliens de Brisgau|#d8202c|#ffffff
+Union Berlin|Allemagne|rouge et blanc|An der Alten Försterei|les Hommes de fer|#d8202c|#fbd917
+Hertha BSC|Allemagne|bleu et blanc|Stade olympique de Berlin|la Vieille Dame de Berlin|#1a4fb4|#ffffff
+FC St. Pauli|Allemagne|marron et blanc|Millerntor|les Pirates|#5b3a26|#ffffff
+Hanovre|Allemagne|rouge|Heinz von Heiden Arena|les Rouges|#b5121b|#111111
+Crystal Palace|Angleterre|rouge et bleu|Selhurst Park|les Aigles|#1a4fb4|#d8202c
+Brighton|Angleterre|bleu et blanc|Amex Stadium|les Mouettes|#1a5cc0|#ffffff
+Wolverhampton|Angleterre|or et noir|Molineux|les Loups anglais|#f5a800|#111111
+Southampton|Angleterre|rouge et blanc|St Mary's|les Saints|#d8202c|#ffffff
+Fulham|Angleterre|blanc et noir|Craven Cottage|les Cottagers|#ffffff|#111111
+Sunderland|Angleterre|rouge et blanc|Stadium of Light|les Black Cats|#d8202c|#ffffff
+Bournemouth|Angleterre|rouge et noir|Vitality Stadium|les Cherries|#d8202c|#111111
+Burnley|Angleterre|bordeaux et bleu ciel|Turf Moor|les Clarets|#6c1d45|#99d6ea
+Stoke City|Angleterre|rouge et blanc|bet365 Stadium|les Potiers|#d8202c|#ffffff
+Swansea City|Pays de Galles|blanc|Swansea.com Stadium|les Cygnes|#ffffff|#111111
+Middlesbrough|Angleterre|rouge et blanc|Riverside|le Boro|#d8202c|#ffffff
+Portsmouth|Angleterre|bleu|Fratton Park|Pompey|#1a4fb4|#ffffff
+Queens Park Rangers|Angleterre|bleu et blanc|Loftus Road|les Hoops|#1a5cc0|#ffffff
+Celta Vigo|Espagne|bleu ciel|Balaídos|les Célestes de Galice|#8ccbf2|#ffffff
+Espanyol|Espagne|bleu et blanc|RCDE Stadium|les Perruches|#1a5cc0|#ffffff
+Majorque|Espagne|rouge et noir|Son Moix|les Vermillons|#d8202c|#111111
+Real Saragosse|Espagne|blanc et bleu|La Romareda|les Maños|#ffffff|#1b4fa0
+Getafe|Espagne|bleu|Coliseum|les Azulones|#1a4fb4|#ffffff
+Osasuna|Espagne|rouge et bleu marine|El Sadar|les Rojillos|#d8202c|#14285a
+Gérone|Espagne|rouge et blanc|Montilivi|les Blanc-et-rouge de Catalogne|#d8202c|#ffffff
+Málaga|Espagne|bleu ciel et blanc|La Rosaleda|les Anchois|#4aa3df|#ffffff
+Bologne|Italie|rouge et bleu|Renato-Dall'Ara|les Rossoblù d'Émilie|#a01c2c|#14285a
+Udinese|Italie|blanc et noir|Bluenergy Stadium, dit Friuli|les Petits zèbres|#ffffff|#111111
+Genoa|Italie|rouge et bleu|Luigi-Ferraris|le Griffon|#a01c2c|#14285a
+Palermo|Italie|rose et noir|Renzo-Barbera|les Aigles roses|#f3a6c4|#111111
+Cagliari|Italie|rouge et bleu|Unipol Domus|les Sardes|#a01c2c|#14285a
+Chievo Vérone|Italie|jaune et bleu|Marcantonio-Bentegodi|les Ânes volants|#fbd917|#1a4fb4
+Sassuolo|Italie|vert et noir|Mapei Stadium|les Neroverdi|#0f8a4a|#111111
+Côme|Italie|bleu|Giuseppe-Sinigaglia|les Lariani|#1a5cc0|#ffffff
+Braga|Portugal|rouge et blanc|Stade municipal, creusé dans une carrière|les Guerriers du Minho|#d8202c|#ffffff
+Boavista|Portugal|damier noir et blanc|Bessa|les Panthères|#111111|#ffffff
+Olympiakos|Grèce|rouge et blanc|Karaïskakis|Thrylos, la légende|#d8202c|#ffffff
+Panathinaikos|Grèce|vert et blanc|Apostolos-Nikolaïdis|le Trèfle|#0f7a43|#ffffff
+AEK Athènes|Grèce|jaune et noir|Agia Sophia|l'Aigle à deux têtes|#fbd917|#111111
+PAOK Salonique|Grèce|noir et blanc|Toumba|l'Aigle du nord|#111111|#ffffff
+Beşiktaş|Turquie|noir et blanc|Tüpraş Stadyumu|les Aigles noirs|#111111|#ffffff
+Trabzonspor|Turquie|bordeaux et bleu|Papara Park|la Tempête de la mer Noire|#7a1f3a|#4aa3df
+Chakhtar Donetsk|Ukraine|orange et noir|Donbass Arena|les Mineurs|#f58113|#111111
+Zénith Saint-Pétersbourg|Russie|bleu ciel et blanc|Gazprom Arena|les Bleu-blanc-ciel|#4aa3df|#ffffff
+CSKA Moscou|Russie|rouge et bleu|VEB Arena|le club de l'armée|#d8202c|#14285a
+Spartak Moscou|Russie|rouge et blanc|Loukoïl Arena|le club du peuple|#d8202c|#ffffff
+FC Bâle|Suisse|rouge et bleu|Parc Saint-Jacques|les Bebbi|#d8202c|#1a4fb4
+Young Boys|Suisse|jaune et noir|Wankdorf|YB|#fbd917|#111111
+Red Bull Salzbourg|Autriche|blanc et rouge|Red Bull Arena d'Autriche|les Taureaux|#ffffff|#d8202c
+Brøndby|Danemark|jaune et bleu|Brøndby Stadion|les Garçons de l'ouest|#fbd917|#1a4fb4
+FC Copenhague|Danemark|blanc et bleu|Parken|les Lions|#ffffff|#1a4fb4
+Malmö FF|Suède|bleu ciel|Eleda Stadion|les Bleu ciel|#7fc3ea|#ffffff
+Rosenborg|Norvège|blanc et noir|Lerkendal|les Enfants des Trolls|#ffffff|#111111
+Dinamo Zagreb|Croatie|bleu|Maksimir|les Modri|#1a4fb4|#ffffff
+Hajduk Split|Croatie|blanc, bleu et rouge|Poljud|les Maîtres de la mer|#ffffff|#1a4fb4
+Partizan Belgrade|Serbie|noir et blanc|Stade du Partizan|les Fossoyeurs|#111111|#ffffff
+Sparta Prague|Tchéquie|grenat|Letná|le Sparta de fer|#7a1f3a|#ffffff
+Legia Varsovie|Pologne|blanc et vert|Stade de l'Armée polonaise|les Militaires|#ffffff|#0f8a4a
+Independiente|Argentine|rouge|Libertadores de América|les Diables rouges d'Avellaneda|#d8202c|#ffffff
+Racing Club|Argentine|rayé bleu ciel et blanc|El Cilindro|l'Académie|#8ccbf2|#ffffff
+San Lorenzo|Argentine|bleu et rouge|Nuevo Gasómetro|les Corbeaux|#14285a|#d8202c
+Estudiantes|Argentine|rouge et blanc|Jorge Luis Hirschi|les Pincharratas|#d8202c|#ffffff
+Newell's Old Boys|Argentine|rouge et noir|Marcelo Bielsa|les Lépreux|#d8202c|#111111
+Grêmio|Brésil|bleu, noir et blanc|Arena do Grêmio|le Tricolore du sud|#4aa3df|#111111
+Internacional|Brésil|rouge|Beira-Rio|le Colorado|#d8202c|#ffffff
+Cruzeiro|Brésil|bleu|Mineirão|le Renard|#1a4fb4|#ffffff
+Atlético Mineiro|Brésil|noir et blanc|Arena MRV|le Coq de Minas|#111111|#ffffff
+Fluminense|Brésil|grenat, vert et blanc|Maracanã, partagé avec un grand rival|le Tricolore de Rio|#7a1f3a|#0f8a4a
+Vasco da Gama|Brésil|noir et blanc|São Januário|le Géant de la colline|#111111|#ffffff
+Botafogo|Brésil|noir et blanc|Nilton Santos|l'Étoile solitaire|#111111|#ffffff
+Peñarol|Uruguay|jaune et noir|Campeón del Siglo|les Mirasoles|#fbd917|#111111
+Colo-Colo|Chili|blanc et noir|Monumental de Santiago|le Cacique|#ffffff|#111111
+Club América|Mexique|jaune et bleu|Stade Azteca|les Aigles du Mexique|#fbe58a|#14285a
+Al-Ittihad|Arabie saoudite|jaune et noir|Stade du roi Abdallah|les Tigres|#fbd917|#111111
+Kashima Antlers|Japon|rouge|Stade de Kashima|les Bois de cerf|#a01c2c|#14285a
+Urawa Red Diamonds|Japon|rouge|Stade de Saitama|les Reds|#d8202c|#111111

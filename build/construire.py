@@ -133,6 +133,12 @@ for k,js in want.items():
             q=MANU[j['nom']].split(','); j['nat'],j['pos'],j['ne']=q[0],q[1],int(q[2])
         if not j.get('nat') or not j.get('pos'): sansid.append(j['nom'])
 J=[j for j in J if j.get('nat') and j.get('pos')]
+# --- Carrieres ajoutees depuis Wikidata
+DEJA={n(j['nom']) for j in J}
+for a in lignes('carrieres.txt'):
+    if n(a[0]) in DEJA: print('deja la',a[0]); continue
+    DEJA.add(n(a[0])); J.append(dict(nom=a[0],nat=a[1],pos=a[2],ne=int(a[3]),c=fusion(passages(a[5])),leg=0,k=int(a[4])))
+    assert a[2] in 'GDMA' and len(a[2])==1,a
 STARS=set("Achraf Hakimi|Bradley Barcola|Vitinha|Rodri|Raphinha|Vinícius Júnior|Erling Haaland|Ousmane Dembélé|Pedri|Michael Olise|William Saliba|Gianluigi Donnarumma|Khvicha Kvaratskhelia|Marquinhos|Rodrygo|Florian Wirtz|Jules Koundé|Aurélien Tchouaméni|Mike Maignan|Ibrahima Konaté|Cole Palmer|Theo Hernández|Marcus Thuram|Eduardo Camavinga|Rayan Cherki|Victor Osimhen|Alexander Isak|Viktor Gyökeres|Julián Alvarez|Hugo Ekitike|Luis Díaz|Adrien Rabiot|Lautaro Martínez|Federico Valverde|Enzo Fernández|Bruno Fernandes|Son Heung-min|Casemiro|Landon Donovan|Alphonso Davies".split('|'))
 for j in J:
     k=n(j['nom']); ka=ALIAS.get(k,k)
@@ -146,12 +152,12 @@ for j in J:
     j['bo']=[len(b),min((x[1] for x in b),default=0),min((x[0] for x in b if x[1]==min(q[1] for q in b)),default=0)]
     g26=sum(v for (kk,pp,_),v in b26.items() if kk in(k,ka) and pp==j['nat'])
     j['cm']=[sorted(w['ans']) if w else [],(w['b'] if w else 0),g26]
-    j['f']=len(b)*4+(12 if b and j['bo'][1]<=3 else 0)+(w['m']*.7 if w else 0)+g26*2+(9 if j['leg'] else 0)
+    j['f']=len(b)*4+(12 if b and j['bo'][1]<=3 else 0)+(w['m']*.7 if w else 0)+g26*2+(9 if j['leg'] else 0)+max(0,j.get('k',0)-55)*.5
     if j['nom'] in('Pelé','Zico','Sócrates','Romário','Diego Maradona',"N'Golo Kanté",'Olivier Giroud','Raphaël Varane','Robert Pirès','Kingsley Coman','Dominique Rocheteau','Lamine Yamal','Jude Bellingham','Javier Zanetti') or j['nom'] in STARS: j['f']+=60
 # homonymes affiches : unicite
 dup=[k for k,v in collections.Counter(j['nom'] for j in J).items() if v>1]; assert not dup,dup
 J.sort(key=lambda j:-j['f'])
-joueurs=[dict(n=j['nom'],p=j['nat'],o=j['pos'],a=j.get('ne',0),t=1 if i<210 else 2 if i<470 else 3,b=j['bo'] if j['bo'][0] else 0,m=j['cm'] if j['cm'][0] or j['cm'][2] else 0,c=[[c[0],c[1],0 if c[2]==9999 else c[2]]+([1] if c[3] else []) for c in j['c']]) for i,j in enumerate(J) if len(j['c'])>=2 or j['leg']]
+joueurs=[dict(n=j['nom'],p=j['nat'],o=j['pos'],a=j.get('ne',0),t=1 if i<260 else 2 if i<620 else 3,b=j['bo'] if j['bo'][0] else 0,m=j['cm'] if j['cm'][0] or j['cm'][2] else 0,c=[[c[0],c[1],0 if c[2]==9999 else c[2]]+([1] if c[3] else []) for c in j['c']]) for i,j in enumerate(J) if len(j['c'])>=2 or j['leg']]
 print('divergences',diff)
 print('UK par defaut',uk)
 print('joueurs',len(joueurs),'rejets',len(rej),rej[:10],'sans identite',len(sansid),sansid[:60])
@@ -170,6 +176,8 @@ for c,i in C.items():
     q=sum(map(len,pal.values()))
     if i[0] in PN.values() and len([1 for v in pal.values() if v])>=1 and q>=2 :
         clubs.append(dict(n=c,p=i[0],co=i[1],s=i[2],su=i[3],t=1 if q>=8 or i[0]=='France' and q>=5 else 2 if q>=4 else 3,**{k:v for k,v in pal.items() if v}))
+fiches=[dict(n=c,p=i[0],co=i[1],s=i[2],su=i[3]) for c,i in C.items() if c not in {x['n'] for x in clubs}]
+print('fiches',len(fiches),'jamais portes',[c['n'] for c in fiches if c['n'] not in {x[0] for j in joueurs for x in j['c']}])
 print('clubs',len(clubs),[(c['n'],c['t']) for c in clubs])
 tous={v for d in list(T.L.values())+[T.C1,T.C2,T.C3,T.C4,T.CDF] for v in d.values()}
 print('clubs titres sans fiche',sorted(tous-set(C)))
@@ -311,6 +319,10 @@ for y in ED:
 print('editions',plus['ed'])
 plus['jeunes']=[dict(n=a[0],p=a[1],r=a[2],o=a[3],a=int(a[4]),c=[[c[0],c[1],0 if c[2]==9999 else c[2]]+([1] if c[3] else []) for c in fusion(passages(a[5]))],f=a[6]) for a in lignes('jeunes.txt')]
 assert len({j['n'] for j in plus['jeunes']})==len(plus['jeunes']); print('jeunes',len(plus['jeunes']))
+NOMS={j['n'] for j in joueurs}|{j['n'] for j in plus['jeunes']}
+a=open(B+'qr.txt').read().strip().split('|'); plus['qr']=[int(a[0]),a[1]]
+plus['ico']=lignes('iconiques.txt'); assert all(len(a)==4 and a[0] in NOMS for a in plus['ico']),[a[0] for a in plus['ico'] if len(a)!=4 or a[0] not in NOMS]
+for c,f in(('geste','gestes'),('arb','arbitre'),('eco','ecole')): plus[c]=json.load(open(B+f+'.json',encoding='utf8'))
 plus['titres']=dict(cm=T.CM,eu=T.EURO,ca=T.COPA,c1=T.C1,**{k:T.L[k] for k in('FRA','ENG','ESP','ITA','GER','POR','MLS')})
 PARN={}
 for j in joueurs: PARN.setdefault(n(j['n']),j['n'])
@@ -318,8 +330,8 @@ AB={n(a):b for a,b in {'Ronaldo':'Ronaldo (Brésil)','Oleg Blokhin':'Oleg Blokhi
 nom=lambda x:(AB[n(x)] if AB.get(n(x)) in {j['n'] for j in joueurs} else None) or PARN.get(n(x)) or x
 for b in plus['bo']: b[1]=nom(b[1]); b[4]=[nom(x) for x in b[4]]
 print('ballon sans fiche',sorted({x for b in plus['bo'] for x in [b[1]]+b[4]}-{j['n'] for j in joueurs}),[j['n'] for j in joueurs if 'onaldo' in j['n'] or 'hevchenko' in j['n'] or 'lokhin' in j['n'] or 'idane' in j['n']])
-D=dict(joueurs=joueurs,clubs=clubs,sel=sel,tac=json.load(open(B+'tactiques.json',encoding='utf8')),onze=onze,matchs=matchs,coul={**{a[0]:a[1:] for a in lignes('couleurs.txt')},**{k:v[4:6] for k,v in C.items()}},**plus)
-js=json.dumps(D,ensure_ascii=False,separators=(',',':')); open(B+'donnees.json','w',encoding='utf8').write(js); print('taille',len(js.encode()))
+D=dict(joueurs=joueurs,clubs=clubs,fiches=fiches,sel=sel,tac=json.load(open(B+'tactiques.json',encoding='utf8')),onze=onze,matchs=matchs,coul={**{a[0]:a[1:] for a in lignes('couleurs.txt')},**{k:v[4:6] for k,v in C.items()}},**plus)
+js=json.dumps(D,ensure_ascii=False,separators=(',',':')).replace(' & ',' et '); open(B+'donnees.json','w',encoding='utf8').write(js); print('taille',len(js.encode()))
 g=B+'gabarit.html'
 if os.path.exists(g):
     h=open(g,encoding='utf8').read()
