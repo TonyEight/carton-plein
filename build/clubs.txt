@@ -23,7 +23,7 @@ Everton|Angleterre|bleu et blanc|Goodison Park pendant plus d'un siècle, jusqu'
 Leeds United|Angleterre|blanc|Elland Road|les Whites|#ffffff|#e0b000
 Nottingham Forest|Angleterre|rouge|City Ground|le club de Brian Clough|#dd1a22|#ffffff
 Aston Villa|Angleterre|bordeaux et bleu ciel|Villa Park|les Villans|#7a1f3d|#94c5ea
-Tottenham|Angleterre|blanc et bleu marine|Tottenham Hotspur Stadium (longtemps White Hart Lane)|les Spurs|#ffffff|#16204a
+Tottenham|Angleterre|blanc et bleu marine|White Hart Lane jusqu'en 2017, un stade neuf depuis 2019|les Spurs|#ffffff|#16204a
 Derby County|Angleterre|blanc et noir|Pride Park (longtemps Baseball Ground)|les Rams|#ffffff|#111111
 Leicester City|Angleterre|bleu|King Power Stadium|les Foxes|#1f4fb0|#ffffff
 Blackburn Rovers|Angleterre|bleu et blanc|Ewood Park|les Rovers|#1d4fa8|#ffffff
@@ -35,7 +35,7 @@ FC Séville|Espagne|blanc et rouge|Ramón-Sánchez-Pizjuán|le roi de la Ligue E
 Athletic Bilbao|Espagne|rouge et blanc|San Mamés|les Lions|#e0222d|#ffffff
 Real Sociedad|Espagne|bleu et blanc|Anoeta|les Txuri-urdin|#1a5fb0|#ffffff
 Deportivo La Corogne|Espagne|bleu et blanc|Riazor|le Super Depor|#2470c4|#ffffff
-Juventus|Italie|noir et blanc|Juventus Stadium (longtemps Comunale, puis Delle Alpi)|la Vieille Dame|#111111|#ffffff
+Juventus|Italie|noir et blanc|Allianz Stadium de Turin (avant : Comunale, puis Delle Alpi)|la Vieille Dame|#111111|#ffffff
 AC Milan|Italie|rouge et noir|San Siro|les Rossoneri|#d0121f|#111111
 Inter Milan|Italie|noir et bleu|San Siro, appelé aussi Giuseppe-Meazza|les Nerazzurri|#1450a8|#111111
 Naples|Italie|bleu azur|Diego-Armando-Maradona (longtemps San Paolo)|les Partenopei|#1d95dc|#ffffff
@@ -92,3 +92,22 @@ Al-Nassr|Arabie saoudite|jaune et bleu|Al-Awwal Park|les Mondiaux|#fbd917|#1c49a
 Al-Hilal|Arabie saoudite|bleu et blanc|Kingdom Arena|le Leader|#1a5cc0|#ffffff
 Fenerbahçe|Turquie|jaune et bleu marine|Şükrü-Saracoğlu|les Canaris jaunes|#fbe11c|#14285a
 Inter Miami|États-Unis|rose et noir|Inter Miami CF Stadium|les Hérons|#f5b5c8|#111111
+LA Galaxy|États-Unis|blanc, bleu marine et or|Dignity Health Sports Park|les Galactiques de Los Angeles|#ffffff|#0b2350
+DC United|États-Unis|noir, blanc et rouge|Audi Field|les Noir et Rouge de Washington|#111111|#e0202e
+Columbus Crew|États-Unis|jaune et noir|ScottsMiracle-Gro Field|l'Équipage|#fbe11c|#111111
+Seattle Sounders|États-Unis|vert et bleu|Lumen Field|les Sounders|#5d9732|#0a5a9c
+Houston Dynamo|États-Unis|orange|Shell Energy Stadium|la Dynamo|#f4911e|#111111
+San Jose Earthquakes|États-Unis|bleu et noir|PayPal Park|les Tremblements de terre|#0067b1|#111111
+Sporting Kansas City|États-Unis|bleu clair et bleu marine|Sporting Park|les Sorciers, jusqu'en 2010|#91b0d5|#0a2240
+Los Angeles FC|États-Unis|noir et or|BMO Stadium|les Noir et Or|#111111|#c39e6d
+New York City FC|États-Unis|bleu ciel|Yankee Stadium|les Bleu ciel|#6cace4|#041e42
+New York Red Bulls|États-Unis|blanc et rouge|Sports Illustrated Stadium|les MetroStars, jusqu'en 2005|#ffffff|#e0202e
+Atlanta United|États-Unis|rouge et noir|Mercedes-Benz Stadium|les Rouge et Noir|#80000a|#111111
+Portland Timbers|États-Unis|vert et or|Providence Park|les Bûcherons|#0b4d2c|#d69a00
+Toronto FC|Canada|rouge|BMO Field|les Rouges|#b81137|#ffffff
+Vancouver Whitecaps|Canada|blanc et bleu|BC Place|les Caps|#ffffff|#00245e
+CF Montréal|Canada|bleu et noir|stade Saputo|l'Impact, jusqu'en 2020|#0033a1|#111111
+Chicago Fire|États-Unis|rouge|Soldier Field|les Pompiers|#c8102e|#0a174a
+Orlando City|États-Unis|violet|Inter and Co Stadium|les Lions|#5e2a8c|#ffffff
+Real Salt Lake|États-Unis|bordeaux et bleu|America First Field|les Bordeaux|#b30838|#0a2240
+Colorado Rapids|États-Unis|bordeaux et bleu ciel|Dick's Sporting Goods Park|les Rapides|#862633|#8bb8e8

@@ -1,0 +1,58 @@
+# annee|vainqueur|finaliste|score apres prolongation|tirs au but|ville|buteurs du vainqueur|buteurs du finaliste|le detail (facultatif)
+1970|Feyenoord|Celtic Glasgow|2-1||Milan|Rinus Israël, Ove Kindvall|Tommy Gemmell|Victoire en prolongation
+1971|Ajax Amsterdam|Panathinaikos|2-0||Londres|Dick van Dijk, Arie Haan||Premier titre d'un club qui en gagnera trois de suite
+1972|Ajax Amsterdam|Inter Milan|2-0||Rotterdam|Johan Cruyff (2)||Le numéro 14 signe un doublé
+1973|Ajax Amsterdam|Juventus|1-0||Belgrade|Johnny Rep||Troisième titre de suite
+1974|Bayern Munich|Atlético de Madrid|4-0||Bruxelles|Uli Hoeneß (2), Gerd Müller (2)||Une finale rejouée, après un premier match nul 1-1
+1975|Bayern Munich|Leeds United|2-0||Paris|Franz Roth, Gerd Müller||
+1976|Bayern Munich|Saint-Étienne|1-0||Glasgow|Franz Roth||La finale des fameux poteaux carrés
+1977|Liverpool|Borussia Mönchengladbach|3-1||Rome|Terry McDermott, Tommy Smith, Phil Neal|Allan Simonsen|
+1978|Liverpool|Club Bruges|1-0||Londres|Kenny Dalglish||
+1979|Nottingham Forest|Malmö FF|1-0||Munich|Trevor Francis||Un club monté en première division deux ans plus tôt
+1980|Nottingham Forest|Hambourg|1-0||Madrid|John Robertson||Deuxième titre de suite pour l'équipe de Brian Clough
+1981|Liverpool|Real Madrid|1-0||Paris|Alan Kennedy||
+1982|Aston Villa|Bayern Munich|1-0||Rotterdam|Peter Withe||
+1983|Hambourg|Juventus|1-0||Athènes|Felix Magath||
+1984|Liverpool|AS Rome|1-1|4-2|Rome|Phil Neal|Roberto Pruzzo|Le finaliste jouait dans son propre stade
+1985|Juventus|Liverpool|1-0||Bruxelles|Michel Platini (sur penalty)||Une soirée endeuillée par le drame du Heysel, où 39 supporters sont morts
+1986|Steaua Bucarest|FC Barcelone|0-0|2-0|Séville|||Le gardien Helmuth Duckadam arrête les quatre tirs au but adverses
+1987|FC Porto|Bayern Munich|2-1||Vienne|Rabah Madjer, Juary|Ludwig Kögl|Un but d'une talonnade entrée dans l'histoire
+1988|PSV Eindhoven|Benfica|0-0|6-5|Stuttgart|||
+1989|AC Milan|Steaua Bucarest|4-0||Barcelone|Ruud Gullit (2), Marco van Basten (2)||
+1990|AC Milan|Benfica|1-0||Vienne|Frank Rijkaard||
+1991|Étoile rouge de Belgrade|Marseille|0-0|5-3|Bari|||
+1992|FC Barcelone|Sampdoria|1-0||Londres|Ronald Koeman||Un coup franc surpuissant en prolongation
+1993|Marseille|AC Milan|1-0||Munich|Basile Boli||Une tête sur corner juste avant la pause
+1994|AC Milan|FC Barcelone|4-0||Athènes|Daniele Massaro (2), Dejan Savićević, Marcel Desailly||
+1995|Ajax Amsterdam|AC Milan|1-0||Vienne|Patrick Kluivert||Le buteur n'a que 18 ans
+1996|Juventus|Ajax Amsterdam|1-1|4-2|Rome|Fabrizio Ravanelli|Jari Litmanen|
+1997|Borussia Dortmund|Juventus|3-1||Munich|Karl-Heinz Riedle (2), Lars Ricken|Alessandro Del Piero|
+1998|Real Madrid|Juventus|1-0||Amsterdam|Predrag Mijatović||Un titre attendu depuis 32 ans
+1999|Manchester United|Bayern Munich|2-1||Barcelone|Teddy Sheringham, Ole Gunnar Solskjær|Mario Basler|Deux buts dans le temps additionnel
+2000|Real Madrid|Valence|3-0||Saint-Denis|Fernando Morientes, Steve McManaman, Raúl||Première finale entre deux clubs du même pays
+2001|Bayern Munich|Valence|1-1|5-4|Milan|Stefan Effenberg (sur penalty)|Gaizka Mendieta (sur penalty)|
+2002|Real Madrid|Bayer Leverkusen|2-1||Glasgow|Raúl, Zinedine Zidane|Lúcio|Une reprise de volée du pied gauche restée célèbre
+2003|AC Milan|Juventus|0-0|3-2|Manchester|||Une finale entre deux clubs italiens
+2004|FC Porto|Monaco|3-0||Gelsenkirchen|Carlos Alberto, Deco, Dmitri Alenichev||L'équipe de José Mourinho
+2005|Liverpool|AC Milan|3-3|3-2|Istanbul|Steven Gerrard, Vladimír Šmicer, Xabi Alonso|Paolo Maldini, Hernán Crespo (2)|Menée 3-0 à la pause, l'équipe revient en six minutes
+2006|FC Barcelone|Arsenal|2-1||Saint-Denis|Samuel Eto'o, Juliano Belletti|Sol Campbell|
+2007|AC Milan|Liverpool|2-1||Athènes|Filippo Inzaghi (2)|Dirk Kuyt|La revanche de la finale jouée deux ans plus tôt
+2008|Manchester United|Chelsea|1-1|6-5|Moscou|Cristiano Ronaldo|Frank Lampard|John Terry glisse au moment de tirer son penalty
+2009|FC Barcelone|Manchester United|2-0||Rome|Samuel Eto'o, Lionel Messi||
+2010|Inter Milan|Bayern Munich|2-0||Madrid|Diego Milito (2)||Triplé championnat, coupe et Europe
+2011|FC Barcelone|Manchester United|3-1||Londres|Pedro, Lionel Messi, David Villa|Wayne Rooney|
+2012|Chelsea|Bayern Munich|1-1|4-3|Munich|Didier Drogba|Thomas Müller|Le finaliste jouait dans son propre stade
+2013|Bayern Munich|Borussia Dortmund|2-1||Londres|Mario Mandžukić, Arjen Robben|İlkay Gündoğan (sur penalty)|Une finale entre deux clubs allemands
+2014|Real Madrid|Atlético de Madrid|4-1||Lisbonne|Sergio Ramos, Gareth Bale, Marcelo, Cristiano Ronaldo|Diego Godín|Égalisation à la 93e minute, puis victoire en prolongation
+2015|FC Barcelone|Juventus|3-1||Berlin|Ivan Rakitić, Luis Suárez, Neymar|Álvaro Morata|Le trio d'attaque Messi, Suárez, Neymar
+2016|Real Madrid|Atlético de Madrid|1-1|5-3|Milan|Sergio Ramos|Yannick Carrasco|
+2017|Real Madrid|Juventus|4-1||Cardiff|Cristiano Ronaldo (2), Casemiro, Marco Asensio|Mario Mandžukić|
+2018|Real Madrid|Liverpool|3-1||Kiev|Karim Benzema, Gareth Bale (2)|Sadio Mané|Un retourné acrobatique, et un troisième titre de suite
+2019|Liverpool|Tottenham|2-0||Madrid|Mohamed Salah (sur penalty), Divock Origi||Un penalty dès la 2e minute
+2020|Bayern Munich|Paris SG|1-0||Lisbonne|Kingsley Coman||Jouée dans un stade vide, au mois d'août
+2021|Chelsea|Manchester City|1-0||Porto|Kai Havertz||
+2022|Real Madrid|Liverpool|1-0||Saint-Denis|Vinícius Júnior||Thibaut Courtois multiplie les arrêts
+2023|Manchester City|Inter Milan|1-0||Istanbul|Rodri||Premier titre du club dans la compétition
+2024|Real Madrid|Borussia Dortmund|2-0||Londres|Dani Carvajal, Vinícius Júnior||Quinzième titre, record absolu
+2025|Paris SG|Inter Milan|5-0||Munich|Achraf Hakimi, Désiré Doué (2), Khvicha Kvaratskhelia, Senny Mayulu||Le plus gros écart de l'histoire en finale
+2026|Paris SG|Arsenal|1-1|4-3|Budapest|Ousmane Dembélé (sur penalty)|Kai Havertz|Deuxième titre de suite

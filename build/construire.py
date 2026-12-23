@@ -56,6 +56,13 @@ for l in open(B+'legendes.txt',encoding='utf8'):
         m=re.match(r'(.+) (\d{4})(?:(-)(\d{4})?)?( p)?$',x); s=int(m[2])
         sp.append([m[1],s,int(m[4]) if m[4] else (9999 if m[3] else s),bool(m[5])])
     J.append(dict(nom=a,nat=b,pos=c,c=fusion(sp),leg=1)); vus.add(n(a)); vus.add(ALIAS.get(n(a),n(a)))
+def passages(d):
+    sp=[]
+    for x in d.split(';'):
+        m=re.match(r'(.+?) (\d{4})(?:(-)(\d{4})?)?( p)?$',x); assert m,x; s=int(m[2])
+        sp.append([m[1],s,int(m[4]) if m[4] else (9999 if m[3] else s),bool(m[5])])
+    return sp
+lignes=lambda f:[l.rstrip('\n').split('|') for l in open(B+f,encoding='utf8') if l.strip() and l[0]!='#']
 fg=json.load(open(S+'HaimiRich99_footguess/player_dict.json',encoding='utf8'))
 rej=[]
 for p,v in fg.items():
@@ -74,6 +81,17 @@ for p,v in fg.items():
     sp=fusion(sp)
     if not ok or len(sp)<1: rej.append(p); continue
     J.append(dict(nom=p,c=sp,leg=0))
+# --- Transferts recents
+JN={j['nom']:j for j in J}
+for a,d in lignes('transferts.txt'):
+    if a not in JN: print('transfert sans joueur',a); continue
+    c=JN[a]['c']
+    for q in passages(d):
+        if not q[3]:
+            for o in c:
+                if o[2]==9999: o[2]=max(o[1],q[1])
+        c.append(q)
+    JN[a]['c']=fusion(c)
 # --- Identites (reep)
 want=collections.defaultdict(list)
 for j in J: want[ALIAS.get(n(j['nom']),n(j['nom']))].append(j)
@@ -115,6 +133,7 @@ for k,js in want.items():
             q=MANU[j['nom']].split(','); j['nat'],j['pos'],j['ne']=q[0],q[1],int(q[2])
         if not j.get('nat') or not j.get('pos'): sansid.append(j['nom'])
 J=[j for j in J if j.get('nat') and j.get('pos')]
+STARS=set("Achraf Hakimi|Bradley Barcola|Vitinha|Rodri|Raphinha|Vinícius Júnior|Erling Haaland|Ousmane Dembélé|Pedri|Michael Olise|William Saliba|Gianluigi Donnarumma|Khvicha Kvaratskhelia|Marquinhos|Rodrygo|Florian Wirtz|Jules Koundé|Aurélien Tchouaméni|Mike Maignan|Ibrahima Konaté|Cole Palmer|Theo Hernández|Marcus Thuram|Eduardo Camavinga|Rayan Cherki|Victor Osimhen|Alexander Isak|Viktor Gyökeres|Julián Alvarez|Hugo Ekitike|Luis Díaz|Adrien Rabiot|Lautaro Martínez|Federico Valverde|Enzo Fernández|Bruno Fernandes|Son Heung-min|Casemiro|Landon Donovan|Alphonso Davies".split('|'))
 for j in J:
     k=n(j['nom']); ka=ALIAS.get(k,k)
     b=bo.get(k) or bo.get(ka) or []
@@ -128,21 +147,22 @@ for j in J:
     g26=sum(v for (kk,pp,_),v in b26.items() if kk in(k,ka) and pp==j['nat'])
     j['cm']=[sorted(w['ans']) if w else [],(w['b'] if w else 0),g26]
     j['f']=len(b)*4+(12 if b and j['bo'][1]<=3 else 0)+(w['m']*.7 if w else 0)+g26*2+(9 if j['leg'] else 0)
-    if j['nom'] in('Pelé','Zico','Sócrates','Romário','Diego Maradona',"N'Golo Kanté",'Olivier Giroud','Raphaël Varane','Robert Pirès','Kingsley Coman','Dominique Rocheteau','Lamine Yamal','Jude Bellingham','Javier Zanetti'): j['f']+=60
+    if j['nom'] in('Pelé','Zico','Sócrates','Romário','Diego Maradona',"N'Golo Kanté",'Olivier Giroud','Raphaël Varane','Robert Pirès','Kingsley Coman','Dominique Rocheteau','Lamine Yamal','Jude Bellingham','Javier Zanetti') or j['nom'] in STARS: j['f']+=60
 # homonymes affiches : unicite
 dup=[k for k,v in collections.Counter(j['nom'] for j in J).items() if v>1]; assert not dup,dup
 J.sort(key=lambda j:-j['f'])
-joueurs=[dict(n=j['nom'],p=j['nat'],o=j['pos'],a=j.get('ne',0),t=1 if i<170 else 2 if i<430 else 3,b=j['bo'] if j['bo'][0] else 0,m=j['cm'] if j['cm'][0] or j['cm'][2] else 0,c=[[c[0],c[1],0 if c[2]==9999 else c[2]]+([1] if c[3] else []) for c in j['c']]) for i,j in enumerate(J) if len(j['c'])>=2 or j['leg']]
+joueurs=[dict(n=j['nom'],p=j['nat'],o=j['pos'],a=j.get('ne',0),t=1 if i<210 else 2 if i<470 else 3,b=j['bo'] if j['bo'][0] else 0,m=j['cm'] if j['cm'][0] or j['cm'][2] else 0,c=[[c[0],c[1],0 if c[2]==9999 else c[2]]+([1] if c[3] else []) for c in j['c']]) for i,j in enumerate(J) if len(j['c'])>=2 or j['leg']]
 print('divergences',diff)
 print('UK par defaut',uk)
 print('joueurs',len(joueurs),'rejets',len(rej),rej[:10],'sans identite',len(sansid),sansid[:60])
 print('niveau 1:',[j['n'] for j in joueurs if j['t']==1])
 # --- Clubs
+T.L['MLS']={int(a[0]):a[1] for a in lignes('mls.txt')}
 C={}
 for l in open(B+'clubs.txt',encoding='utf8'):
     if l[0]!='#' and l.strip():
         a=l.strip().split('|'); C[a[0]]=a[1:]
-PN={'FRA':'France','ENG':'Angleterre','ESP':'Espagne','ITA':'Italie','GER':'Allemagne','POR':'Portugal','NED':'Pays-Bas'}
+PN={'USA':'États-Unis','CAN':'Canada','FRA':'France','ENG':'Angleterre','ESP':'Espagne','ITA':'Italie','GER':'Allemagne','POR':'Portugal','NED':'Pays-Bas'}
 clubs=[]
 for c,i in C.items():
     li=[y for q in T.L.values() for y in q if q[y]==c]; e=lambda d:[y for y in d if d[y]==c]
@@ -241,7 +261,64 @@ for tn in LIB:
 assert all([sum(1 for q in m['g'] if q[2]==i) for i in(0,1)]==m['r'] for m in matchs)
 print('matchs',len(matchs),collections.Counter((m['c'],m['s']) for m in matchs),'ecartes',[a for a in anom if len(a)==5])
 print('pays non traduits',manq); print('villes',sorted({m['v'] for m in matchs}))
-D=dict(joueurs=joueurs,clubs=clubs,sel=sel,tac=json.load(open(B+'tactiques.json',encoding='utf8')),onze=onze,matchs=matchs,coul={k:v[4:6] for k,v in C.items()})
+# --- Finales, saisons, editions, podiums, jeunes, ligues
+plus={}
+nbr=lambda s:sum(int(m) if m else 1 for m in re.findall(r'(?:^|, )[^,(]+(?:\((\d)\))?',s)) if s else 0
+plus['c1']=[]
+for a in lignes('finales.txt'):
+    y,v,f,sc,tb,vi,bv,bf,de=a; assert T.C1[int(y)]==v,a; x,z=map(int,sc.split('-')); assert (nbr(bv),nbr(bf))==(x,z),a
+    plus['c1'].append([int(y),v,f,sc,tb,vi,bv,bf,de])
+assert [a[0] for a in plus['c1']]==list(range(1970,2027))
+plus['mlsc']=[[int(a[0])]+a[1:] for a in lignes('mls.txt')]; assert [a[0] for a in plus['mlsc']]==list(range(1996,2027))
+plus['ligues']={a[0]:a[1].split(',') for a in lignes('ligues.txt')}
+connus=set(c[0] for j in joueurs for c in j['c']); print('clubs de ligue sans joueur',{k:[c for c in v if c not in connus] for k,v in plus['ligues'].items()})
+NE=dict(x.split('=') for x in open(B+'clubs_saisons.txt',encoding='utf8').read().strip().split('\n'))
+SA=json.load(open(B+'saisons.json')); plus['saisons']=[]; inc=set()
+for l,d in SA.items():
+    for y,(top,bu,nb,ok) in d.items():
+        y=int(y); ch=T.L[l].get(y)
+        if not ch: continue
+        for t in top:
+            if t not in NE: inc.add(t)
+        fr=[NE.get(t,t) for t in top]
+        if ch not in fr: print('champion hors podium',l,y,ch,fr); continue
+        plus['saisons'].append([l,y,ch,[t for t in fr if t!=ch],bu if ok else 0,nb])
+print('noms de saison a traduire',sorted(inc)); print('saisons',len(plus['saisons']))
+plus['bo']=[]
+CB=collections.defaultdict(list); NB={'Cristiano Ronaldo':'Portugal','Lionel Messi':'Argentine','Luka Modrić':'Croatie','George Weah':'Libéria'}
+for r in rd('SpoicyCurri_ballon-d-ata/data/ballon_dor_all_years.csv'):
+    try: y,k=int(r['year']),int(float(r['rank']))
+    except ValueError: continue
+    if y>=1970 and k<=3: CB[y].append((k,r['player'],NB.get(r['player']) or pays(r['nationality']),' puis '.join(FR.get(q,q) for q in r['club'].split('~~~'))))
+CB[2026]=[(1,'Harry Kane','Angleterre','Bayern Munich'),(2,'Kylian Mbappé','France','Real Madrid'),(3,'Lamine Yamal','Espagne','FC Barcelone')]
+for y in sorted(CB):
+    L=sorted(CB[y])
+    if len([1 for q in L if q[0]==1])!=1: print('podium',y,L); continue
+    plus['bo'].append([y,L[0][1],L[0][2],L[0][3],[q[1] for q in L[1:]]])
+print('ballons',plus['bo'])
+ED={1970:'Juanito, un petit garçon au sombrero',1974:'Tip et Tap, deux garçons',1978:'Gauchito, un petit gaucho',1982:'Naranjito, une orange',1986:'Pique, un piment',1990:'Ciao, un bonhomme en cubes',1994:'Striker, un chien',1998:'Footix, un coq',2002:'Ato, Kaz et Nik, trois créatures du futur',2006:'Goleo, un lion',2010:'Zakumi, un léopard',2014:'Fuleco, un tatou',2018:'Zabivaka, un loup',2022:"La'eeb, un foulard volant",2026:'Maple, Zayu et Clutch, un élan, un jaguar et un aigle'}
+HO={1970:'Mexique',1974:'Allemagne',1978:'Argentine',1982:'Espagne',1986:'Mexique',1990:'Italie',1994:'États-Unis',1998:'France',2002:'Corée du Sud et Japon',2006:'Allemagne',2010:'Afrique du Sud',2014:'Brésil',2018:'Russie',2022:'Qatar',2026:'États-Unis, Canada et Mexique'}
+plus['ed']=[]
+for y in ED:
+    L=[r for r in RES if r['tournament']=='FIFA World Cup' and r['date'][:4]==str(y)]; f=L[-1]
+    cb=collections.Counter(); 
+    for r in L:
+        for g in gm[(r['date'],r['home_team'],r['away_team'])]:
+            if g['own_goal']!='TRUE': cb[g['scorer']]+=1
+    m=cb.most_common(1)[0][1]; w=SH.get((f['date'],f['home_team'],f['away_team'])); a,b=int(f['home_score']),int(f['away_score'])
+    v=pays(w) if w else pays(f['home_team'] if a>b else f['away_team']); o=pays(f['home_team']) if pays(f['home_team'])!=v else pays(f['away_team']); assert T.CM[y]==v,(y,v)
+    plus['ed'].append([y,HO[y],v,o,f'{max(a,b)}-{min(a,b)}'+(' et tirs au but' if w else ''),[k for k,q in cb.items() if q==m],m,sum(int(r['home_score'])+int(r['away_score']) for r in L),ED[y],len({r['home_team'] for r in L}|{r['away_team'] for r in L})])
+print('editions',plus['ed'])
+plus['jeunes']=[dict(n=a[0],p=a[1],r=a[2],o=a[3],a=int(a[4]),c=[[c[0],c[1],0 if c[2]==9999 else c[2]]+([1] if c[3] else []) for c in fusion(passages(a[5]))],f=a[6]) for a in lignes('jeunes.txt')]
+assert len({j['n'] for j in plus['jeunes']})==len(plus['jeunes']); print('jeunes',len(plus['jeunes']))
+plus['titres']=dict(cm=T.CM,eu=T.EURO,ca=T.COPA,c1=T.C1,**{k:T.L[k] for k in('FRA','ENG','ESP','ITA','GER','POR','MLS')})
+PARN={}
+for j in joueurs: PARN.setdefault(n(j['n']),j['n'])
+AB={n(a):b for a,b in {'Ronaldo':'Ronaldo (Brésil)','Oleg Blokhin':'Oleg Blokhine','Andriy Shevchenko':'Andriy Chevtchenko','Hristo Stoichkov':'Hristo Stoitchkov'}.items()}
+nom=lambda x:(AB[n(x)] if AB.get(n(x)) in {j['n'] for j in joueurs} else None) or PARN.get(n(x)) or x
+for b in plus['bo']: b[1]=nom(b[1]); b[4]=[nom(x) for x in b[4]]
+print('ballon sans fiche',sorted({x for b in plus['bo'] for x in [b[1]]+b[4]}-{j['n'] for j in joueurs}),[j['n'] for j in joueurs if 'onaldo' in j['n'] or 'hevchenko' in j['n'] or 'lokhin' in j['n'] or 'idane' in j['n']])
+D=dict(joueurs=joueurs,clubs=clubs,sel=sel,tac=json.load(open(B+'tactiques.json',encoding='utf8')),onze=onze,matchs=matchs,coul={**{a[0]:a[1:] for a in lignes('couleurs.txt')},**{k:v[4:6] for k,v in C.items()}},**plus)
 js=json.dumps(D,ensure_ascii=False,separators=(',',':')); open(B+'donnees.json','w',encoding='utf8').write(js); print('taille',len(js.encode()))
 g=B+'gabarit.html'
 if os.path.exists(g):
@@ -254,6 +331,4 @@ if os.path.exists(g):
     h=h.replace('/*POLICES*/',f).replace('"__DONNEES__"',js.replace('</','<\\/'))
     import datetime,glob
     j=datetime.date.today(); h=h.replace('__DATE__',j.strftime('%d/%m/%Y'))
-    for v in glob.glob(B+'../carton-plein-*.html'): os.remove(v)
-    open(B+'../index.html','w',encoding='utf8').write(f'<!DOCTYPE html>\n<html lang="fr"><meta charset="utf-8"><title>Carton plein</title><meta http-equiv="refresh" content="0;url=carton-plein-{j}.html"><a href="carton-plein-{j}.html">Ouvrir le jeu</a></html>\n')
-    open(f'{B}../carton-plein-{j}.html','w',encoding='utf8').write(h); print('page',len(h.encode()))
+    open(B+'../index.html','w',encoding='utf8').write(h); print('page',len(h.encode()))

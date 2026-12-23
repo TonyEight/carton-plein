@@ -1,0 +1,32 @@
+# annee|vainqueur|finaliste|score apres prolongation|tirs au but
+1996|DC United|LA Galaxy|3-2|
+1997|DC United|Colorado Rapids|2-1|
+1998|Chicago Fire|DC United|2-0|
+1999|DC United|LA Galaxy|2-0|
+2000|Sporting Kansas City|Chicago Fire|1-0|
+2001|San Jose Earthquakes|LA Galaxy|2-1|
+2002|LA Galaxy|New England Revolution|1-0|
+2003|San Jose Earthquakes|Chicago Fire|4-2|
+2004|DC United|Sporting Kansas City|3-2|
+2005|LA Galaxy|New England Revolution|1-0|
+2006|Houston Dynamo|New England Revolution|1-1|4-3
+2007|Houston Dynamo|New England Revolution|2-1|
+2008|Columbus Crew|New York Red Bulls|3-1|
+2009|Real Salt Lake|LA Galaxy|1-1|5-4
+2010|Colorado Rapids|FC Dallas|2-1|
+2011|LA Galaxy|Houston Dynamo|1-0|
+2012|LA Galaxy|Houston Dynamo|3-1|
+2013|Sporting Kansas City|Real Salt Lake|1-1|7-6
+2014|LA Galaxy|New England Revolution|2-1|
+2015|Portland Timbers|Columbus Crew|2-1|
+2016|Seattle Sounders|Toronto FC|0-0|5-4
+2017|Toronto FC|Seattle Sounders|2-0|
+2018|Atlanta United|Portland Timbers|2-0|
+2019|Seattle Sounders|Toronto FC|3-1|
+2020|Columbus Crew|Seattle Sounders|3-0|
+2021|New York City FC|Portland Timbers|1-1|4-2
+2022|Los Angeles FC|Philadelphia Union|3-3|3-0
+2023|Columbus Crew|Los Angeles FC|2-1|
+2024|LA Galaxy|New York Red Bulls|2-1|
+2025|Inter Miami|Vancouver Whitecaps|3-1|
+2026|Vancouver Whitecaps|New England Revolution|1-0|

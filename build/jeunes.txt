@@ -1,0 +1,62 @@
+# Nom|pays|poste|ligne|ne en|clubs seniors|le detail qui aide
+Lamine Yamal|Espagne|ailier droit|A|2007|FC Barcelone 2023-|Il a marqué en demi-finale de l'Euro 2024 à 16 ans
+Pau Cubarsí|Espagne|défenseur central|D|2007|FC Barcelone 2024-|Élu meilleur jeune de la Coupe du monde 2026
+Jude Bellingham|Angleterre|milieu offensif|M|2003|Birmingham City 2019-2020;Borussia Dortmund 2020-2023;Real Madrid 2023-|Son retourné sauve son pays contre la Slovaquie à l'Euro 2024
+Gavi|Espagne|milieu|M|2004|FC Barcelone 2021-|Il a marqué en Coupe du monde 2022 à 18 ans
+Arda Güler|Turquie|milieu offensif|M|2005|Fenerbahçe 2021-2023;Real Madrid 2023-|Il a marqué de loin contre la Géorgie à l'Euro 2024, à 19 ans
+Jamal Musiala|Allemagne|milieu offensif|M|2003|Bayern Munich 2020-|Il a joué avec les jeunes de l'Angleterre avant de choisir son pays de naissance
+Florian Wirtz|Allemagne|milieu offensif|M|2003|Bayer Leverkusen 2020-2025;Liverpool 2025-|Champion de son pays en 2024 sans perdre un seul match
+Désiré Doué|France|ailier|A|2005|Rennes 2022-2024;Paris SG 2024-|Auteur d'un doublé en finale de la Ligue des champions 2025
+Rayan Cherki|France|milieu offensif|M|2003|Lyon 2019-2025;Manchester City 2025-|Il a débuté chez les professionnels à 16 ans
+Warren Zaïre-Emery|France|milieu|M|2006|Paris SG 2022-|Buteur dès son premier match avec les Bleus, à 17 ans
+João Neves|Portugal|milieu|M|2004|Benfica 2022-2024;Paris SG 2024-|Il a gagné la Ligue des champions 2025 à 20 ans
+Kobbie Mainoo|Angleterre|milieu|M|2005|Manchester United 2022-|Buteur en finale de la Coupe d'Angleterre 2024, à 19 ans
+Fermín López|Espagne|milieu offensif|M|2003|Linares 2022-2023 p;FC Barcelone 2023-|Champion d'Europe et champion olympique le même été, en 2024
+Xavi Simons|Pays-Bas|milieu offensif|M|2003|Paris SG 2021-2022;PSV Eindhoven 2022-2023;RB Leipzig 2023-2025;Tottenham 2025-|Buteur en demi-finale de l'Euro 2024
+Nico Paz|Argentine|milieu offensif|M|2004|Real Madrid 2023-2024;Côme 2024-|Son père Pablo a joué la Coupe du monde 1998
+Endrick|Brésil|avant-centre|A|2006|Palmeiras 2022-2024;Real Madrid 2024-;Lyon 2026 p|Buteur à Wembley avec son pays à 17 ans
+Malo Gusto|France|arrière droit|D|2003|Lyon 2021-2023;Chelsea 2023-|Formé à Lyon, parti en Angleterre à 20 ans
+Benjamin Šeško|Slovénie|avant-centre|A|2003|FC Liefering 2019-2021;Red Bull Salzbourg 2021-2023;RB Leipzig 2023-2025;Manchester United 2025-|Un très grand buteur, il mesure 1,95 m
+Alejandro Balde|Espagne|arrière gauche|D|2003|FC Barcelone 2021-|Titulaire à la Coupe du monde 2022 à 19 ans
+Kenan Yıldız|Turquie|ailier|A|2005|Juventus 2023-|Il porte le célèbre numéro 10 de son club
+Alejandro Garnacho|Argentine|ailier|A|2004|Manchester United 2022-2025;Chelsea 2025-2026;Aston Villa 2026-|Son retourné contre Everton a reçu le prix Puskás 2024
+Yan Diomandé|Côte d'Ivoire|ailier|A|2006|Leganés 2025;RB Leipzig 2025-2026;Real Madrid 2026-|Il est passé d'un club espagnol relégué au Real Madrid en un peu plus d'un an
+Abdukodir Khusanov|Ouzbékistan|défenseur central|D|2004|Energetik-BGU Minsk 2022-2023;Lens 2023-2025;Manchester City 2025-|Premier joueur de son pays en Premier League
+Rasmus Højlund|Danemark|avant-centre|A|2003|Copenhague 2020-2022;Sturm Graz 2022;Atalanta 2022-2023;Manchester United 2023-2026;Naples 2025-|Ses deux petits frères jumeaux sont aussi footballeurs
+Dean Huijsen|Espagne|défenseur central|D|2005|Juventus 2023-2024;AS Rome 2024 p;Bournemouth 2024-2025;Real Madrid 2025-|Né à Amsterdam, il a joué avec les jeunes des Pays-Bas
+Harvey Elliott|Angleterre|milieu offensif|M|2003|Fulham 2018-2019;Liverpool 2019-2026;Blackburn Rovers 2020-2021 p;Aston Villa 2025-2026 p;Valence 2026-|Il a joué en Premier League à 16 ans et 1 mois
+Youssoufa Moukoko|Allemagne|avant-centre|A|2004|Borussia Dortmund 2020-2025;Nice 2024-2025 p;Copenhague 2025-|Il a débuté en Bundesliga le lendemain de ses 16 ans
+Julio Enciso|Paraguay|attaquant|A|2004|Libertad 2019-2022;Brighton 2022-2025;Ipswich Town 2025 p;Strasbourg 2025-2026;Ipswich Town 2026-|Sa frappe contre Manchester City fut le plus beau but anglais de 2023
+Antonio Nusa|Norvège|ailier|A|2005|Stabæk 2021;Club Bruges 2021-2024;RB Leipzig 2024-|Il a marqué en Ligue des champions à 17 ans
+Lucas Bergvall|Suède|milieu|M|2006|Brommapojkarna 2021-2022;Djurgården 2022-2024;Tottenham 2024-|Vainqueur de la Ligue Europa 2025 avec son club
+Aleksandar Pavlović|Allemagne|milieu|M|2004|Bayern Munich 2023-|Né à Munich, il joue pour le grand club de sa ville
+Franco Mastantuono|Argentine|milieu offensif|M|2007|River Plate 2024-2025;Real Madrid 2025-;Fiorentina 2026- p|Il a joué un match officiel avec son pays à 17 ans, un record
+Ayyoub Bouaddi|Maroc|milieu|M|2007|Lille 2023-2026;Manchester City 2026-|Titulaire contre le Real Madrid le jour de ses 17 ans
+Ethan Nwaneri|Angleterre|milieu offensif|M|2007|Arsenal 2022-2026;Marseille 2026 p;Borussia Dortmund 2026-|Il a joué en Premier League à 15 ans
+Milos Kerkez|Hongrie|arrière gauche|D|2003|Győr 2020-2021;AZ Alkmaar 2022-2023;Bournemouth 2023-2025;Liverpool 2025-|Avec Szoboszlai, il est le Hongrois le plus connu d'Angleterre
+Jobe Bellingham|Angleterre|milieu|M|2005|Birmingham City 2021-2023;Sunderland 2023-2025;Borussia Dortmund 2025-|Son grand frère joue au Real Madrid
+Ibrahim Mbaye|Sénégal|ailier|A|2008|Paris SG 2024-2026;Aston Villa 2026-|Titulaire en championnat de France à 16 ans
+Jorrel Hato|Pays-Bas|défenseur|D|2006|Ajax Amsterdam 2023-2025;Chelsea 2025-|Il a porté le brassard de son club formateur à 17 ans
+Luka Vušković|Croatie|défenseur central|D|2007|Hajduk Split 2023-2025;Radomiak Radom 2024 p;Westerlo 2024-2025 p;Tottenham 2025-2026;Hambourg 2025-2026 p;Brighton 2026-|Un défenseur géant qui marque beaucoup de la tête
+Levi Colwill|Angleterre|défenseur central|D|2003|Huddersfield Town 2021-2022 p;Brighton 2022-2023 p;Chelsea 2023-|Formé au club où il joue aujourd'hui, après deux prêts
+Vitor Roque|Brésil|avant-centre|A|2005|Cruzeiro 2021-2022;Athletico Paranaense 2022-2023;FC Barcelone 2024-2025;Real Betis 2024-2025 p;Palmeiras 2025-|On le surnomme le Petit Tigre
+Estêvão|Brésil|ailier droit|A|2007|Palmeiras 2023-2025;Chelsea 2025-|Il a marqué contre le FC Barcelone en Ligue des champions à 18 ans
+Leny Yoro|France|défenseur central|D|2005|Lille 2022-2024;Manchester United 2024-|Il a débuté en Ligue 1 à 16 ans
+Samu Aghehowa|Espagne|avant-centre|A|2004|Grenade 2023;Alavés 2023-2024 p;FC Porto 2024-|Champion olympique en 2024
+Patrick Dorgu|Danemark|arrière gauche|D|2004|Lecce 2023-2025;Manchester United 2025-|Il s'est révélé en Italie avant de partir en Angleterre
+Max Dowman|Angleterre|milieu offensif|M|2009|Arsenal 2025-|Il a joué en Ligue des champions à 15 ans
+Lennart Karl|Allemagne|milieu offensif|M|2008|Bayern Munich 2025-|Il a marqué en Ligue des champions à 17 ans
+Rio Ngumoha|Angleterre|ailier|A|2008|Liverpool 2025-|Il a offert la victoire à son club à Newcastle, à 16 ans
+Roony Bardghji|Suède|ailier|A|2005|Copenhague 2021-2025;FC Barcelone 2025-|Il a marqué le but de la victoire contre Manchester United en 2023
+Bilal El Khannouss|Maroc|milieu offensif|M|2004|Genk 2022-2024;Leicester City 2024-2026;VfB Stuttgart 2025-|Il était à la Coupe du monde 2022 à 18 ans
+Jamie Gittens|Angleterre|ailier|A|2004|Borussia Dortmund 2022-2025;Chelsea 2025-|Il a grandi en Angleterre, mais a débuté en Allemagne
+Carlos Baleba|Cameroun|milieu|M|2004|Lille 2022-2023;Brighton 2023-2026;Manchester United 2026-|Une seule saison en France avant l'Angleterre
+Lucas Beraldo|Brésil|défenseur central|D|2003|São Paulo 2022-2023;Paris SG 2024-|Il a gagné la Ligue des champions 2025
+Cristhian Mosquera|Espagne|défenseur central|D|2004|Valence 2021-2025;Arsenal 2025-|Formé à Valence, il a débuté à 17 ans
+Sávio|Brésil|ailier|A|2004|Atlético Mineiro 2020-2022;PSV Eindhoven 2022-2023 p;Gérone 2023-2024 p;Manchester City 2024-2026;Tottenham 2026-|Il s'est révélé dans la surprenante équipe de Gérone en 2024
+Mathys Tel|France|attaquant|A|2005|Rennes 2021-2022;Bayern Munich 2022-2025;Tottenham 2025-|Il a rejoint le Bayern Munich à 17 ans
+Adam Wharton|Angleterre|milieu|M|2004|Blackburn Rovers 2022-2024;Crystal Palace 2024-|Vainqueur de la Coupe d'Angleterre 2025
+Myles Lewis-Skelly|Angleterre|arrière gauche|D|2006|Arsenal 2024-|Il a marqué dès son premier match avec l'Angleterre
+Geovany Quenda|Portugal|ailier|A|2007|Sporting Portugal 2024-2026;Chelsea 2026-|Champion du Portugal à 18 ans
+Senny Mayulu|France|milieu|M|2006|Paris SG 2024-|Il a marqué le cinquième but de la finale de la Ligue des champions 2025
+Can Uzun|Turquie|milieu offensif|M|2005|FC Nuremberg 2023-2024;Eintracht Francfort 2024-|Né en Allemagne, il joue pour le pays de sa famille

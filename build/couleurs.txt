@@ -1,0 +1,139 @@
+Al-Ittihad|#fbd917|#111111
+Real Saragosse|#ffffff|#1b4fa0
+Malmö FF|#7fc3ea|#ffffff
+Club Bruges|#1a5cc0|#111111
+Panathinaikos|#0f7a43|#ffffff
+Olympiakos|#d8202c|#ffffff
+Red Bull Salzbourg|#ffffff|#d8202c
+RB Leipzig|#ffffff|#dd0741
+Wolfsburg|#65b32e|#ffffff
+Southampton|#d8202c|#ffffff
+Swansea City|#ffffff|#111111
+Brighton|#1a5cc0|#ffffff
+Crystal Palace|#1b458f|#c4122e
+Fulham|#ffffff|#111111
+Bournemouth|#d8202c|#111111
+Brentford|#e30613|#ffffff
+Wolverhampton|#fdb913|#111111
+Sunderland|#e0202e|#ffffff
+Middlesbrough|#e0202e|#ffffff
+Stoke City|#e0202e|#ffffff
+Coventry City|#7fc3ea|#ffffff
+Norwich City|#fbe11c|#0f8a4a
+Birmingham City|#1a4fb4|#ffffff
+Bolton Wanderers|#ffffff|#14285a
+Burnley|#6c1d45|#8fc3ea
+Ipswich Town|#1a4fb4|#ffffff
+Preston North End|#ffffff|#14285a
+Watford|#fbe122|#111111
+Hull City|#f18a01|#111111
+Queens Park Rangers|#1a5cc0|#ffffff
+Grenade|#d8202c|#ffffff
+Gérone|#d8202c|#ffffff
+Espanyol|#1a6fc0|#ffffff
+Majorque|#d8202c|#111111
+Celta Vigo|#8fc3ea|#ffffff
+Málaga|#1a6fc0|#ffffff
+Osasuna|#d8202c|#14285a
+Getafe|#1a4fb4|#ffffff
+Leganés|#1a4fb4|#ffffff
+Las Palmas|#fbe122|#1a5cc0
+Levante|#1b3f94|#b01c2e
+Elche|#ffffff|#0f7a43
+Real Valladolid|#5b2a86|#ffffff
+Racing Santander|#0f8a4a|#ffffff
+Udinese|#ffffff|#111111
+Bologne|#b01c2e|#14285a
+Genoa|#b01c2e|#14285a
+Cagliari|#b01c2e|#14285a
+Côme|#1a4fb4|#ffffff
+Palermo|#f4a6c0|#111111
+Bari|#ffffff|#d8202c
+Lecce|#fbd917|#d8202c
+Brescia|#1a5cc0|#ffffff
+Sassuolo|#0f8a4a|#111111
+Monza|#e0202e|#ffffff
+Pise|#14285a|#111111
+FC Augsbourg|#ffffff|#ba3733
+SC Fribourg|#d8202c|#111111
+Hoffenheim|#1a5cc0|#ffffff
+Mayence|#d8202c|#ffffff
+Union Berlin|#d8202c|#fbd917
+Hertha BSC|#1a5cc0|#ffffff
+Hanovre|#d8202c|#111111
+1860 Munich|#7fc3ea|#ffffff
+Bochum|#1a4fb4|#ffffff
+FC Nuremberg|#9b1c31|#ffffff
+FC St. Pauli|#5a3a22|#ffffff
+Lorient|#f58113|#111111
+Le Havre|#7fc3ea|#14285a
+Caen|#1a4fb4|#d8202c
+Bastia|#1a4fb4|#ffffff
+Sochaux|#fbe122|#14285a
+Valenciennes|#d8202c|#ffffff
+Troyes|#1a5cc0|#ffffff
+Dijon|#d8202c|#ffffff
+Angers|#111111|#ffffff
+Amiens|#ffffff|#111111
+Nîmes|#d8202c|#ffffff
+Clermont|#b01c2e|#1a4fb4
+Ajaccio|#d8202c|#ffffff
+Le Mans|#d8202c|#fbd917
+RC Paris|#7fc3ea|#ffffff
+Paris FC|#14285a|#7fc3ea
+Red Star|#0f8a4a|#ffffff
+Braga|#d8202c|#ffffff
+Boavista|#111111|#ffffff
+Vitória Guimarães|#ffffff|#111111
+AZ Alkmaar|#d8202c|#ffffff
+FC Twente|#d8202c|#ffffff
+Genk|#1a4fb4|#ffffff
+Trabzonspor|#7a1f3d|#6cace4
+Beşiktaş|#111111|#ffffff
+Sparta Prague|#8a1e2e|#ffffff
+Dinamo Zagreb|#1a4fb4|#ffffff
+Copenhague|#ffffff|#1a4fb4
+Fluminense|#8a1e2e|#0f7a43
+Vasco da Gama|#111111|#ffffff
+Grêmio|#4aa3df|#111111
+Cruzeiro|#1a4fb4|#ffffff
+Internacional|#d8202c|#ffffff
+Botafogo|#111111|#ffffff
+Atlético Mineiro|#111111|#ffffff
+Vissel Kobe|#8a1e2e|#111111
+New York Cosmos|#ffffff|#0f8a4a
+Al-Ahli|#0f8a4a|#ffffff
+Al-Sadd|#ffffff|#111111
+Laval|#f58113|#111111
+Tours|#7fc3ea|#111111
+West Bromwich Albion|#14285a|#ffffff
+Wigan Athletic|#1a5cc0|#ffffff
+Reading|#1a4fb4|#ffffff
+Cardiff City|#1a5cc0|#ffffff
+Alavés|#1a4fb4|#ffffff
+Eibar|#8a1e2e|#1a4fb4
+Rayo Vallecano|#ffffff|#d8202c
+Empoli|#1a5cc0|#ffffff
+Chievo Vérone|#fbe122|#1a4fb4
+Catania|#d8202c|#7fc3ea
+Padoue|#ffffff|#d8202c
+Cremonese|#d8202c|#8a8f9c
+Salernitana|#7a1f3d|#ffffff
+Pescara|#7fc3ea|#ffffff
+Spezia|#ffffff|#111111
+Fortuna Düsseldorf|#d8202c|#ffffff
+Vitória|#ffffff|#111111
+Belenenses|#1a4fb4|#ffffff
+FC Dallas|#d8202c|#1a4fb4
+Minnesota United|#8a8f9c|#111111
+Philadelphia Union|#14285a|#b49759
+New England Revolution|#14285a|#d8202c
+Charlotte FC|#1a85c8|#111111
+San Diego FC|#697a7c|#b01c2e
+Sedan|#0f8a4a|#d8202c
+Paços de Ferreira|#fbe122|#0f8a4a
+Rio Ave|#0f8a4a|#ffffff
+Marítimo|#0f7a43|#d8202c
+Moreirense|#0f8a4a|#ffffff
+Famalicão|#1a4fb4|#ffffff
+Estoril|#fbe122|#1a4fb4
