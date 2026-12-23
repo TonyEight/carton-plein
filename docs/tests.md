@@ -15,6 +15,10 @@ npm test
 
 Les tests lisent `index.html` : reconstruire le jeu avant de les lancer. Chaque fichier se lance aussi seul, par exemple `node competitions.js`. Une ligne `ok` ou `ECHEC` résume chaque contrôle, et le code de sortie vaut 1 en cas d'échec.
 
+Pour une recherche de pannes plus longue : `SINGE=150 GRAINE=42 TOUT=1 node robustesse.js`. `SINGE` donne la durée des appuis au hasard en secondes, `GRAINE` change leur suite et `TOUT` essaie toutes les mémoires abîmées au lieu d'un tiers.
+
+`npm run webkit` essaie le jeu sur le moteur de Safari. Il faut Linux et les paquets `webkit2gtk-driver` et `xvfb`. Ce n'est pas un iPhone : un essai sur un vrai téléphone reste utile.
+
 ## Ce qui est vérifié
 
 | Fichier | Contrôles |
@@ -24,6 +28,8 @@ Les tests lisent `index.html` : reconstruire le jeu avant de les lancer. Chaque 
 | `questions.js` | des milliers de questions tirées ; réponse présente une seule fois, aucune réponse visible dans les indices, vignette existante ; situations créées par le jeu sans ambiguïté ; aucune requête réseau |
 | `parcours.js` | cadeau, jeu sans réseau, défi entre copains (mêmes questions des deux côtés), carte de joueur créée puis relue après recompression, réduction et capture d'écran, points de retour, mémoire abîmée ou refusée, remise à zéro et annulation, absence de mot technique à l'écran, reprise d'une compétition |
 | `appareil.js` | musique selon la tension, silence hors de l'écran, niveau de chaque effet ; jauge fidèle au chrono, effets retirés ou absents si les animations sont coupées ; temps de jeu avec une horloge simulée ; installation et ouverture avec un réseau lent ; aucune autorisation sensible demandée |
+| `robustesse.js` | appuis au hasard sur tous les écrans ; mémoire abîmée valeur par valeur ; coupure à chaque étape d'une partie et d'une compétition ; jeu ouvert deux fois ; appareil ancien, mémoire refusée ou pleine ; écran de secours ; réponses défaillantes du réseau |
+| `webkit.js` | à part de la suite : tous les jeux, les compétitions, la carte et le son sur WebKit, le moteur de Safari |
 | `affichage.js` | 33 écrans à quatre largeurs, dont une en grand texte ; aucun débordement ; règles d'accessibilité automatiques |
 | `documentation.js` | chaque jeu, compétition, succès, réglage, chapitre, rang, écran et fichier est cité dans la documentation ; les liens internes existent |
 | `outils.js` | fonctions communes. Il ouvre une copie temporaire du jeu dont les fonctions internes sont accessibles |

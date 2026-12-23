@@ -5,14 +5,16 @@ const { chromium, devices } = require('playwright');
 const EXPOSE = ['creeLec', 'creeOeil', 'creeHJ', 'LEC', 'MODES', 'COMPS', 'SUCCES', 'CHAP', 'EXOS', 'REGLES', 'SIGN', 'NIV', 'VIT', 'EP', 'RANGS', 'ZERO', 'BASE', 'DEFIS', 'LIBE', 'CIBLE', 'VUES', 'D',
   'N', 'eclair', 'enjeu', 'choisitQ', 'catalogue', 'clesAlbum', 'lance', 'fin', 'commence', 'joue', 'choisit', 'tirs', 'tableau', 'importe', 'range', 'deplie', 'motif', 'litImage', 'creeCarte', 'dessineCarte', 'cleH', 'listeC', 'points', 'PROG',
   'moteur', 'composer', 'DOSE', 'SONS', 'effet', 'ambiance', 'musique', 'annonce', 'ajouteTemps', 'bilanTemps', 'lisTemps', 'duree', 'installe', 'autorise', 'bandes',
-  'accueil', 'ecole', 'album', 'vitrine', 'reglages', 'partage', 'infos', 'lienDefi', 'SIG'];
+  'accueil', 'ecole', 'album', 'vitrine', 'reglages', 'partage', 'infos', 'lienDefi', 'SIG', 'pannes', 'coupeOk', 'remplit', 'lisPartie', 'question', 'garde', 'copie', 'envoie'];
 
-function page() {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  const i = html.lastIndexOf('habille();try{if(M.coupe');
+function expose(html, avant = '') {
+  const i = html.lastIndexOf('habille();try{if(!saine');
   if (i < 0) throw new Error('point d\'insertion introuvable dans index.html');
+  return html.slice(0, i) + `window.T={${EXPOSE.join(',')},get M(){return M},get q(){return q},get ac(){return ac},get mix(){return mix},get tension(){return tension},get combo(){return combo},get sess(){return sess},setSess(s){sess=s}};${avant}\n` + html.slice(i);
+}
+function page() {
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'carton-')), 'essai.html');
-  fs.writeFileSync(f, html.slice(0, i) + `window.T={${EXPOSE.join(',')},get M(){return M},get q(){return q},get ac(){return ac},get mix(){return mix},get tension(){return tension},get combo(){return combo},get sess(){return sess},setSess(s){sess=s}};\n` + html.slice(i));
+  fs.writeFileSync(f, expose(fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8')));
   return 'file://' + f;
 }
 
@@ -45,4 +47,4 @@ function bilan(nom, problemes, details = '') {
   problemes.slice(0, 30).forEach(x => console.log('   - ' + x));
   if (problemes.length) process.exitCode = 1;
 }
-module.exports = { ouvre, touche, centre, bilan };
+module.exports = { expose, ouvre, touche, centre, bilan };

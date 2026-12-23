@@ -12,6 +12,7 @@
 - [La mémoire locale](#la-mémoire-locale)
 - [La carte de joueur](#la-carte-de-joueur)
 - [Les liens](#les-liens)
+- [La résistance aux pannes](#la-résistance-aux-pannes)
 - [Le son](#le-son)
 - [Le mouvement](#le-mouvement)
 - [Le temps de jeu](#le-temps-de-jeu)
@@ -279,6 +280,7 @@ Chaque geste de `gestes.json` décrit des positions clés entre 0 (début) et 1 
 | `carton-plein` | toute la mémoire |
 | `carton-plein-secours` | points de retour, trois au plus : `{points: [{date, m}]}` |
 | `carton-plein-temps` | temps de jeu, voir [Le temps de jeu](#le-temps-de-jeu) |
+| `carton-plein-partie` | partie interrompue, voir [La résistance aux pannes](#la-résistance-aux-pannes) |
 | `carton-plein-avant` | état avant le dernier changement important : `{date, m}` |
 
 | Champ | Format | Dans la carte |
@@ -292,6 +294,7 @@ Chaque geste de `gestes.json` décrit des positions clés entre 0 (début) et 1 
 | `jour` | `{date-niveau: score}` | 120 derniers jours |
 | `tro` | `{compétition-niveau: victoires}` | oui |
 | `suc` | `{succès: 1}` | oui |
+| `raz` | moment de la dernière remise à zéro ou du dernier retour en arrière | non |
 | `xp`, `tab` | points de rang, record aux tirs au but | oui |
 | `stat` | `{jeu: [bonnes, total]}` | oui |
 | `hist` | `{date: [points, bonnes, total]}`, 400 jours au plus | 120 derniers jours |
@@ -346,6 +349,19 @@ La carte n'est pas chiffrée : une personne qui connaît le code du jeu peut y l
 
 L'adresse partagée est `ADR`. Si le dépôt ou le compte change, il faut modifier `ADR` et créer un nouveau `build/qr.txt`.
 
+## La résistance aux pannes
+
+- **Relire** : `remplit` contrôle chaque valeur de la mémoire, jusque dans les listes (`SAIN`), et retire seulement ce qui est abîmé. `coupeOk` vérifie qu'une compétition est cohérente avant de la reprendre.
+- **Écrire** : `garde` compare la mémoire au dernier texte connu. Si un autre onglet a écrit entre-temps, `fusionne` réunit les deux. Une valeur `raz` plus récente l'emporte, pour qu'une remise à zéro ne soit pas annulée. Si la place manque, les copies anciennes sont retirées une à une.
+- **Reprendre** : `notePartie` enregistre la partie au début de chaque question et après chaque réponse. `lisPartie` la contrôle, `reprendPartie` la relance.
+- **Construire une question** : `creeQ` essaie cinq fois, puis pose une question "Carrière mystère". La partie continue.
+- **Décor** : `doux` entoure les effets visuels. S'ils échouent, ils sont sautés.
+- **Erreur imprévue** : `panne` affiche l'écran de secours et `rentre` ramène à l'accueil. Si l'accueil échoue aussi, le jeu écarte la compétition, puis revient au dernier point de retour, puis repart à neuf en gardant l'ancien état dans `carton-plein-avant`.
+- **Démarrage** : un petit script à part, écrit pour les navigateurs anciens, affiche un message si `cartonPret` n'est pas posé à la fin du chargement.
+- **Compatibilité** : le code évite les fonctions apparues après 2021 ou prévoit un repli.
+
+`pannes` liste les incidents de la session. Les tests exigent qu'elle reste vide.
+
 ## Le son
 
 Tout est synthétisé par le navigateur, sans enregistrement ni échantillon. La musique est une composition originale : huit mesures en mi mineur, à 150 battements par minute.
@@ -382,7 +398,7 @@ Le jeu garde l'évènement `beforeinstallprompt` dans `invite` et affiche un bou
 
 ## Le hors réseau
 
-`sw.js` est enregistré sur une adresse `.github.io` ou `localhost`. Il demande d'abord la page au réseau. Si la réponse manque ou tarde plus de 2,5 secondes, il affiche la copie locale et met la copie à jour en arrière-plan. Avec un bon réseau, une nouvelle version est donc visible dès la première ouverture. Le fichier ouvert depuis un ordinateur n'a pas besoin de lui.
+`sw.js` est enregistré sur une adresse `.github.io` ou `localhost`. Il demande d'abord la page au réseau. Si la réponse manque ou tarde plus de 2,5 secondes, il affiche la copie locale et met la copie à jour en arrière-plan. Une réponse en erreur, une page coupée en route ou une page de connexion au wifi ne remplacent jamais cette copie. Avec un bon réseau, une nouvelle version est donc visible dès la première ouverture. Le fichier ouvert depuis un ordinateur n'a pas besoin de lui.
 
 ## Sécurité et vie privée
 

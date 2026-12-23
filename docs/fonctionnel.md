@@ -17,6 +17,7 @@ Ce que fait Carton plein, vu par la personne qui joue. Les noms entre `accents g
 - [Le temps de jeu](#le-temps-de-jeu)
 - [Installer sur l'écran d'accueil](#installer-sur-lécran-daccueil)
 - [Les autorisations](#les-autorisations)
+- [Quand quelque chose se passe mal](#quand-quelque-chose-se-passe-mal)
 - [Sauvegarder, recharger, effacer](#sauvegarder-recharger-effacer)
 - [Partager et offrir](#partager-et-offrir)
 - [Accessibilité](#accessibilité)
@@ -410,6 +411,14 @@ L'installation demande que le jeu soit ouvert depuis son adresse en ligne. Elle 
 Aucune autorisation n'est nécessaire pour jouer. Les réglages listent ce que le jeu utilise, avec l'état réel sur l'appareil : enregistrement de la progression, protection contre le nettoyage automatique, son, vibrations, choix d'une photo, partage et copie, connexion.
 
 La protection contre le nettoyage est demandée discrètement au premier appui. Sur Firefox, qui affiche alors une question, elle attend que la personne touche "Demander la protection".
+
+## Quand quelque chose se passe mal
+
+- **Partie interrompue** : un appel, un téléphone éteint ou un retour par erreur ne font pas perdre la partie. L'accueil propose de la reprendre à la même question pendant trois jours, joker et réponses compris. Cela vaut pour les jeux, le grand mélange, le défi du jour, les défis entre copains et le duel. Une série libre de tirs au but s'arrête, mais son record est gardé à chaque but.
+- **Jeu ouvert deux fois** : les deux progressions sont réunies, et le meilleur de chacune est gardé.
+- **Souci imprévu** : un écran "Petit arrêt de jeu" s'affiche avec un bouton pour revenir au jeu. La progression est gardée. Une compétition qui provoque trois soucis de suite est écartée.
+- **Démarrage impossible** : un message propose d'essayer encore, au lieu d'un écran vide.
+- **Mémoire de l'appareil pleine** : les anciens points de retour laissent leur place à la progression du jour.
 
 ## Sauvegarder, recharger, effacer
 

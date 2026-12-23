@@ -4,6 +4,15 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 ## 2026-12-23
 
+### Solidité
+
+- **Reprise** : une partie interrompue se reprend depuis l'accueil, défi du jour et défis entre copains compris.
+- **Écran de secours** : un souci imprévu ramène au jeu sans perdre la progression.
+- **Mémoire** : chaque valeur relue est contrôlée, deux onglets ne s'effacent plus l'un l'autre et une mémoire pleine garde la progression du jour.
+- **Hors réseau** : une réponse défaillante ne remplace plus la copie du jeu.
+- **Téléphones plus anciens** : les fonctions trop récentes ont un repli.
+- **Corrigé** : tir de trop après une séance déjà gagnée et coupée, record de tirs au but perdu en quittant, questions "Vestiaire mystère" avec deux clubs justes, erreur quand on quittait l'écran pendant une copie, ordre des clubs d'un joueur.
+
 ### Ambiance, temps de jeu et installation
 
 - **Musique originale** qui monte avec la tension, tribunes en compétition, nouveaux effets, et un bouton pour tout couper.
