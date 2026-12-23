@@ -1,3 +1,4 @@
+// Carton plein, © 2026 TonyEight. Licence GNU GPL 3, voir LICENSE
 // Garde une copie du jeu pour jouer sans reseau.
 // Le reseau passe en premier. S'il ne repond pas en 2,5 secondes, la copie s'affiche et la mise a jour se fait en arriere-plan.
 // Une reponse en erreur ou une page incomplete ne remplace jamais la copie.

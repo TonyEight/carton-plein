@@ -1,3 +1,4 @@
+# Carton plein, © 2026 TonyEight. Licence GNU GPL 3, voir LICENSE
 """Construit le jeu.
 python3 -I build/construire.py            assemble index.html avec le code et les donnees deja construites
 python3 -I build/construire.py sources    reconstruit d'abord donnees.json depuis les donnees ouvertes clonees"""

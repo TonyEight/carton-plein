@@ -85,8 +85,8 @@ Une carrière incomplète, une date fausse, un bouton qui ne répond pas : ouvri
 
 ## Licences
 
+- **Code, dessins, textes et sons du jeu** : © 2026 TonyEight, [licence GNU GPL 3](LICENSE). On peut les utiliser, les modifier et les partager, à condition de garder la même licence, de signaler ses changements et de fournir le code source. Le jeu est fourni sans garantie.
 - **Données** : issues de sources ouvertes, citées dans [Sources et licences](docs/licences.md). Celles qui dérivent de sources CC BY-SA restent sous cette licence.
 - **Polices** : Barlow, licence OFL 1.1.
-- **Code, dessins, textes et sons du jeu** : aucune licence de réutilisation n'est accordée pour le moment. On peut jouer et lire le code. Toute autre utilisation demande un accord.
 
 Projet personnel et gratuit, sans lien avec un club, une fédération, une ligue ou un joueur. Les noms cités servent seulement à poser les questions.

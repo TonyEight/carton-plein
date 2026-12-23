@@ -62,6 +62,7 @@ flowchart LR
 | Chemin | Rôle |
 |---|---|
 | `index.html` | le jeu, produit par la construction |
+| `LICENSE` | licence GNU GPL 3 du jeu, voir [Sources et licences](licences.md) |
 | `sw.js` | copie hors réseau, active seulement en ligne |
 | `carton.webmanifest`, `icone-192.png`, `icone-512.png` | fiche et icônes d'installation |
 | `icone.png` | icône de l'écran d'accueil du téléphone |

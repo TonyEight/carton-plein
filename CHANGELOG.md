@@ -4,6 +4,10 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 ## 2026-12-23
 
+### Licence
+
+- Le jeu passe sous licence GNU GPL 3. Les données et les polices gardent la leur.
+
 ### Documentation
 
 - **README** : bannière, écrans et chiffres aux couleurs du jeu, vie privée, licences et signalement d'une erreur.

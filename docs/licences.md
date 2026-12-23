@@ -29,7 +29,16 @@ D'engsoccerdata et d'openfootball, le jeu reprend seulement des faits : classeme
 |---|---|
 | `build/donnees.json` et les données incluses dans `index.html` | CC BY-SA 4.0 pour ce qui dérive de Fjelstul et de Wikipédia : citer les auteurs, indiquer les changements, partager sous la même licence |
 | Polices du dossier `build/polices/` | OFL 1.1 : utilisation libre, vente des polices seules interdite |
-| Code, dessins, sons et textes écrits pour le jeu | aucune licence de réutilisation accordée pour le moment |
+| Code, dessins, sons et textes écrits pour le jeu, © 2026 TonyEight | [GNU GPL 3](../LICENSE), cette version seulement (`GPL-3.0-only`) : garder la licence et les mentions, signaler les changements, fournir le code source |
+
+### Partager une version modifiée
+
+1. Garder le fichier `LICENSE` et les crédits de l'écran "Règles et sources".
+2. Indiquer que le jeu a été modifié, et à quelle date.
+3. Donner accès au code source, c'est-à-dire au dossier `build/` : `index.html` est produit à partir de lui.
+4. Changer l'adresse du jeu, comme expliqué dans [Mettre en ligne](technique.md#mettre-en-ligne).
+
+La GPL 3 est compatible avec les licences des sources : la CC BY-SA 4.0 permet d'intégrer ses contenus dans une œuvre sous GPL 3, et les licences MIT, Apache 2.0, CC0 et GPL 2 ou plus récente l'acceptent aussi. Les données gardent leur propre licence quand on les reprend seules. Ce résumé aide à s'y retrouver, et seul le texte des licences fait foi.
 
 Les bases d'origine sont fournies par leurs auteurs sans garantie. Leurs données ont été filtrées depuis 1970, traduites, croisées et complétées pour ce jeu.
 
