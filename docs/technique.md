@@ -12,6 +12,10 @@
 - [La mémoire locale](#la-mémoire-locale)
 - [La carte de joueur](#la-carte-de-joueur)
 - [Les liens](#les-liens)
+- [Le son](#le-son)
+- [Le mouvement](#le-mouvement)
+- [Le temps de jeu](#le-temps-de-jeu)
+- [L'installation et les autorisations](#linstallation-et-les-autorisations)
 - [Le hors réseau](#le-hors-réseau)
 - [Sécurité et vie privée](#sécurité-et-vie-privée)
 - [Mettre en ligne](#mettre-en-ligne)
@@ -58,6 +62,7 @@ flowchart LR
 |---|---|
 | `index.html` | le jeu, produit par la construction |
 | `sw.js` | copie hors réseau, active seulement en ligne |
+| `carton.webmanifest`, `icone-192.png`, `icone-512.png` | fiche et icônes d'installation |
 | `icone.png` | icône de l'écran d'accueil du téléphone |
 | `build/gabarit.html` | tout le code et tout le style, avec trois repères remplacés à la construction |
 | `build/construire.py` | croise les données, les contrôle et produit la page |
@@ -124,6 +129,8 @@ FIN
 | Compétitions | `COMPS`, `commence`, `joue`, `enjeu`, `compte`, `affiche` |
 | Tirs au but | `eclair`, `tirs` |
 | Partie | `lance`, `question`, `tic`, `dessine`, `repond`, `fin`, `bilan` |
+| Ambiance sonore, mouvement | `moteur`, `composer`, `ambiance`, `effet`, `entree`, `impact`, `jauge` |
+| Temps de jeu, installation, autorisations | `releve`, `bilanTemps`, `installe`, `autorise` |
 | Partage | `lienDefi`, `lisDefi`, `envoie` |
 | Sauvegarde et carte de joueur | `importe`, `range`, `deplie`, `motif`, `dessineCarte`, `litMotif`, `creeCarte`, `brancheReprise` |
 | Écrans | `accueil`, `ecole`, `vitrine`, `album`, `reglages`, `infos`, `partage`, rassemblés dans `VUES` |
@@ -184,7 +191,7 @@ sequenceDiagram
   F->>J: fiche et bouton pour continuer
 ```
 
-- **Chrono** : `tic` ajoute le temps écoulé depuis l'image précédente, borné entre 0 et 1 seconde. Le temps s'arrête si l'onglet est caché.
+- **Chrono** : `tic` s'exécute environ 11 fois par seconde et ajoute le temps écoulé, borné entre 0 et 1,5 seconde. Le temps s'arrête si l'onglet est caché. La jauge glisse par une animation du navigateur, que `jauge` recale seulement quand le temps saute.
 - **Indices** : l'indice affiché dépend du temps, `1 + partie entière(t / s)`.
 - **Valeur** : `max(5, arrondi((100 - 80 x t / T) x niveau))`.
 - **Mise à jour du dessin** : `change` compare l'ancien et le nouveau dessin, puis ne remplace que les morceaux différents. Un bouton touché pendant qu'un indice tombe reste donc en place.
@@ -271,10 +278,12 @@ Chaque geste de `gestes.json` décrit des positions clés entre 0 (début) et 1 
 |---|---|
 | `carton-plein` | toute la mémoire |
 | `carton-plein-secours` | points de retour, trois au plus : `{points: [{date, m}]}` |
+| `carton-plein-temps` | temps de jeu, voir [Le temps de jeu](#le-temps-de-jeu) |
 | `carton-plein-avant` | état avant le dernier changement important : `{date, m}` |
 
 | Champ | Format | Dans la carte |
 |---|---|---|
+| `mus`, `muet` | volume de la musique, son coupé | non |
 | `niv`, `vit`, `nb`, `ep`, `son`, `vib`, `anim`, `grand` | réglages | oui, repris sur un appareil neuf |
 | `prenom`, `club` | profil | oui, repris sur un appareil neuf |
 | `accueilli`, `duel`, `noms` | première visite faite, duel | non |
@@ -337,9 +346,43 @@ La carte n'est pas chiffrée : une personne qui connaît le code du jeu peut y l
 
 L'adresse partagée est `ADR`. Si le dépôt ou le compte change, il faut modifier `ADR` et créer un nouveau `build/qr.txt`.
 
+## Le son
+
+Tout est synthétisé par le navigateur, sans enregistrement ni échantillon. La musique est une composition originale : huit mesures en mi mineur, à 150 battements par minute.
+
+- `moteur` crée le circuit au premier appui : effets et musique, volume général, compresseur. Sur iPhone, le type `ambient` respecte le bouton silencieux.
+- `composer` calcule les cinq boucles de `PISTES` une seule fois, l'une après l'autre, hors du fil principal. Elles tournent ensuite ensemble.
+- `ambiance(n)` change seulement les volumes, selon `DOSE`. Le coût pendant le jeu est donc très faible.
+- `effet(nom)` joue une entrée de `SONS` et la vibration de `VIBRE`. L'effet `bon` monte d'un demi-ton par bonne réponse de suite.
+
+## Le mouvement
+
+Les effets bougent seulement `transform` et `opacity`, que le navigateur anime sans recalculer la page. Les calques (`eclat`, `impact`, `lame`) laissent passer les appuis et se retirent seuls. `calme()` les supprime si le réglage "Animations" est coupé ou si l'appareil demande moins de mouvement.
+
+La classe `entre`, posée par `entree` pendant une demi-seconde, déclenche l'arrivée des blocs. Un écran simplement redessiné ne rejoue donc rien.
+
+## Le temps de jeu
+
+Il vit dans sa propre clé, `carton-plein-temps`, pour rester à l'écart des remises à zéro et des points de retour.
+
+| Champ | Contenu |
+|---|---|
+| `d` | premier jour compté |
+| `t` | total en secondes |
+| `j` | secondes par jour, 400 jours au plus |
+| `m` | secondes par minute, sur les deux dernières heures |
+
+`releve` ajoute le temps toutes les 10 secondes et quand le jeu quitte l'écran. `bilanTemps` calcule les totaux affichés. La carte de joueur les contient depuis la version 2 de son format. La version 1 reste lisible.
+
+## L'installation et les autorisations
+
+Le jeu garde l'évènement `beforeinstallprompt` dans `invite` et affiche un bouton. Sans cet évènement, `installe` montre les étapes de `PAS`. La fiche d'installation est ajoutée par le code, seulement en ligne, pour ne rien demander quand le jeu est ouvert comme un simple fichier.
+
+`autorise` lit l'état réel de chaque fonction. Le jeu n'appelle aucune interface de caméra, de micro, de position ou de notification. La seule demande possible est `navigator.storage.persist`.
+
 ## Le hors réseau
 
-`sw.js` est enregistré sur une adresse `.github.io` ou `localhost`. Il demande d'abord la page au réseau, puis utilise la copie locale si le réseau manque. Une nouvelle version est donc visible dès la première ouverture avec du réseau. Le fichier ouvert depuis un ordinateur n'a pas besoin de lui.
+`sw.js` est enregistré sur une adresse `.github.io` ou `localhost`. Il demande d'abord la page au réseau. Si la réponse manque ou tarde plus de 2,5 secondes, il affiche la copie locale et met la copie à jour en arrière-plan. Avec un bon réseau, une nouvelle version est donc visible dès la première ouverture. Le fichier ouvert depuis un ordinateur n'a pas besoin de lui.
 
 ## Sécurité et vie privée
 
@@ -355,7 +398,7 @@ L'adresse partagée est `ADR`. Si le dépôt ou le compte change, il faut modifi
 2. Dans "Settings", "Pages", choisir "Deploy from a branch", la branche `main` et le dossier `/ (root)`.
 3. Ouvrir l'adresse au bout de quelques minutes et jouer une partie sur un téléphone.
 
-Chaque envoi sur `main` met ensuite la page à jour. Un autre hébergeur de fichiers convient aussi : `index.html`, `sw.js` et `icone.png` suffisent. Hors `.github.io`, il faut adapter `ADR` et la condition d'enregistrement de `sw.js`.
+Chaque envoi sur `main` met ensuite la page à jour. Un autre hébergeur de fichiers convient aussi : `index.html`, `sw.js`, `carton.webmanifest` et les trois icônes suffisent. Hors `.github.io`, il faut adapter `ADR` et la condition d'enregistrement de `sw.js`.
 
 ## Recettes de modification
 

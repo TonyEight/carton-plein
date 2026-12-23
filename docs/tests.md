@@ -23,6 +23,7 @@ Les tests lisent `index.html` : reconstruire le jeu avant de les lancer. Chaque 
 | `competitions.js` | des compétitions entières, aux trois niveaux et à trois taux de réussite ; chaque but, point et bonus est recalculé ; aucune partie ne reste bloquée |
 | `questions.js` | des milliers de questions tirées ; réponse présente une seule fois, aucune réponse visible dans les indices, vignette existante ; situations créées par le jeu sans ambiguïté ; aucune requête réseau |
 | `parcours.js` | cadeau, jeu sans réseau, défi entre copains (mêmes questions des deux côtés), carte de joueur créée puis relue après recompression, réduction et capture d'écran, points de retour, mémoire abîmée ou refusée, remise à zéro et annulation, absence de mot technique à l'écran, reprise d'une compétition |
+| `appareil.js` | musique selon la tension, silence hors de l'écran, niveau de chaque effet ; jauge fidèle au chrono, effets retirés ou absents si les animations sont coupées ; temps de jeu avec une horloge simulée ; installation et ouverture avec un réseau lent ; aucune autorisation sensible demandée |
 | `affichage.js` | 33 écrans à quatre largeurs, dont une en grand texte ; aucun débordement ; règles d'accessibilité automatiques |
 | `documentation.js` | chaque jeu, compétition, succès, réglage, chapitre, rang, écran et fichier est cité dans la documentation ; les liens internes existent |
 | `outils.js` | fonctions communes. Il ouvre une copie temporaire du jeu dont les fonctions internes sont accessibles |
@@ -30,7 +31,8 @@ Les tests lisent `index.html` : reconstruire le jeu avant de les lancer. Chaque 
 ## Contrôles à faire à la main
 
 - Une partie et une compétition sur un vrai iPhone et un vrai téléphone Android.
-- Le son et les vibrations.
+- Le son et les vibrations, avec et sans le bouton silencieux.
+- L'installation sur l'écran d'accueil, sur Android et sur iPhone.
 - L'envoi d'un défi par le menu de partage du téléphone.
 - Une carte de joueur : l'enregistrer dans les photos, l'envoyer par messagerie, puis la reprendre sur un autre téléphone.
 - L'ouverture sans réseau, après une première visite en ligne.

@@ -4,6 +4,7 @@ const { chromium, devices } = require('playwright');
 
 const EXPOSE = ['creeLec', 'creeOeil', 'creeHJ', 'LEC', 'MODES', 'COMPS', 'SUCCES', 'CHAP', 'EXOS', 'REGLES', 'SIGN', 'NIV', 'VIT', 'EP', 'RANGS', 'ZERO', 'BASE', 'DEFIS', 'LIBE', 'CIBLE', 'VUES', 'D',
   'N', 'eclair', 'enjeu', 'choisitQ', 'catalogue', 'clesAlbum', 'lance', 'fin', 'commence', 'joue', 'choisit', 'tirs', 'tableau', 'importe', 'range', 'deplie', 'motif', 'litImage', 'creeCarte', 'dessineCarte', 'cleH', 'listeC', 'points', 'PROG',
+  'moteur', 'composer', 'DOSE', 'SONS', 'effet', 'ambiance', 'musique', 'annonce', 'ajouteTemps', 'bilanTemps', 'lisTemps', 'duree', 'installe', 'autorise', 'bandes',
   'accueil', 'ecole', 'album', 'vitrine', 'reglages', 'partage', 'infos', 'lienDefi', 'SIG'];
 
 function page() {
@@ -11,7 +12,7 @@ function page() {
   const i = html.lastIndexOf('habille();try{if(M.coupe');
   if (i < 0) throw new Error('point d\'insertion introuvable dans index.html');
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'carton-')), 'essai.html');
-  fs.writeFileSync(f, html.slice(0, i) + `window.T={${EXPOSE.join(',')},get M(){return M},get q(){return q},setSess(s){sess=s}};\n` + html.slice(i));
+  fs.writeFileSync(f, html.slice(0, i) + `window.T={${EXPOSE.join(',')},get M(){return M},get q(){return q},get ac(){return ac},get mix(){return mix},get tension(){return tension},get combo(){return combo},get sess(){return sess},setSess(s){sess=s}};\n` + html.slice(i));
   return 'file://' + f;
 }
 
@@ -24,7 +25,7 @@ async function ouvre({ largeur = 412, hauteur = 839, memoire = {}, decalage = 0,
     p.on('pageerror', e => erreurs.push(e.message));
     p.on('request', r => { if (/^https?:/.test(r.url())) reseau.push(r.url()); });
     if (decalage) await p.addInitScript(d => { const n = performance.now.bind(performance); performance.now = () => n() + d; }, decalage);
-    await p.addInitScript(m => localStorage.setItem('carton-plein', JSON.stringify(m)), { accueilli: true, ...memoire, ...m });
+    await p.addInitScript(m => localStorage.setItem('carton-plein', JSON.stringify(m)), { accueilli: true, son: false, mus: 0, ...memoire, ...m });
     await p.goto(url + ancre);
     return p;
   };

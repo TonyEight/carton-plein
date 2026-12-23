@@ -4,6 +4,16 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 ## 2026-12-23
 
+### Ambiance, temps de jeu et installation
+
+- **Musique originale** qui monte avec la tension, tribunes en compétition, nouveaux effets, et un bouton pour tout couper.
+- **Mouvement** : arrivée des questions, choc à la réponse, ballon qui fonce vers l'écran, bandes dessinées avant les moments forts, série de bonnes réponses.
+- **Fluidité** : chrono allégé, gestes animés moins gourmands, ouverture rapide avec un réseau lent.
+- **Temps de jeu** dans les réglages : deux dernières heures, jour, semaine et total. La remise à zéro ne l'efface pas.
+- **Installation** possible à tout moment, avec les étapes de chaque appareil.
+- **Autorisations** : une liste claire, avec l'état réel. Aucune n'est nécessaire.
+- **Réglages** rangés par thème, avec un sommaire.
+
 ### Carte de joueur
 
 - **Sauvegarde** : elle devient une image à garder dans ses photos. Le jeu la relit, même après un envoi par messagerie ou une capture d'écran. Elle remplace le fichier et la zone de texte, qui affichaient un contenu technique.

@@ -52,10 +52,24 @@ Les polices sont incluses dans la page. Les titres s'écrivent en minuscules ave
 
 ## Le mouvement
 
-- Un but déclenche un bandeau de 0,9 seconde. Il laisse passer les appuis.
+Le rythme est celui d'une page de manga : arrivée brève, arrêt net, choc.
+
+| Moment | Effet | Durée |
+|---|---|---|
+| Nouvelle question | lame de lumière, blocs en cascade | 0,3 seconde |
+| Bonne réponse | éclair léger, traits depuis le doigt | 0,4 seconde |
+| But | le ballon fonce vers l'écran, puis le bandeau | 1,15 seconde |
+| Moment fort | trois bandes, titre qui claque, rayons saccadés | 0,4 seconde, puis en boucle |
+| Série | compteur et liseré animé | tant que la série dure |
+
+- Aucun effet ne retarde un appui.
+- Un seul éclair par réponse, bref et à demi transparent, pour ménager les yeux.
 - Les confettis sont réservés aux qualifications, aux trophées et aux parties parfaites.
-- Les battements de cœur commencent après 55 % du temps, sur les actions qui comptent plus.
 - Le réglage "Animations" et celui du système coupent tout mouvement décoratif.
+
+## Le son
+
+Une musique électronique tendue, écrite pour ce jeu, dont les couches s'ajoutent avec l'enjeu. Les effets sont courts et graves pour les chocs, clairs pour les réussites. Le volume de départ est doux, et un bouton toujours visible coupe tout.
 
 ## Règles d'écran
 
@@ -69,4 +83,4 @@ Les polices sont incluses dans la page. Les titres s'écrivent en minuscules ave
 
 Tous les dessins sont écrits pour ce jeu. Les codes utilisés (lignes de vitesse, trame, plongée dans l'action) appartiennent au langage courant de la bande dessinée et de l'affiche sportive.
 
-Pour rester dans ce cadre, le jeu n'utilise aucun personnage, logo, titre, phrase ou symbole propre à une série existante. Il ne montre pas non plus de blason de club, de logo de compétition, de trophée officiel ni de visage de joueur. Les maillots et les trophées sont des formes simplifiées. Toute nouvelle illustration doit suivre la même règle.
+Pour rester dans ce cadre, le jeu n'utilise aucun personnage, logo, titre, phrase ou symbole propre à une série existante. Il ne montre pas non plus de blason de club, de logo de compétition, de trophée officiel ni de visage de joueur. Les maillots et les trophées sont des formes simplifiées. La musique et les effets sont originaux et ne reprennent aucun thème existant. Toute nouvelle illustration ou musique doit suivre la même règle.

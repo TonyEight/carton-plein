@@ -13,6 +13,10 @@ Ce que fait Carton plein, vu par la personne qui joue. Les noms entre `accents g
 - [La progression](#la-progression)
 - [L'album](#lalbum)
 - [Les réglages](#les-réglages)
+- [Son et mouvement](#son-et-mouvement)
+- [Le temps de jeu](#le-temps-de-jeu)
+- [Installer sur l'écran d'accueil](#installer-sur-lécran-daccueil)
+- [Les autorisations](#les-autorisations)
 - [Sauvegarder, recharger, effacer](#sauvegarder-recharger-effacer)
 - [Partager et offrir](#partager-et-offrir)
 - [Accessibilité](#accessibilité)
@@ -354,12 +358,58 @@ Le meilleur état est conservé. Une vignette ouvre la fiche complète, avec un 
 | Époque | `ep` | Toutes, 1970-1989, 1990-2009, Depuis 2010 | Toutes |
 | Questions par partie | `nb` | 5, 8, 12 | 8 |
 | Joueurs | `duel`, `noms` | Solo ou Duel, avec les deux noms | Solo |
+| Musique | `mus` | Sans, Douce, Forte | Douce |
 | Sons | `son` | Oui, Non | Oui |
 | Vibrations | `vib` | Oui, Non | Oui |
 | Animations | `anim` | Oui, Non | Oui |
 | Grand texte | `grand` | Oui, Non | Non |
 
 L'époque s'applique aux jeux libres et au grand mélange. Les compétitions ont leur propre sélection. Le défi du jour et les défis entre copains gardent le chrono normal et toutes les époques.
+
+Un bouton en forme de haut-parleur, en haut de chaque écran, coupe et remet tout le son d'une touche.
+
+## Son et mouvement
+
+La musique suit la tension du match :
+
+| Tension | Quand | Ce que l'on entend |
+|---|---|---|
+| 0 | menus, école, écrans de résultat | une nappe calme |
+| 1 | question normale | le pouls : basse et grosse caisse |
+| 2 | moment fort, annonce, derniers 30 % du chrono | l'attaque : caisse claire et basse saturée |
+| 3 | série de 3 bonnes réponses ou plus | une mélodie rapide en plus |
+
+En compétition, les tribunes s'ajoutent et montent avec la tension. Le son se tait dès que le jeu quitte l'écran.
+
+- **Arrivée d'une question** : une lame de lumière traverse l'écran et les blocs entrent l'un après l'autre. Les boutons répondent tout de suite.
+- **Réponse** : des traits partent du doigt et la carte tremble. En compétition, un but envoie le ballon vers l'écran.
+- **Moment fort** : trois bandes dessinées, le crampon, le regard et le ballon, entrent avant le titre.
+- **Série** : à partir de deux bonnes réponses de suite, un compteur s'affiche. À trois, un liseré s'anime. La série ne change pas les points. Elle repart à zéro après une erreur ou au début d'une partie.
+- **Fin du chrono** : un tic par seconde pendant les cinq dernières secondes.
+
+## Le temps de jeu
+
+La zone "Temps de jeu" des réglages s'adresse au joueur et à ses parents. Elle affiche le temps passé sur les deux dernières heures (détaillé par tranche de 10 minutes), aujourd'hui, cette semaine (du lundi au dimanche, jour par jour), la semaine précédente et au total.
+
+- **Ce qui compte** : le jeu est à l'écran et quelqu'un y a touché depuis moins de 2 minutes.
+- **Ce qui ne l'efface pas** : la remise à zéro et le retour en arrière.
+- **Départ** : le compteur commence à la première ouverture de cette version. Le temps joué avant n'est pas connu.
+- **Changement d'appareil** : la carte de joueur transporte le total et les 120 derniers jours. Si deux appareils ont servi, le plus grand des deux temps est gardé, sans les additionner.
+- **Limite** : c'est un repère, pas un contrôle parental. Effacer les données du site, jouer ailleurs ou en navigation privée échappe au compteur.
+
+## Installer sur l'écran d'accueil
+
+L'installation est proposée en permanence, en bas de l'accueil et dans les réglages, tant que le jeu n'est pas installé. Si l'appareil le permet, un bouton suffit. Sinon, le jeu affiche les étapes adaptées : Android, iPhone et iPad, Mac, ordinateur.
+
+Sur iPhone et iPad, le jeu installé peut démarrer à zéro, car il n'a pas toujours accès à la progression faite dans Safari. Le jeu conseille donc de créer sa carte de joueur avant.
+
+L'installation demande que le jeu soit ouvert depuis son adresse en ligne. Elle n'existe pas pour le fichier ouvert sur un ordinateur.
+
+## Les autorisations
+
+Aucune autorisation n'est nécessaire pour jouer. Les réglages listent ce que le jeu utilise, avec l'état réel sur l'appareil : enregistrement de la progression, protection contre le nettoyage automatique, son, vibrations, choix d'une photo, partage et copie, connexion.
+
+La protection contre le nettoyage est demandée discrètement au premier appui. Sur Firefox, qui affiche alors une question, elle attend que la personne touche "Demander la protection".
 
 ## Sauvegarder, recharger, effacer
 
