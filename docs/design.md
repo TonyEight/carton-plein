@@ -1,0 +1,72 @@
+# Design
+
+## L'intention
+
+Le jeu s'adresse d'abord à un joueur ou une joueuse d'environ 12 ans. L'habillage s'appelle "nuit de match" : un stade éclairé, la tension d'un grand soir, l'énergie d'une page de manga sportif.
+
+Quatre principes :
+
+1. **La question d'abord.** Le spectacle entoure la carte. Le texte à lire reste sombre sur fond clair, sans effet.
+2. **La tension se voit.** Un moment qui compte plus change l'écran : fond sombre, rayons, grand titre, bord rouge.
+3. **La personne qui joue est le héros.** Son prénom est sur le maillot, son club donne les couleurs.
+4. **Parler à un grand.** Pas de mascotte, pas de ton enfantin, des phrases courtes.
+
+## Le vocabulaire graphique
+
+| Élément | Usage |
+|---|---|
+| Deux cartons, jaune et rouge | la marque, l'icône, les repères de titre |
+| Coupe diagonale | boutons, panneaux, fond, tableau de score |
+| Trame de points | profondeur des fonds et des cartes de compétition |
+| Lignes de vitesse | affiche de l'accueil, moments forts, but marqué, trophée |
+| Joueur de dos | affiche de l'accueil |
+| Bandeau en travers | but, victoire, question en or |
+
+## Les couleurs
+
+| Nom | Variable | Valeur | Rôle |
+|---|---|---|---|
+| Encre | `--encre` | `#0b1026` | textes, contours, tableau de score |
+| Fond | `--fond` | `#080b1c` | arrière-plan |
+| Nuit | `--nuit` | `#141c5c` | grands aplats |
+| Bleu | `--bleu` | `#2338d6` | couleur principale, chrono |
+| Jaune | `--jaune` | `#ffde3b` | action, réussite |
+| Rouge | `--rouge` | `#e3242f` | danger, but encaissé, moment fort |
+| Vert | `--vert` | `#1f8f4e` | terrain |
+| Gris | `--gris` | `#5a6283` | textes secondaires |
+| Filet, pâle | `--filet`, `--pale` | `#d5daec`, `#eef1fb` | traits et fonds de liste |
+
+**Les couleurs du club** : `habille()` choisit la couleur la plus vive du club préféré, puis l'assombrit pour obtenir `--bleu`, `--nuit` et `--fond`. Le texte blanc reste ainsi lisible avec tous les clubs. Le jaune et le rouge ne changent pas, car ils portent un sens.
+
+**Les métaux** : bronze, argent et or correspondent aux niveaux Espoir, Pro et Légende.
+
+## La typographie
+
+| Police | Usage |
+|---|---|
+| Barlow Condensed 800 italique | titres, boutons, scores, chiffres |
+| Barlow Condensed 700 | sous-titres, noms, textes dans les dessins |
+| Barlow 400 et 600 | tout ce qui se lit |
+
+Les polices sont incluses dans la page. Les titres s'écrivent en minuscules avec une majuscule initiale.
+
+## Le mouvement
+
+- Un but déclenche un bandeau de 0,9 seconde. Il laisse passer les appuis.
+- Les confettis sont réservés aux qualifications, aux trophées et aux parties parfaites.
+- Les battements de cœur commencent après 55 % du temps, sur les actions qui comptent plus.
+- Le réglage "Animations" et celui du système coupent tout mouvement décoratif.
+
+## Règles d'écran
+
+- Conçu pour un téléphone de 360 à 430 pixels de large, vérifié de 320 à 1 280 pixels.
+- Au niveau Espoir, les quatre réponses restent visibles en bas de l'écran.
+- Zone à toucher : 44 pixels au moins.
+- Contraste : niveau AA des WCAG, contrôlé automatiquement.
+- Une couleur est toujours accompagnée d'un texte, d'une forme ou d'une position.
+
+## Œuvres et marques
+
+Tous les dessins sont écrits pour ce jeu. Les codes utilisés (lignes de vitesse, trame, plongée dans l'action) appartiennent au langage courant de la bande dessinée et de l'affiche sportive.
+
+Pour rester dans ce cadre, le jeu n'utilise aucun personnage, logo, titre, phrase ou symbole propre à une série existante. Il ne montre pas non plus de blason de club, de logo de compétition, de trophée officiel ni de visage de joueur. Les maillots et les trophées sont des formes simplifiées. Toute nouvelle illustration doit suivre la même règle.

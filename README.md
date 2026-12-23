@@ -1,32 +1,46 @@
 # Carton plein
 
-Un quiz sur le football de 1970 à aujourd'hui : carrières, palmarès, compétitions à gagner, tirs au but, gestes techniques animés, arbitrage, hors-jeu et école tactique.
+Un jeu de quiz sur le football, de 1970 à aujourd'hui : retrouver un joueur par sa carrière, gagner la Coupe du monde, tirer au but, reconnaître un geste technique, arbitrer, apprendre à lire le jeu.
 
-Le jeu tient dans le seul fichier `index.html`, données comprises. Il s'ouvre dans un navigateur, sans connexion et sans service tiers. En ligne, `sw.js` en garde une copie pour jouer hors réseau et `icone.png` sert de raccourci sur l'écran d'accueil.
+Le jeu tient dans un seul fichier, `index.html`, données et polices comprises. Il s'ouvre dans un navigateur récent, sur téléphone comme sur ordinateur. Il ne demande ni compte, ni installation, ni connexion, et n'appelle aucun service tiers.
 
-## L'offrir
+| En chiffres | |
+|---|---|
+| Jeux de questions | 21, plus les tirs au but |
+| Compétitions | 18 : 3 coupes, 7 championnats, 8 défis |
+| Joueurs, clubs | 1 250 joueurs avec leur carrière, 206 clubs avec leur fiche |
+| Gestes techniques | 61, animés |
+| Arbitrage | 184 situations et règles, 13 signaux |
+| École du foot | 219 exercices en 7 chapitres |
+| Album | 2211 vignettes |
 
-Ajouter `#pour=Prénom` à l'adresse du jeu affiche un paquet cadeau à la première ouverture. `&de=Nom` ajoute la signature. Ces textes restent dans l'adresse et sur l'appareil de la personne qui joue.
+## Jouer
 
-## Défier un copain
+- **Sur ordinateur** : télécharger `index.html` et l'ouvrir.
+- **Sur téléphone** : passer par une adresse web, par exemple avec GitHub Pages (branche `main`, dossier `/ (root)`). Après une première visite, le jeu marche aussi sans réseau.
+- **L'offrir** : ajouter `#pour=Prénom` à l'adresse affiche un paquet cadeau à la première ouverture. `&de=Nom` ajoute une signature.
 
-Le jeu crée un lien `#defi=...` qui contient le jeu, le niveau, un tirage et un score. La personne qui l'ouvre a les mêmes questions. Rien ne passe par un serveur. Le lien et le code à scanner pointent vers l'adresse GitHub Pages de ce dépôt : si elle change, modifier `ADR` dans `build/gabarit.html` et régénérer `build/qr.txt`.
+## Documentation
 
-## Mettre à jour les données
+| Document | Pour savoir |
+|---|---|
+| [Documentation fonctionnelle](docs/fonctionnel.md) | ce que fait le jeu : écrans, règles, points, compétitions, réglages |
+| [Documentation technique](docs/technique.md) | comment il est construit, et comment le modifier |
+| [Données](docs/donnees.md) | le format de chaque fichier, les sources et les licences |
+| [Design](docs/design.md) | les couleurs, la typographie et les principes graphiques |
+| [Tests](docs/tests.md) | ce qui est vérifié, et comment lancer les tests |
+| [Journal des changements](CHANGELOG.md) | ce qui a changé, et quand |
 
-1. Cloner côte à côte, dans un dossier `sources`, ces dépôts GitHub publics sous le nom `proprietaire_depot` : `jfjelstul/worldcup`, `martj42/international_results`, `HaimiRich99/footguess`, `withqwerty/reep`, `SpoicyCurri/ballon-d-ata`.
-2. Modifier si besoin les fichiers saisis à la main : `build/legendes.txt` et `build/carrieres.txt` (carrières), `build/transferts.txt` (transferts récents), `build/jeunes.txt` (jeunes pépites), `build/titres.py` (palmarès), `build/finales.txt` et `build/mls.txt` (finales), `build/saisons.json` et `build/clubs_saisons.txt` (classements des championnats), `build/clubs.txt`, `build/couleurs.txt` et `build/ligues.txt` (clubs), `build/tactiques.json` (systèmes de jeu), `build/iconiques.txt` (mode extrême), `build/gestes.json` (gestes et leurs animations), `build/arbitre.json` (décisions d'arbitrage), `build/ecole.json` (postes, choix de jeu, systèmes et mots du foot).
-3. Lancer `python3 -I build/construire.py sources`. Le script réécrit `index.html` et y inscrit la date du jour.
+## Modifier le jeu
+
+1. Changer `build/gabarit.html` (code et style) ou un fichier de données du dossier `build/`.
+2. Reconstruire avec `python3 -I build/construire.py sources`, où `sources` contient les données ouvertes clonées. La [documentation technique](docs/technique.md#construire-le-jeu) donne la marche à suivre.
+3. Lancer les [tests](docs/tests.md).
+
+`index.html` est un fichier produit : toute modification faite directement dedans disparaît à la construction suivante.
 
 ## Sources et licences
 
-- [Fjelstul World Cup Database](https://github.com/jfjelstul/worldcup), © 2023 Joshua C. Fjelstul, Ph.D., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode) : données filtrées depuis 1970 et traduites
-- [International football results](https://github.com/martj42/international_results), CC0
-- [FootGuess](https://github.com/HaimiRich99/footguess), Apache 2.0, carrières issues de Wikipédia (CC BY-SA) : clubs filtrés et traduits
-- [Reep](https://github.com/withqwerty/reep), d'après Wikidata, CC0
-- [Ballon d'ata](https://github.com/SpoicyCurri/ballon-d-ata), MIT
-- [openfootball](https://github.com/openfootball), CC0, et [engsoccerdata](https://github.com/jalapic/engsoccerdata) : classements des championnats et contrôle des finales
-- [Wikidata](https://www.wikidata.org), CC0 : carrières ajoutées, transferts récents et contrôle
-- Polices Barlow, OFL 1.1
+Les données viennent de sources ouvertes, citées avec leur licence dans [Données](docs/donnees.md#sources-et-licences) et dans l'écran "Règles et sources" du jeu. Celles qui sont dérivées de sources CC BY-SA restent sous cette licence. Les polices Barlow sont sous licence OFL 1.1.
 
-Les données dérivées de sources CC BY-SA restent sous cette licence.
+Ce jeu est un projet personnel et gratuit. Il n'est lié à aucun club, aucune fédération, aucune ligue ni aucun joueur.

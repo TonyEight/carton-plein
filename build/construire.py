@@ -336,10 +336,10 @@ g=B+'gabarit.html'
 if os.path.exists(g):
     h=open(g,encoding='utf8').read()
     f=''
-    for fam,pk,w in(('Barlow','barlow',400),('Barlow','barlow',600),('Barlow Condensed','barlow-condensed',700)):
+    for fam,pk,w,st in(('Barlow','barlow',400,'normal'),('Barlow','barlow',600,'normal'),('Barlow Condensed','barlow-condensed',700,'normal'),('Barlow Condensed','barlow-condensed',800,'italic')):
         for sub,rg in(('latin-ext','U+0100-02BA,U+1E00-1E9F,U+20A0-20C0'),('latin','U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+2000-206F,U+20AC')):
-            d=base64.b64encode(open(f'{B}polices/{pk}-{sub}-{w}-normal.woff2','rb').read()).decode()
-            f+=f"@font-face{{font-family:'{fam}';font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{d}) format('woff2');unicode-range:{rg}}}\n"
+            d=base64.b64encode(open(f'{B}polices/{pk}-{sub}-{w}-{st}.woff2','rb').read()).decode()
+            f+=f"@font-face{{font-family:'{fam}';font-weight:{w};font-style:{st};font-display:swap;src:url(data:font/woff2;base64,{d}) format('woff2');unicode-range:{rg}}}\n"
     h=h.replace('/*POLICES*/',f).replace('"__DONNEES__"',js.replace('</','<\\/'))
     import datetime,glob
     j=datetime.date.today(); h=h.replace('__DATE__',j.strftime('%d/%m/%Y'))

@@ -1,0 +1,402 @@
+# Documentation fonctionnelle
+
+Ce que fait Carton plein, vu par la personne qui joue. Les noms entre `accents graves` sont les identifiants utilisés dans le code.
+
+- [Vue d'ensemble](#vue-densemble)
+- [Les écrans](#les-écrans)
+- [Le déroulé d'une question](#le-déroulé-dune-question)
+- [Les jeux](#les-jeux)
+- [Les façons de jouer](#les-façons-de-jouer)
+- [Les compétitions](#les-compétitions)
+- [Les tirs au but](#les-tirs-au-but)
+- [L'école du foot](#lécole-du-foot)
+- [La progression](#la-progression)
+- [L'album](#lalbum)
+- [Les réglages](#les-réglages)
+- [Sauvegarder, recharger, effacer](#sauvegarder-recharger-effacer)
+- [Partager et offrir](#partager-et-offrir)
+- [Accessibilité](#accessibilité)
+- [Limites connues](#limites-connues)
+
+## Vue d'ensemble
+
+Le jeu vise un enfant ou un adolescent qui aime le football, et reste jouable par un adulte. Il poursuit trois buts : tester ses connaissances, les enrichir à chaque réponse, et comprendre le jeu (postes, choix, règles).
+
+Trois principes guident toutes les règles :
+
+1. **Une réponse apprend toujours quelque chose.** Juste ou fausse, elle ouvre une fiche avec l'histoire complète.
+2. **L'information arrive petit à petit.** Plus la réponse est rapide, plus elle rapporte.
+3. **Rien n'est perdu.** Chaque partie nourrit l'album, les points et les statistiques, même en cas de défaite.
+
+## Les écrans
+
+| Écran | Identifiant | Contenu |
+|---|---|---|
+| Jouer | `accueil` | rang, défi du jour, grand mélange, reprise d'une compétition, niveau, compétitions, défis, tirs au but, jeux |
+| École | `ecole` | séance de révision, sept chapitres, jeux d'entraînement |
+| Album | `album` | les vignettes, avec recherche et filtres |
+| Vitrine | `vitrine` | "Mon palmarès" (trophées, succès) et "Ma progression" (courbe, réussite par jeu) |
+| Réglages | `reglages` | préférences, sauvegarde, remise à zéro |
+| Partage | `partage` | défi entre copains, envoi du jeu, duel |
+| Règles et sources | `infos` | règles résumées, précisions, sources et licences |
+
+Trois écrans apparaissent seulement dans certains cas : l'**accueil de bienvenue** (prénom, club, niveau) à la première ouverture, le **cadeau** si l'adresse contient `#pour=`, et le **défi reçu** si elle contient `#defi=`.
+
+La navigation se trouve en bas sur téléphone, en haut sur grand écran. Pendant une partie, elle laisse place à un lien "Quitter". Le bouton retour du téléphone ramène à l'accueil.
+
+## Le déroulé d'une question
+
+```mermaid
+flowchart LR
+  A[Premier indice] --> B{Réponse ?}
+  B -- "le temps passe" --> C[Indice suivant, moins de points]
+  C --> B
+  B -- juste --> D[Points gagnés]
+  B -- fausse --> E{Encore un essai ?}
+  E -- oui --> C
+  E -- non --> F[Zéro point]
+  B -- "temps écoulé ou Je passe" --> F
+  D --> G[Fiche et vignette]
+  F --> G
+```
+
+### Les niveaux
+
+| Niveau | Identifiant | Réponse | Sujets | Essais | Temps par indice | Points | Trophée |
+|---|---|---|---|---|---|---|---|
+| Espoir | `espoir` | quatre choix | les plus connus | 2 | 13 s | x 1 | bronze |
+| Pro | `pro` | à écrire, avec propositions | connus et confirmés | 3 | 11 s | x 1,5 | argent |
+| Légende | `legende` | à écrire, avec propositions | tous | 3 | 9 s | x 2 | or |
+
+Certaines questions gardent des choix à tous les niveaux : arbitrage, hors-jeu, école, lecture du jeu et une partie des gestes. Aux niveaux Pro et Légende, elles laissent alors un seul essai. Les questions à deux choix laissent un seul essai partout.
+
+Pour écrire une réponse, il suffit de deux lettres : le jeu propose jusqu'à six noms, sans tenir compte des accents ni des majuscules.
+
+### Les points
+
+Une question vaut 100 points au départ et descend jusqu'à 20 à mesure que le temps passe. Le résultat est multiplié par le niveau, puis par 3 en mode extrême, puis par 2 lors d'un moment fort de compétition. Une bonne réponse rapporte au moins 5 points.
+
+Une erreur avance le chrono d'un demi-indice. Demander un indice avance le chrono jusqu'à l'indice suivant.
+
+### Les aides
+
+| Aide | Effet | Disponible |
+|---|---|---|
+| Indice | montre l'indice suivant tout de suite | si la question a plusieurs indices |
+| VAR | retire deux mauvaises réponses, ou propose quatre choix s'il faut écrire | une par partie ou par match, deux par championnat ou défi |
+| Pause | arrête le chrono pour la question en cours | comme la VAR, si le chrono est actif |
+| Je passe | abandonne la question et montre la réponse | toujours |
+
+Le défi du jour, le duel et les défis entre copains se jouent sans VAR ni pause, pour rester équitables.
+
+## Les jeux
+
+| Jeu | Identifiant | Ce qu'il propose | Indices |
+|---|---|---|---|
+| Carrière mystère | `carriere` | Ses clubs se dévoilent un par un, dans l'ordre. | 4 à 8 : les clubs dans l'ordre, puis pays et poste, puis initiales |
+| Palmarès mystère | `palmares` | Un club ou une sélection, titre après titre depuis 1970. | 3 à 8 : les titres, puis pays ou continent, couleurs, stade et surnom |
+| Tableau noir | `tactique` | Le schéma se dessine, les indices arrivent. | 5 : le schéma se dessine pendant que les indices tombent |
+| L'absent du onze | `onze` | Un onze de demi-finale ou de finale de Coupe du monde, moins un joueur. | 5 : match, numéro, Ballon d'Or, initiales, nom à trous |
+| Match de légende | `match` | Le score, les buteurs, le lieu : retrouve l'affiche et l'année. | 4 à 7 : compétition, buteurs, lieu, année |
+| Vestiaire mystère | `vestiaire` | Des joueurs de toutes les époques, un seul maillot en commun. | 6 ou 7 : des joueurs passés par le club, puis des repères |
+| Champion de l'année | `champion` | La saison, les rivaux, les buts : retrouve le champion. | 4 à 6 : saison, rivaux, points ou buts, puis repères |
+| Finale de légende | `finale` | Une finale de Ligue des champions à reconstituer. | 4 à 7 : année, ville, buteurs, adversaire |
+| Machine à remonter le temps | `edition` | La mascotte, les buts, le meilleur buteur : retrouve l'année. | 6 : mascotte, buts, meilleur buteur, pays hôte |
+| Ballon d'Or de l'année | `ballon` | Le podium se dévoile, trouve le vainqueur. | 6 ou 7 : le podium et le profil du vainqueur |
+| Jeune pépite | `pepite` | Ils sont nés en 2003 ou après, et ils arrivent. | 5 à 7 : poste, génération, clubs, fait marquant |
+| Club mystère | `blason` | Un maillot, un surnom, un stade : 200 clubs à reconnaître. | 4 à 6 : maillot, couleurs, pays, joueurs, surnom, stade, initiales |
+| Le buteur oublié | `buteur` | Un grand match, tous les buts, et un nom effacé. | 4 : tous les autres buts, puis équipe, initiales, nom à trous |
+| Héros du Mondial | `heros` | Ses Coupes du monde, ses buts, son pays. | 5 : Coupes du monde jouées, poste et buts, club, pays, initiales |
+| Mode extrême | `extreme` | Un seul mot pour trouver le joueur, et 300 points à prendre. | 4 : un mot, une phrase, pays et poste, initiales |
+| Gestes techniques | `geste` | 61 gestes animés à nommer, à retrouver et à comprendre. | 1 à 4 selon le type de question |
+| L'arbitre, c'est toi | `arbitre` | Plus de 180 situations, chiffres et vrai ou faux, avec les règles de 2026-2027. | 1 |
+| L'œil de l'arbitre | `oeil` | But ou pas but, penalty ou coup franc, corner ou touche : décide en un clin d'œil. | 1 |
+| Lève la tête | `lecture` | Le joueur libre, la bonne passe, l'espace : lis le jeu avant la fin du chrono. | 1 |
+| Hors-jeu ou pas ? | `horsjeu` | Sois l'arbitre assistant. Les situations changent à chaque fois. | 1 |
+| École du foot | `ecole` | Les postes et les bons choix, un exercice à la fois. | 1 |
+
+### Quand une question change de forme
+
+- **Gestes techniques** : nommer le geste animé, le retrouver parmi quatre animations, connaître son secret, choisir le bon selon la situation, deviner son histoire, ou le reconnaître par sa description. Un bouton "Ralenti" aide à observer.
+- **L'arbitre, c'est toi** : prendre une décision, connaître une règle ou un chiffre, dire si c'est vrai ou faux, lire un signal, montrer un signal.
+- **L'œil de l'arbitre** : but ou pas but, sorti ou en jeu, penalty ou coup franc, reprise du jeu. Les situations sont créées à chaque question.
+- **Lève la tête** : joueur libre, bonne passe, espace libre, surnombre, ligne de hors-jeu, pressing. Les situations sont créées à chaque question, avec une seule bonne réponse.
+- **Hors-jeu ou pas ?** : cas simples, même ligne, passe en retrait, départ dans son camp, touche, gardien sorti. Les situations sont créées à chaque question.
+
+## Les façons de jouer
+
+| Façon | Identifiant | Règle |
+|---|---|---|
+| Jeu libre | nom du jeu | 5, 8 ou 12 questions du même jeu, avec un record par niveau et par longueur |
+| Grand mélange | `mix` | des questions de jeux différents |
+| Défi du jour | `jour` | 5 questions, les mêmes pour tous au même niveau. Le score de la première partie est retenu |
+| Compétition | `comp` | voir [Les compétitions](#les-compétitions) |
+| Tirs au but | `tirs` | voir [Les tirs au but](#les-tirs-au-but) |
+| Duel | réglage "Joueurs" | deux personnes répondent chacune à leur tour sur le même écran. Le nombre de questions est arrondi au nombre pair supérieur |
+| Défi entre copains | lien | mêmes questions, même chrono, un score à battre |
+
+Le jeu évite les répétitions : environ 70 % des sujets possibles passent avant qu'un sujet revienne.
+
+## Les compétitions
+
+Une seule compétition se joue à la fois. Elle se garde à chaque question, et l'accueil propose de la reprendre. En lancer une autre demande une confirmation.
+
+| Compétition | Identifiant | Format | Longueur | Équipes | Jeux utilisés |
+|---|---|---|---|---|---|
+| Coupe du monde | `cm` | coupe | 5 matchs | 35 | Match de légende, L'absent du onze, Machine à remonter le temps, Palmarès mystère, Héros du Mondial, Le buteur oublié |
+| Ligue des champions | `c1` | coupe | 4 matchs | 47 | Finale de légende, Vestiaire mystère, Palmarès mystère, Carrière mystère, Club mystère |
+| Championnat d'Europe | `eu` | coupe | 4 matchs | 15 | Match de légende, Le buteur oublié, Palmarès mystère, Carrière mystère |
+| France | `FRA` | championnat | 10 journées | 20 | Champion de l'année, Vestiaire mystère, Carrière mystère, Palmarès mystère, Club mystère |
+| Angleterre | `ENG` | championnat | 10 journées | 20 | Champion de l'année, Vestiaire mystère, Carrière mystère, Palmarès mystère, Club mystère |
+| Espagne | `ESP` | championnat | 10 journées | 20 | Champion de l'année, Vestiaire mystère, Carrière mystère, Palmarès mystère, Club mystère |
+| Italie | `ITA` | championnat | 10 journées | 20 | Champion de l'année, Vestiaire mystère, Carrière mystère, Palmarès mystère, Club mystère |
+| Allemagne | `GER` | championnat | 10 journées | 20 | Champion de l'année, Vestiaire mystère, Carrière mystère, Palmarès mystère, Club mystère |
+| Portugal | `POR` | championnat | 10 journées | 13 | Champion de l'année, Vestiaire mystère, Carrière mystère, Palmarès mystère, Club mystère |
+| MLS | `MLS` | championnat | 10 journées | 20 | Champion de l'année, Vestiaire mystère, Carrière mystère, Palmarès mystère, Club mystère |
+| Les pépites | `jeunes` | défi | 10 questions | sans équipe | Jeune pépite, Carrière mystère |
+| Les Bleus | `bleus` | défi | 10 questions | sans équipe | Carrière mystère, Match de légende, L'absent du onze, Héros du Mondial, Le buteur oublié |
+| Ballon d'Or | `ballon` | défi | 10 questions | sans équipe | Ballon d'Or de l'année, Carrière mystère, Mode extrême |
+| Avant 1990 | `legendes` | défi | 10 questions | sans équipe | Carrière mystère, Match de légende, L'absent du onze, Finale de légende, Ballon d'Or de l'année, Le buteur oublié, Héros du Mondial |
+| Mode extrême | `motunique` | défi | 10 questions | sans équipe | Mode extrême |
+| Super arbitre | `sifflet` | défi | 10 questions | sans équipe | L'arbitre, c'est toi, Hors-jeu ou pas ?, L'œil de l'arbitre |
+| Les artistes | `gestes` | défi | 10 questions | sans équipe | Gestes techniques |
+| Le banc de touche | `coach` | défi | 10 questions | sans équipe | École du foot, Lève la tête, Tableau noir |
+
+Dans les coupes et les championnats, environ 70 % des questions portent sur l'équipe jouée ou sur son adversaire quand la base le permet. L'écran affiche alors "Spécial" suivi du nom de l'équipe.
+
+### Le tableau de score
+
+Il reste en haut de l'écran pendant toute la compétition.
+
+- **Coupe** : maillots, score, tour, puis le film du match. Chaque action a sa minute et se remplit en jaune (but marqué) ou en rouge (but encaissé). Les moments forts sont soulignés.
+- **Championnat** : points, adversaire du jour, place au classement, puis les dix résultats (V, N, D) avec les chocs annoncés.
+- **Défi** : points obtenus, seuil des 9 points marqué en rouge.
+- **Élan** : une jauge, dans les coupes et les défis.
+
+### Les coupes
+
+Un match compte quatre actions. Une bonne réponse donne un but, une mauvaise en donne un à l'adversaire.
+
+| Moment | Quand | Effet |
+|---|---|---|
+| Moment fort | 2e ou 3e action, les deux en finale | le but compte double, des deux côtés |
+| Tout ou rien | avant la 4e action, au choix | but double des deux côtés, un seul essai, 30 % de temps en moins, sans joker. L'autre choix, "Jouer placé", garde une action normale |
+| Contre-attaque | quand la jauge d'élan est pleine | une question éclair : un but à prendre, rien à perdre |
+| Temps additionnel | un seul but d'écart après 4 actions | une action de plus à la 90+3, avec 20 % de temps en moins |
+| Tirs au but | égalité à la fin | cinq tirs chacun, puis mort subite |
+
+Une seconde chance par compétition permet de rejouer un match perdu. À partir du quart de finale, l'adversaire est tiré parmi les six équipes les plus titrées encore disponibles. Un résumé du match s'affiche à la fin.
+
+Le choix "Tout ou rien" est proposé sauf si l'écart atteint 4 buts.
+
+### L'élan
+
+| Réponse | Effet sur la jauge |
+|---|---|
+| juste, dans les 35 premiers % du temps | + 60 |
+| juste, plus tard | + 40 |
+| fausse | - 30 |
+
+À 100, la jauge repart de zéro et déclenche une contre-attaque (coupe) ou une question bonus (défi).
+
+### Les championnats
+
+Dix journées, cinq rivaux suivis au classement.
+
+| Réponse | Résultat | Points |
+|---|---|---|
+| juste, dans les 60 premiers % des indices | victoire | 3 |
+| juste, plus tard | match nul | 1 |
+| fausse | défaite | 0 |
+
+- **But à la 90e** : après un match nul, une question éclair peut transformer le nul en victoire.
+- **Chocs** : les journées 4, 7 et 10 opposent à un rival direct. Gagner le laisse à zéro point, perdre lui en donne trois. La 10e journée oppose toujours au meilleur rival : c'est le match du titre.
+- **Course au titre** : une courbe compare les points journée après journée, à la mi-saison et à la fin.
+- **Titre** : il faut finir premier. À égalité de points, la personne qui joue passe devant.
+
+Les résultats des rivaux hors chocs sont tirés au sort. Ils gagnent plus souvent aux niveaux Pro et Légende.
+
+### Les défis
+
+Dix questions, 9 points pour le trophée.
+
+- **Questions en or** : la 5e et la 10e valent deux points.
+- **Question bonus** : quand l'élan est plein, une question en plus offre un point sans risque.
+
+### Les trophées
+
+Une victoire rapporte un trophée dans le métal du niveau joué. Un premier trophée rapporte 300 points de rang au niveau Espoir, 600 au niveau Pro et 1 000 au niveau Légende. Une victoire déjà obtenue au même niveau rapporte 100 points. Chaque match de coupe gagné rapporte 50 points.
+
+## Les tirs au but
+
+Une question courte, quatre coins du but, une réponse par coin. Le temps dépend du niveau (12, 9 ou 7 secondes) et du réglage du chrono.
+
+- **Série libre** : marquer le plus possible avant trois ratés. Le record est gardé.
+- **En compétition** : cinq tirs chacun, puis mort subite. Le tireur adverse marque dans 68 % des cas. Un message signale la balle de match ou le tir à ne pas manquer.
+
+Les questions éclair (contre-attaque et but à la 90e) utilisent la même réserve de questions et les mêmes temps.
+
+## L'école du foot
+
+| Chapitre | Identifiant | Contenu | Exercices |
+|---|---|---|---|
+| Lire le jeu | `lire` | Voir le joueur libre, la passe et l'espace, avec des situations toujours nouvelles | 6 |
+| Les postes | `postes` | Qui joue où, et pour faire quoi | 56 |
+| Avec le ballon | `ballon` | Appels, passes et espaces à créer | 16 |
+| Sans le ballon | `sans` | Se placer, couvrir, presser | 16 |
+| Au bon moment | `temps` | Contre-attaques, corners et fins de match | 15 |
+| Les systèmes | `systemes` | Reconnaître un 4-3-3 et comprendre à quoi il sert | 28 |
+| Les mots du foot | `mots` | Parler comme un entraîneur ou un commentateur | 82 |
+
+Une séance compte huit exercices sans chrono : d'abord ceux qu'il faut revoir (cinq au plus), puis des nouveaux. Une bonne réponse du premier coup repousse la révision de 1, 3, 7, 16 puis 35 jours. Une erreur fait reculer de deux paliers et ramène l'exercice le jour même. Un exercice est maîtrisé après deux réussites.
+
+Les postes se travaillent de quatre façons : montrer le poste sur le terrain, le nommer, le reconnaître à son rôle, trouver un joueur connu à ce poste. Les mots du foot se travaillent dans les deux sens.
+
+La page propose aussi les jeux d'entraînement : gestes, arbitrage, hors-jeu, œil de l'arbitre, lecture du jeu et tableau noir.
+
+## La progression
+
+### Les rangs
+
+Chaque point gagné compte pour le rang. Un but aux tirs au but rapporte 10 points, une question éclair réussie 20, un succès 100.
+
+| Rang | À partir de |
+|---|---|
+| Ramasseur de balles | 0 |
+| Remplaçant | 300 |
+| Titulaire | 900 |
+| Buteur | 2000 |
+| Capitaine | 4000 |
+| International | 7000 |
+| Star mondiale | 12000 |
+| Ballon d'Or | 20000 |
+| Légende du foot | 35000 |
+
+### Les succès
+
+Il y en a 35. Chacun se gagne une fois.
+
+| Succès | Identifiant | Comment le gagner |
+|---|---|---|
+| Premier but | `but` | Trouver une première bonne réponse |
+| Coup de tonnerre | `eclair` | Répondre juste dès le premier indice |
+| Carton plein | `parfait` | Réussir toutes les questions d'une partie |
+| Sang-froid | `tab5` | Marquer 5 tirs au but dans une série |
+| Roi du point de penalty | `tab15` | Marquer 15 tirs au but dans une série |
+| Au bout du suspense | `seance` | Gagner une séance de tirs au but en compétition |
+| Contre assassin | `contre` | Marquer sur une contre-attaque |
+| Tout ou rien | `toutrien` | Marquer le but double de la dernière action |
+| Au bout du temps additionnel | `arrache` | Égaliser à la 90+3 |
+| But à la 90e | `fin90` | Transformer un match nul en victoire |
+| Patron du choc | `choc` | Battre un rival direct en championnat |
+| La remontée | `remonte` | Gagner un match après avoir été mené 2 à 0 |
+| Sur le toit du monde | `monde` | Gagner la Coupe du monde |
+| La coupe aux grandes oreilles | `europe` | Gagner la Ligue des champions |
+| Le triplé | `trois` | Gagner trois compétitions différentes |
+| Tour d'Europe | `tour` | Gagner les six championnats européens |
+| En or massif | `or` | Gagner une compétition au niveau Légende |
+| Plus rien à gagner | `tout` | Gagner toutes les compétitions |
+| Fidèle au poste | `jour3` | Jouer le défi du jour 3 jours de suite |
+| Une semaine pleine | `jour7` | Jouer le défi du jour 7 jours de suite |
+| Collection lancée | `alb50` | Réunir 50 vignettes |
+| Grand collectionneur | `alb300` | Réunir 300 vignettes |
+| Œil de recruteur | `recru` | Retrouver 15 jeunes pépites |
+| Ça brille | `brill` | Réunir 10 vignettes brillantes |
+| Un mot suffit | `unmot` | Trouver un joueur avec un seul mot en mode extrême |
+| Magicien du ballon | `magie` | Trouver 15 gestes techniques |
+| Virtuose | `virtuose` | Trouver 45 gestes techniques |
+| Maître du sifflet | `sifflet` | Trouver 25 décisions ou signaux d'arbitre |
+| Arbitre international | `inter` | Trouver 100 règles, décisions ou signaux |
+| Œil de lynx | `lynx` | Juger 30 hors-jeu sans se tromper |
+| Bon élève | `eleve` | Maîtriser 10 exercices de l'école |
+| Entraîneur adjoint | `adjoint` | Maîtriser 60 exercices de l'école |
+| Futur entraîneur | `coach` | Maîtriser tous les exercices de l'école |
+| Esprit d'équipe | `copain` | Envoyer le jeu ou un défi à un copain |
+| Chambrage autorisé | `defi` | Gagner le défi d'un copain |
+
+### Les statistiques
+
+"Ma progression" montre le taux de réussite global, les bonnes réponses des 14 derniers jours, la réussite par jeu, les trois jeux à travailler (moins de 70 % sur au moins quatre questions) et l'avancement de chaque chapitre de l'école.
+
+## L'album
+
+Chaque question répondue ajoute une vignette. Elle porte un état :
+
+| État | Condition |
+|---|---|
+| À revoir | la réponse a été donnée par le jeu |
+| Gagnée | bonne réponse |
+| Brillante | bonne réponse au premier indice, sur une question d'au moins trois indices |
+
+Le meilleur état est conservé. Une vignette ouvre la fiche complète, avec un passage à la précédente ou à la suivante. Quatre filtres existent : mes vignettes, brillantes, à revoir, manquantes. Les manquantes montrent un indice sans donner le nom.
+
+| Catégorie | Identifiant | Vignettes |
+|---|---|---|
+| Joueurs | `j` | 1244 |
+| Jeunes pépites | `y` | 61 |
+| Équipes | `c` | 242 |
+| Matchs | `m` | 177 |
+| Onze de départ | `o` | 76 |
+| Systèmes de jeu | `t` | 23 |
+| Gestes | `g` | 61 |
+| Règles | `r` | 197 |
+| Leçons | `e` | 130 |
+| **Total** | | **2211** |
+
+## Les réglages
+
+| Réglage | Clé | Valeurs | Par défaut |
+|---|---|---|---|
+| Ton prénom | `prenom` | 16 caractères au plus | vide |
+| Ton club | `club` | un club ou aucun ; le jeu prend ses couleurs | aucun |
+| Niveau | `niv` | Espoir, Pro, Légende | Espoir |
+| Chrono | `vit` | Sans, Tranquille (x 1,7), Normal, Rapide (x 0,7) | Normal |
+| Époque | `ep` | Toutes, 1970-1989, 1990-2009, Depuis 2010 | Toutes |
+| Questions par partie | `nb` | 5, 8, 12 | 8 |
+| Joueurs | `duel`, `noms` | Solo ou Duel, avec les deux noms | Solo |
+| Sons | `son` | Oui, Non | Oui |
+| Vibrations | `vib` | Oui, Non | Oui |
+| Animations | `anim` | Oui, Non | Oui |
+| Grand texte | `grand` | Oui, Non | Non |
+
+L'époque s'applique aux jeux libres et au grand mélange. Les compétitions ont leur propre sélection. Le défi du jour et les défis entre copains gardent le chrono normal et toutes les époques.
+
+## Sauvegarder, recharger, effacer
+
+- **Automatique** : la progression s'enregistre dans le navigateur après chaque question. Une copie de secours est faite une fois par jour. Si l'enregistrement principal devient illisible, elle prend le relais.
+- **Fichier** : "Sauvegarder ma progression" crée un fichier `carton-plein-sauvegarde-AAAA-MM-JJ.json`. Sur téléphone, le menu de partage s'ouvre. Un copier-coller de texte sert de solution de repli.
+- **Recharger** : les deux progressions sont fusionnées et le meilleur résultat est gardé. Une vieille sauvegarde n'efface donc rien.
+- **Rappel** : l'accueil propose de sauvegarder après 4 000 points gagnés depuis la dernière fois.
+- **Remise à zéro** : records, album, trophées et succès, statistiques, leçons de l'école, ou tout. Il faut confirmer, et un bouton permet d'annuler la dernière remise à zéro.
+
+La sauvegarde contient la progression. Elle laisse de côté les réglages, le prénom et la compétition en cours.
+
+## Partager et offrir
+
+- **Défi entre copains** : on joue, puis le jeu crée un lien avec les mêmes questions et le score à battre. La personne qui répond peut renvoyer le défi. Si les deux versions du jeu diffèrent, un message le signale. Jeux possibles : grand mélange, Mode extrême, Carrière mystère, Club mystère, Palmarès mystère, Vestiaire mystère, Le buteur oublié, Héros du Mondial, L'absent du onze, Match de légende, Gestes techniques, L'arbitre, c'est toi, Hors-jeu ou pas ?, L'œil de l'arbitre, Lève la tête, Tableau noir.
+- **Envoyer le jeu** : un code à scanner et l'adresse.
+- **Copier mon résultat** : un texte court, sans donner les réponses.
+- **Offrir** : `#pour=Prénom` affiche un paquet cadeau à la première ouverture. Le message dit "Joyeux Noël" en décembre et "Surprise" le reste de l'année.
+
+Tout passe par le lien. Le prénom et le score y sont lisibles, et rien ne transite par un serveur du jeu.
+
+## Accessibilité
+
+- Navigation complète au clavier : touches 1 à 4 pour répondre, Entrée pour valider et continuer.
+- Zones à toucher d'au moins 44 pixels.
+- Contrastes contrôlés au niveau AA des WCAG par un outil automatique.
+- Animations coupées par le réglage du jeu ou par celui du système.
+- Grand texte, chrono désactivable, son et vibrations désactivables.
+- Couleur toujours doublée par un texte, une forme ou une position.
+- Descriptions pour les lecteurs d'écran sur les jauges, les terrains et les scores. Les jeux qui reposent sur une image à observer (gestes, œil de l'arbitre, hors-jeu, lecture du jeu) restent difficiles sans la voir.
+
+## Limites connues
+
+- **La progression vit sur un appareil.** Changer de téléphone ou de navigateur demande un fichier de sauvegarde. Safari peut effacer les données d'un site après une semaine sans visite.
+- **Une question de compétition quittée est remplacée** par une autre à la reprise, sans pénalité.
+- **Une date de téléphone modifiée** change le défi du jour.
+- **Les époques anciennes sont moins fournies** que les années récentes, car les bases ouvertes couvrent mal les années 1970 et 1980.
+- **Les règles d'arbitrage sont simplifiées** et suivent les Lois du jeu 2026-2027. Les compétitions de jeunes ont parfois les leurs.
+- **Les choix de jeu de l'école** retiennent une meilleure réponse pour apprendre un principe. En match, d'autres choix peuvent marcher.
+- **Les vibrations** n'existent pas sur iPhone.
+- **Une erreur de contenu reste possible**, surtout dans les anecdotes et les conseils rédigés à la main. [Données](donnees.md#niveau-de-vérification) précise ce qui a été recoupé.

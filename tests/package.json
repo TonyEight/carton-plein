@@ -1,0 +1,12 @@
+{
+  "name": "carton-plein-tests",
+  "private": true,
+  "description": "Tests automatiques de Carton plein, joues dans un vrai navigateur",
+  "scripts": {
+    "test": "node boutons.js && node competitions.js && node questions.js && node parcours.js && node affichage.js && node documentation.js"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "playwright": "^1.50.0"
+  }
+}

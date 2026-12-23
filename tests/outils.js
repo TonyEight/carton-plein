@@ -1,0 +1,47 @@
+// Outils communs : ouvre une copie du jeu dont les fonctions internes sont exposees dans window.T
+const fs = require('fs'), os = require('os'), path = require('path');
+const { chromium, devices } = require('playwright');
+
+const EXPOSE = ['creeLec', 'creeOeil', 'creeHJ', 'LEC', 'MODES', 'COMPS', 'SUCCES', 'CHAP', 'EXOS', 'REGLES', 'SIGN', 'NIV', 'VIT', 'EP', 'RANGS', 'ZERO', 'BASE', 'DEFIS', 'LIBE', 'CIBLE', 'VUES', 'D',
+  'N', 'eclair', 'enjeu', 'choisitQ', 'catalogue', 'clesAlbum', 'lance', 'fin', 'commence', 'joue', 'choisit', 'tirs', 'tableau', 'importe', 'exporte',
+  'accueil', 'ecole', 'album', 'vitrine', 'reglages', 'partage', 'infos', 'lienDefi', 'SIG'];
+
+function page() {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const i = html.lastIndexOf('habille();try{if(M.coupe');
+  if (i < 0) throw new Error('point d\'insertion introuvable dans index.html');
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'carton-')), 'essai.html');
+  fs.writeFileSync(f, html.slice(0, i) + `window.T={${EXPOSE.join(',')},get M(){return M},get q(){return q},setSess(s){sess=s}};\n` + html.slice(i));
+  return 'file://' + f;
+}
+
+/* decalage : avance en ms de l'horloge du jeu sur celle de l'ecran, pour provoquer les soucis de chrono */
+async function ouvre({ largeur = 412, hauteur = 839, memoire = {}, decalage = 0, mobile = true } = {}) {
+  const nav = await chromium.launch(), url = page(), erreurs = [], reseau = [];
+  const options = mobile ? { ...devices['Pixel 7'], viewport: { width: largeur, height: hauteur }, deviceScaleFactor: 1 } : { viewport: { width: largeur, height: hauteur } };
+  const onglet = async (m = {}, ancre = '') => {
+    const p = await (await nav.newContext(options)).newPage(); // un contexte par onglet : la memoire n'est pas partagee
+    p.on('pageerror', e => erreurs.push(e.message));
+    p.on('request', r => { if (/^https?:/.test(r.url())) reseau.push(r.url()); });
+    if (decalage) await p.addInitScript(d => { const n = performance.now.bind(performance); performance.now = () => n() + d; }, decalage);
+    await p.addInitScript(m => localStorage.setItem('carton-plein', JSON.stringify(m)), { accueilli: true, ...memoire, ...m });
+    await p.goto(url + ancre);
+    return p;
+  };
+  return { nav, onglet, erreurs, reseau };
+}
+
+/* centre d'un element, apres l'avoir amene au milieu de l'ecran */
+const centre = (p, sel) => p.evaluate(s => {
+  const e = document.querySelector(s); if (!e) return null;
+  e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect();
+  return [r.x + r.width / 2, r.y + r.height / 2];
+}, sel);
+const touche = async (p, sel) => { const c = await centre(p, sel); if (!c) throw new Error('introuvable : ' + sel); await p.touchscreen.tap(...c); return c; };
+
+function bilan(nom, problemes, details = '') {
+  console.log(`${problemes.length ? 'ECHEC' : 'ok'}  ${nom}${details ? ' : ' + details : ''}`);
+  problemes.slice(0, 30).forEach(x => console.log('   - ' + x));
+  if (problemes.length) process.exitCode = 1;
+}
+module.exports = { ouvre, touche, centre, bilan };

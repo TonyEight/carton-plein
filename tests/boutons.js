@@ -1,0 +1,104 @@
+// Chaque controle repond a un vrai appui du doigt, une seule fois, et reste assez grand
+const { ouvre, touche, centre, bilan } = require('./outils');
+const ECRANS = {
+  accueil: 'T.accueil()', ecole: 'T.ecole()', album: 'T.album()', vitrine: 'T.vitrine()', reglages: 'T.reglages()', partage: 'T.partage()', regles: 'T.infos()',
+  equipes: 'T.choisit("c1")', carriere: 'T.lance("carriere")', gestes: 'T.lance("geste")', lecture: 'T.lance("lecture")', tirs: 'T.tirs(null)', tableau: 'T.commence("cm","France")', defi: 'T.commence("bleus",null)',
+  fort: 'T.commence("cm","France");T.M.coupe.fort=[0];T.joue()', choix: 'T.commence("cm","France");T.M.coupe.nq=3;T.joue()', contre: 'T.commence("cm","France");T.M.coupe.att="contre";T.joue()'
+};
+const MEMOIRE = { prenom: 'Test', xp: 9000, album: { 'j:Zinédine Zidane': 3, 'j:Pelé': 1 }, stat: { carriere: [5, 9], tirs: [2, 9] }, hist: { '2026-12-22': [100, 3, 5] } };
+const LISTE = 'button,select,summary,input,textarea';
+
+async function morts(largeur) {
+  const { nav, onglet, erreurs } = await ouvre({ largeur, memoire: MEMOIRE }), pb = []; let n = 0;
+  await Promise.all(Object.entries(ECRANS).map(async ([nom, js]) => {
+    const p = await onglet(), url = p.url(); let premier = true; const vus = {};
+    const va = async () => { if (!premier) await p.goto(url); premier = false; await p.evaluate(js); await p.waitForTimeout(370); };
+    await va();
+    const nb = await p.evaluate(l => [...document.querySelectorAll(l)].filter(e => e.checkVisibility() && !e.disabled).length, LISTE);
+    for (let i = 0; i < nb; i++) {
+      const id = await p.evaluate(([l, i]) => { const e = [...document.querySelectorAll(l)].filter(e => e.checkVisibility() && !e.disabled)[i]; return e && Object.keys(e.dataset).filter(k => ['e', 'c', 'm', 'f', 'ch', 'z', 'r', 'i'].includes(k)).join(); }, [LISTE, i]);
+      if (id) { vus[id] = (vus[id] || 0) + 1; if (vus[id] > 3) continue; }
+      if (i) await va();
+      const t = await p.evaluate(([l, i]) => {
+        const e = [...document.querySelectorAll(l)].filter(e => e.checkVisibility() && !e.disabled)[i]; if (!e) return null;
+        e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2, h = document.elementFromPoint(x, y);
+        window.__e = e; window.__m = 0; window.__c = 0; e.addEventListener('click', () => window.__c++);
+        new MutationObserver(l => { window.__m += l.filter(m => !(m.target.closest && m.target.closest('#jauge,#pts,.gst'))).length; }).observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+        return { nom: (e.textContent || e.id).trim().slice(0, 30), x, y, w: r.width, h: r.height, couvert: !(h && (e.contains(h) || h.contains(e))) };
+      }, [LISTE, i]);
+      if (!t) continue; n++;
+      if (t.couvert) pb.push(`${nom} ${largeur}px, recouvert : ${t.nom}`);
+      if (Math.min(t.w, t.h) < 43.5) pb.push(`${nom} ${largeur}px, trop petit : ${t.nom} ${Math.round(t.w)}x${Math.round(t.h)}`);
+      await p.touchscreen.tap(t.x, t.y); await p.waitForTimeout(50);
+      const ok = await p.evaluate(() => window.__m || document.activeElement === window.__e || ['charge'].includes(window.__e.id));
+      if (!ok) pb.push(`${nom} ${largeur}px, sans effet : ${t.nom}`);
+    }
+    await p.close();
+  }));
+  await nav.close(); bilan(`controles ${largeur} px`, [...pb, ...erreurs], `${n} appuis`);
+}
+
+/* un second appui au meme endroit ne doit rien declencher sur le nouvel ecran */
+async function doubles() {
+  const { nav, onglet, erreurs } = await ouvre(), pb = [];
+  const cas = [
+    ['le cadeau montre sa surprise', '', '#boite', '!!document.querySelector("#boite.ouvert")', { accueilli: false }, '#pour=Test'],
+    ['la coupe ne choisit pas une equipe', 'T.accueil()', '[data-c=c1]', '!T.M.coupe'],
+    ['le championnat ne choisit pas une equipe', 'T.accueil()', '[data-c=POR]', '!T.M.coupe'],
+    ['tout effacer demande une confirmation', 'T.reglages()', '[data-zero=tout]', 'T.M.xp===500', { xp: 500 }],
+    ['le tir ne part pas seul', 'T.accueil()', '#tirs', '!document.querySelector("[data-z]:disabled")'],
+    ['la vignette reste ouverte', 'T.album()', '[data-f]', 'document.querySelector("#fic").open', { album: { 'j:Pelé': 3, 'j:Zinédine Zidane': 3 } }],
+    ['la reponse reste affichee', 'T.lance("carriere")', '#passe', '!!document.querySelector(".verdict")'],
+    ['le choix tout ou rien ne repond pas a la question', 'T.commence("cm","France");T.M.coupe.nq=3;T.joue()', '#non', '!!T.q&&!T.q.fini&&T.q.err===0'],
+    ['la question eclair attend', 'T.commence("cm","France");T.M.coupe.att="contre";T.tableau()', '#go', 'T.M.coupe.att==="contre"']
+  ];
+  for (const [nom, js, sel, ok, m, ancre] of cas) {
+    const p = await onglet(m || {}, ancre); if (js) await p.evaluate(js); await p.waitForTimeout(400);
+    const c = await touche(p, sel); await p.waitForTimeout(50); await p.touchscreen.tap(...c); await p.waitForTimeout(80);
+    if (!await p.evaluate(ok)) pb.push(nom);
+    await p.close();
+  }
+  await nav.close(); bilan('double appui', [...pb, ...erreurs], `${cas.length} cas`);
+}
+
+/* la bonne reponse, touchee du doigt, est prise en compte dans tous les jeux, meme avec une horloge decalee */
+async function reponses(niv, modes, n) {
+  const { nav, onglet, erreurs } = await ouvre({ decalage: 12 }), pb = []; let total = 0;
+  await Promise.all(modes.map(async liste => {
+    const p = await onglet();
+    for (const m of liste) for (let i = 0; i < n; i++) {
+      await p.evaluate(([m, niv]) => { T.M.niv = niv; T.lance(m); }, [m, niv]); await p.waitForTimeout(60);
+      const k = await p.evaluate(() => T.q.choix ? T.q.choix.indexOf(T.q.rep) : -1); if (k < 0) continue; total++;
+      await touche(p, `[data-r="${k}"]`); await p.waitForTimeout(25);
+      if (!await p.evaluate(() => !!document.querySelector('.verdict:not(.non)'))) pb.push(`${m} ${niv} : ${await p.evaluate(() => T.q && (T.q.titre || T.q.m))}`);
+      await p.waitForTimeout(520); // au-dela du garde contre le double appui
+    }
+  }));
+  await nav.close(); bilan(`bonnes reponses ${niv}`, [...pb, ...erreurs], `${total} appuis`);
+}
+
+/* clavier, retour du telephone, indice qui tombe pendant un appui, fiche de l'album */
+async function divers() {
+  const { nav, onglet, erreurs } = await ouvre(), pb = [], dit = (ok, t) => { if (!ok) pb.push(t); };
+  let p = await onglet({ niv: 'pro' });
+  await p.evaluate(() => T.lance('carriere')); const rep = await p.evaluate(() => T.q.rep);
+  await p.fill('#rep', rep); await p.focus('#rep'); await p.keyboard.down('Enter'); await p.keyboard.down('Enter'); await p.keyboard.up('Enter'); await p.waitForTimeout(60);
+  dit(await p.evaluate(() => !!document.querySelector('.verdict:not(.non)')), 'Entree au clavier saute l\'explication');
+  p = await onglet(); await p.waitForTimeout(400); await touche(p, '#mix'); await p.waitForTimeout(400); await p.goBack().catch(() => {}); await p.waitForTimeout(150);
+  dit(await p.evaluate(() => !!document.querySelector('.hero')), 'le retour du telephone ne ramene pas a l\'accueil');
+  await touche(p, '[data-c=eu]'); await p.waitForTimeout(400); await touche(p, '.haut [data-v=accueil]'); await p.waitForTimeout(250);
+  dit(await p.evaluate(() => !!document.querySelector('.hero') && !(history.state && history.state.cp)), 'l\'historique garde une etape de trop');
+  p = await onglet(); await p.evaluate(() => { do T.lance('geste'); while (T.q.etapes !== 4); document.querySelector('[data-ral=r]').marque = 1; document.querySelector('#ind').click(); });
+  dit(await p.evaluate(() => document.querySelector('[data-ral=r]').marque === 1), 'un indice remplace le bouton Ralenti');
+  p = await onglet({ album: { 'j:Pelé': 3 } }); await p.evaluate(() => T.album()); await p.waitForTimeout(400); await touche(p, '[data-f]'); await p.waitForTimeout(450);
+  const c = await p.evaluate(() => { const r = document.querySelector('#fic').getBoundingClientRect(); return [r.x + 8, r.y + 8]; }); await p.touchscreen.tap(...c); await p.waitForTimeout(60);
+  dit(await p.evaluate(() => document.querySelector('#fic').open), 'toucher le bord de la fiche la ferme');
+  await p.touchscreen.tap(5, 5); await p.waitForTimeout(60); dit(await p.evaluate(() => !document.querySelector('#fic').open), 'toucher a cote ne ferme pas la fiche');
+  await nav.close(); bilan('clavier, retour, indices, fiche', [...pb, ...erreurs]);
+}
+(async () => {
+  const G = [['lecture'], ['geste'], ['arbitre'], ['oeil', 'horsjeu'], ['ecole', 'carriere', 'palmares'], ['tactique', 'onze', 'match', 'vestiaire', 'champion'], ['finale', 'edition', 'ballon', 'pepite'], ['blason', 'buteur', 'heros', 'extreme']];
+  await doubles(); // seul : la mesure depend du rythme des appuis
+  await Promise.all([divers(), reponses('espoir', G, 6)]);
+  await Promise.all([morts(360), reponses('legende', G.slice(0, 5), 5)]);
+})();
