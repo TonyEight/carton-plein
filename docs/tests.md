@@ -31,7 +31,8 @@ Pour une recherche de pannes plus longue : `SINGE=150 GRAINE=42 TOUT=1 node robu
 | `robustesse.js` | appuis au hasard sur tous les écrans ; mémoire abîmée valeur par valeur ; coupure à chaque étape d'une partie et d'une compétition ; jeu ouvert deux fois ; appareil ancien, mémoire refusée ou pleine ; écran de secours ; réponses défaillantes du réseau |
 | `webkit.js` | à part de la suite : tous les jeux, les compétitions, la carte et le son sur WebKit, le moteur de Safari |
 | `affichage.js` | 33 écrans à quatre largeurs, dont une en grand texte ; aucun débordement ; règles d'accessibilité automatiques |
-| `documentation.js` | chaque jeu, compétition, succès, réglage, chapitre, rang, écran et fichier est cité dans la documentation ; les liens internes existent |
+| `documentation.js` | chaque jeu, compétition, succès, réglage, chapitre, rang, écran et fichier est cité dans la documentation ; les liens internes et les images existent ; aucun fichier du dépôt ne contient de donnée privée |
+| `images.js` | à part de la suite : refait les images du README |
 | `outils.js` | fonctions communes. Il ouvre une copie temporaire du jeu dont les fonctions internes sont accessibles |
 
 ## Contrôles à faire à la main

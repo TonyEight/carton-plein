@@ -2,7 +2,7 @@
 
 ## L'intention
 
-Le jeu s'adresse d'abord à un joueur ou une joueuse d'environ 12 ans. L'habillage s'appelle "nuit de match" : un stade éclairé, la tension d'un grand soir, l'énergie d'une page de manga sportif.
+Le jeu s'adresse d'abord à un public adolescent, et reste agréable pour un adulte. L'habillage s'appelle "nuit de match" : un stade éclairé, la tension d'un grand soir, l'énergie d'une page de manga sportif.
 
 Quatre principes :
 
@@ -78,6 +78,12 @@ Une musique électronique tendue, écrite pour ce jeu, dont les couches s'ajoute
 - Zone à toucher : 44 pixels au moins.
 - Contraste : niveau AA des WCAG, contrôlé automatiquement.
 - Une couleur est toujours accompagnée d'un texte, d'une forme ou d'une position.
+
+## Les images du README
+
+La bannière, le bouton, les chiffres et les écrans du README utilisent les dessins, les polices et les couleurs du jeu. `node tests/images.js` les refait dans `docs/images/`. À relancer quand l'habillage ou les chiffres changent.
+
+Ces images montrent toujours un jeu neuf, sans prénom ni progression.
 
 ## Œuvres et marques
 

@@ -1,6 +1,17 @@
-"""Construit donnees.json puis la page autonome. Usage : python3 -I construire.py <dossier des sources clonees>"""
-import sys,os,re,csv,json,base64,unicodedata,collections
+"""Construit le jeu.
+python3 -I build/construire.py            assemble index.html avec le code et les donnees deja construites
+python3 -I build/construire.py sources    reconstruit d'abord donnees.json depuis les donnees ouvertes clonees"""
+import sys,os,re,csv,json,base64,unicodedata,collections,datetime
 B=os.path.dirname(os.path.abspath(__file__))+'/'; sys.path.insert(0,B)
+def page(js):
+    h=open(B+'gabarit.html',encoding='utf8').read(); f=''
+    for fam,pk,w,st in(('Barlow','barlow',400,'normal'),('Barlow','barlow',600,'normal'),('Barlow Condensed','barlow-condensed',700,'normal'),('Barlow Condensed','barlow-condensed',800,'italic')):
+        for sub,rg in(('latin-ext','U+0100-02BA,U+1E00-1E9F,U+20A0-20C0'),('latin','U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+2000-206F,U+20AC')):
+            d=base64.b64encode(open(f'{B}polices/{pk}-{sub}-{w}-{st}.woff2','rb').read()).decode()
+            f+=f"@font-face{{font-family:'{fam}';font-weight:{w};font-style:{st};font-display:swap;src:url(data:font/woff2;base64,{d}) format('woff2');unicode-range:{rg}}}\n"
+    h=h.replace('/*POLICES*/',f).replace('"__DONNEES__"',js.replace('</','<\\/')).replace('__DATE__',datetime.date.today().strftime('%d/%m/%Y'))
+    open(B+'../index.html','w',encoding='utf8').write(h); print('page',len(h.encode()))
+if len(sys.argv)<2: page(open(B+'donnees.json',encoding='utf8').read()); sys.exit()
 S=sys.argv[1].rstrip('/')+'/'
 import titres as T
 from pays import P,VILLES
@@ -332,15 +343,4 @@ for b in plus['bo']: b[1]=nom(b[1]); b[4]=[nom(x) for x in b[4]]
 print('ballon sans fiche',sorted({x for b in plus['bo'] for x in [b[1]]+b[4]}-{j['n'] for j in joueurs}),[j['n'] for j in joueurs if 'onaldo' in j['n'] or 'hevchenko' in j['n'] or 'lokhin' in j['n'] or 'idane' in j['n']])
 D=dict(joueurs=joueurs,clubs=clubs,fiches=fiches,sel=sel,tac=json.load(open(B+'tactiques.json',encoding='utf8')),onze=onze,matchs=matchs,coul={**{a[0]:a[1:] for a in lignes('couleurs.txt')},**{k:v[4:6] for k,v in C.items()}},**plus)
 js=json.dumps(D,ensure_ascii=False,separators=(',',':')).replace(' & ',' et '); open(B+'donnees.json','w',encoding='utf8').write(js); print('taille',len(js.encode()))
-g=B+'gabarit.html'
-if os.path.exists(g):
-    h=open(g,encoding='utf8').read()
-    f=''
-    for fam,pk,w,st in(('Barlow','barlow',400,'normal'),('Barlow','barlow',600,'normal'),('Barlow Condensed','barlow-condensed',700,'normal'),('Barlow Condensed','barlow-condensed',800,'italic')):
-        for sub,rg in(('latin-ext','U+0100-02BA,U+1E00-1E9F,U+20A0-20C0'),('latin','U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+2000-206F,U+20AC')):
-            d=base64.b64encode(open(f'{B}polices/{pk}-{sub}-{w}-{st}.woff2','rb').read()).decode()
-            f+=f"@font-face{{font-family:'{fam}';font-weight:{w};font-style:{st};font-display:swap;src:url(data:font/woff2;base64,{d}) format('woff2');unicode-range:{rg}}}\n"
-    h=h.replace('/*POLICES*/',f).replace('"__DONNEES__"',js.replace('</','<\\/'))
-    import datetime,glob
-    j=datetime.date.today(); h=h.replace('__DATE__',j.strftime('%d/%m/%Y'))
-    open(B+'../index.html','w',encoding='utf8').write(h); print('page',len(h.encode()))
+page(js)

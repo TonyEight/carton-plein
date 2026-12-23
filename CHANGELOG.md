@@ -4,6 +4,14 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 ## 2026-12-23
 
+### Documentation
+
+- **README** : bannière, écrans et chiffres aux couleurs du jeu, vie privée, licences et signalement d'une erreur.
+- **Sources et licences** : une page dédiée, avec les conditions de réutilisation.
+- **Construction** : `python3 -I build/construire.py` suffit après un changement de code. Elle remplace un script à copier qui ne marchait plus.
+- **Contrôle** : un test refuse toute donnée privée dans le dépôt.
+- **Corrigé** : dans "Lève la tête", la légende annonçait des partenaires en blanc alors qu'ils étaient en jaune.
+
 ### Solidité
 
 - **Reprise** : une partie interrompue se reprend depuis l'accueil, défi du jour et défis entre copains compris.

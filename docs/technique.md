@@ -70,11 +70,23 @@ flowchart LR
 | `build/donnees.json` | les données finales, produites par la construction |
 | `build/` (autres fichiers) | données saisies, décrites dans [Données](donnees.md) |
 | `tests/` | tests automatiques, décrits dans [Tests](tests.md) |
-| `docs/` | cette documentation |
+| `docs/` | cette documentation, et les images du README dans `docs/images/` |
 
 ## Construire le jeu
 
-Il faut Python 3.9 ou plus récent, et cinq dépôts publics clonés côte à côte dans un dossier `sources`, chacun sous le nom `proprietaire_depot`. Ce dossier est ignoré par git.
+Il faut Python 3.9 ou plus récent, sans autre dépendance.
+
+### Après un changement de code ou de style
+
+```bash
+python3 -I build/construire.py
+```
+
+La page est assemblée avec `build/gabarit.html`, les polices et le fichier `build/donnees.json` existant.
+
+### Après un changement de données
+
+Pour tout autre fichier de `build/`, il faut aussi les bases ouvertes : cinq dépôts publics clonés côte à côte dans un dossier `sources`, chacun sous le nom `proprietaire_depot`. Ce dossier est ignoré par git.
 
 ```bash
 mkdir -p sources && cd sources
@@ -97,22 +109,9 @@ Le script réécrit `build/donnees.json` et `index.html`. Il s'arrête sur une i
 | `"__DONNEES__"` | le JSON des données, avec `</` neutralisé |
 | `__DATE__` | la date de construction |
 
-### Changer seulement le code ou le style
+### Vérifier une construction
 
-Les données ouvertes sont inutiles dans ce cas. Ce script reprend `build/donnees.json` :
-
-```bash
-python3 -I - <<'FIN'
-import re
-g = open('build/gabarit.html', encoding='utf8').read()
-d = open('build/donnees.json', encoding='utf8').read()
-ancien = open('index.html', encoding='utf8').read()
-polices = ''.join(re.findall(r'@font-face\{.*?\}\n', ancien))
-date = re.search(r'Version du (\d\d/\d\d/\d{4})', ancien)[1]
-g = g.replace('/*POLICES*/', polices).replace('"__DONNEES__"', d.replace('</', '<\\/')).replace('__DATE__', date)
-open('index.html', 'w', encoding='utf8').write(g)
-FIN
-```
+Les deux commandes donnent la même page tant que les sources n'ont pas changé. `git diff --stat` montre ce qui a bougé. Les bases ouvertes évoluent : après une reconstruction complète, relire les changements de `build/donnees.json` avant de les garder.
 
 ## Plan du code
 
@@ -406,7 +405,8 @@ Le jeu garde l'évènement `beforeinstallprompt` dans `invite` et affiche un bou
 - **Textes venus de l'extérieur** : les prénoms et les noms passent par `propre`, puis par `E` avant d'entrer dans la page.
 - **Cartes relues** : contenu contrôlé valeur par valeur, et rien ne change sans l'accord de la personne. Une image sans motif valide est refusée.
 - **Scores** : ils sont modifiables par une personne qui sait le faire, dans son navigateur ou dans un lien. C'est sans conséquence pour un jeu entre amis.
-- **Prénom d'un enfant** : il reste sur l'appareil, et dans les liens que la personne envoie elle-même. Ce dépôt n'en contient aucun.
+- **Prénom** : facultatif. Il reste sur l'appareil, sauf si la personne partage un lien ou sa carte de joueur, où il est lisible.
+- **Dépôt** : il ne contient aucune donnée sur les personnes qui jouent. Un test refuse les adresses mail, les chemins d'un ordinateur personnel, les prénoms dans les liens d'exemple et les informations cachées dans les images.
 
 ## Mettre en ligne
 
@@ -414,7 +414,9 @@ Le jeu garde l'évènement `beforeinstallprompt` dans `invite` et affiche un bou
 2. Dans "Settings", "Pages", choisir "Deploy from a branch", la branche `main` et le dossier `/ (root)`.
 3. Ouvrir l'adresse au bout de quelques minutes et jouer une partie sur un téléphone.
 
-Chaque envoi sur `main` met ensuite la page à jour. Un autre hébergeur de fichiers convient aussi : `index.html`, `sw.js`, `carton.webmanifest` et les trois icônes suffisent. Hors `.github.io`, il faut adapter `ADR` et la condition d'enregistrement de `sw.js`.
+Un dépôt public montre aussi son historique : chaque commit porte le nom et l'adresse mail de son auteur. GitHub fournit une adresse anonyme pour éviter de montrer la sienne, dans "Settings", "Emails".
+
+Chaque envoi sur `main` met ensuite la page à jour. Un autre hébergeur de fichiers convient aussi : `index.html`, `sw.js`, `carton.webmanifest` et les trois icônes suffisent. Hors `.github.io`, il faut adapter `ADR`, le lien du README et la condition d'enregistrement de `sw.js`.
 
 ## Recettes de modification
 

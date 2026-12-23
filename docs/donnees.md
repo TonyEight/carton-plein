@@ -139,16 +139,4 @@ Une erreur se corrige dans le fichier saisi, puis par une nouvelle construction.
 
 ## Sources et licences
 
-| Source | Usage | Licence |
-|---|---|---|
-| [Fjelstul World Cup Database](https://github.com/jfjelstul/worldcup), © 2023 Joshua C. Fjelstul, Ph.D. | onze, listes, buteurs. Données filtrées depuis 1970 et traduites | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode) |
-| [International football results](https://github.com/martj42/international_results), Mart Jürisoo | matchs et buteurs des sélections | CC0 |
-| [FootGuess](https://github.com/HaimiRich99/footguess) | carrières issues de Wikipédia. Clubs filtrés et traduits | Apache 2.0, contenu CC BY-SA |
-| [Reep](https://github.com/withqwerty/reep), d'après Wikidata | pays, poste, année de naissance | CC0 |
-| [Ballon d'ata](https://github.com/SpoicyCurri/ballon-d-ata) | classements du Ballon d'Or | MIT |
-| [openfootball](https://github.com/openfootball) | classements des championnats, contrôle | CC0 |
-| [engsoccerdata](https://github.com/jalapic/engsoccerdata) | classements des championnats, contrôle | voir le dépôt d'origine |
-| [Wikidata](https://www.wikidata.org) | carrières ajoutées, transferts, contrôle | CC0 |
-| [Barlow](https://github.com/jpt/barlow) | polices | OFL 1.1 |
-
-Les données dérivées de sources CC BY-SA restent sous cette licence, y compris dans `index.html` et `build/donnees.json`.
+La liste des sources, leurs licences et leurs conditions sont dans [Sources et licences](licences.md).

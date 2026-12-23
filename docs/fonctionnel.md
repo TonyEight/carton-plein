@@ -394,7 +394,7 @@ La zone "Temps de jeu" des réglages s'adresse au joueur et à ses parents. Elle
 
 - **Ce qui compte** : le jeu est à l'écran et quelqu'un y a touché depuis moins de 2 minutes.
 - **Ce qui ne l'efface pas** : la remise à zéro et le retour en arrière.
-- **Départ** : le compteur commence à la première ouverture de cette version. Le temps joué avant n'est pas connu.
+- **Départ** : le compteur commence à la première ouverture du jeu sur l'appareil.
 - **Changement d'appareil** : la carte de joueur transporte le total et les 120 derniers jours. Si deux appareils ont servi, le plus grand des deux temps est gardé, sans les additionner.
 - **Limite** : c'est un repère, pas un contrôle parental. Effacer les données du site, jouer ailleurs ou en navigation privée échappe au compteur.
 
@@ -442,7 +442,7 @@ Aucun écran du jeu n'affiche de contenu technique. Les crédits et les licences
 - **Copier mon résultat** : un texte court, sans donner les réponses.
 - **Offrir** : `#pour=Prénom` affiche un paquet cadeau à la première ouverture. Le message dit "Joyeux Noël" en décembre et "Surprise" le reste de l'année.
 
-Tout passe par le lien. Le prénom et le score y sont lisibles, et rien ne transite par un serveur du jeu.
+Tout passe par le lien, et rien ne transite par un serveur du jeu. Le prénom et le score y sont lisibles : mieux vaut l'envoyer en privé que le publier.
 
 ## Accessibilité
 
