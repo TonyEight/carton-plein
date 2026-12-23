@@ -77,7 +77,7 @@ async function deuxOnglets(dit) {
   await a.goto(url); await a.evaluate(() => { T.M.accueilli = true; T.garde(); }); await a.reload(); await b.goto(url);
   await b.evaluate(() => T.lance('carriere')); await a.evaluate(() => { T.lance('match'); T.fin(true); }); await b.evaluate(() => T.fin(true));
   const m = await b.evaluate(() => JSON.parse(localStorage.getItem('carton-plein'))); dit(Object.keys(m.album).length === 2 && m.stat.match && m.stat.carriere, 'le jeu ouvert deux fois garde les deux progressions');
-  await a.evaluate(() => { T.reglages(); document.querySelector('[data-zero=tout]').click(); }); await pause(a, 450); await a.click('[data-zero=tout]'); await b.evaluate(() => T.garde()); dit(await b.evaluate(() => { const m = JSON.parse(localStorage.getItem('carton-plein')); return !Object.keys(m.album).length && m.xp === 0; }), 'une remise a zero n\'est pas annulee par l\'autre onglet'); dit(!await vivant(b), 'l\'autre onglet continue');
+  await a.evaluate(() => { T.reglages('zero'); document.querySelector('[data-zero=tout]').click(); }); await pause(a, 450); await a.click('[data-zero=tout]'); await b.evaluate(() => T.garde()); dit(await b.evaluate(() => { const m = JSON.parse(localStorage.getItem('carton-plein')); return !Object.keys(m.album).length && m.xp === 0; }), 'une remise a zero n\'est pas annulee par l\'autre onglet'); dit(!await vivant(b), 'l\'autre onglet continue');
   await nav.close(); erreurs.forEach(e => dit(false, e));
 }
 

@@ -269,7 +269,7 @@ Quatre protections assurent qu'un appui fait ce que la personne attend :
 3. **Entrée maintenue** : la répétition automatique de la touche ne valide pas deux écrans.
 4. **Actions qui effacent** : la confirmation demande un second appui, au moins 400 ms après le premier.
 
-Le bouton retour du téléphone repose sur une étape ajoutée à l'historique dès que l'on quitte l'accueil. Revenir en arrière ferme la fiche ouverte, ou ramène à l'accueil.
+Le bouton retour du téléphone repose sur une étape ajoutée à l'historique dès que l'on quitte l'accueil. Revenir en arrière ferme la fiche ouverte, passe d'une zone des réglages à leur liste, ou ramène à l'accueil. `reglages()` affiche la liste (`GROUPES`, `ZONES`, `valeurR`) et `reglages('son')` une zone.
 
 ## L'animation des gestes
 

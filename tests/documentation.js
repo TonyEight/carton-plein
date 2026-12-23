@@ -9,7 +9,7 @@ const ancre = t => t.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().rep
   const { nav, onglet } = await ouvre(), p = await onglet();
   const jeu = await p.evaluate(() => {
     const s = x => x.replace(/\u00a0/g, ' '), paires = o => Object.entries(o).map(([k, v]) => [k, s(v.n || v[0])]);
-    T.reglages(); const reglages = [...document.querySelectorAll('.reglages > div > b')].map(e => s(e.textContent));
+    const reglages = ['profil', 'partie', 'son'].flatMap(z => { T.reglages(z); return [...document.querySelectorAll('.reglages > div > b')].map(e => s(e.textContent)); });
     return { jeux: paires(T.MODES), competitions: paires(T.COMPS), succes: paires(T.SUCCES), chapitres: paires(T.CHAP), album: Object.entries(T.catalogue()).map(([k, c]) => [k, c[0] + ' | `' + k + '` | ' + c[1].length]), niveaux: paires(T.NIV), rangs: T.RANGS.map(r => r[1] + ' | ' + r[0]), ecrans: Object.keys(T.VUES), reglages, memoire: Object.keys(T.BASE), donnees: Object.keys(T.D), chiffres: [T.D.joueurs.length, T.D.geste.length, T.D.arb.length, T.EXOS.length, Object.values(T.catalogue()).reduce((n, c) => n + c[1].length, 0)] };
   });
   await nav.close(); let n = 0;

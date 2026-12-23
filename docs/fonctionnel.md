@@ -38,17 +38,19 @@ Trois principes guident toutes les règles :
 
 | Écran | Identifiant | Contenu |
 |---|---|---|
-| Jouer | `accueil` | rang, défi du jour, grand mélange, reprise d'une compétition, niveau, compétitions, défis, tirs au but, jeux |
+| Jouer | `accueil` | partie à reprendre, défi du jour, grand mélange, rang, puis le choix d'une partie : niveau et trois onglets |
 | École | `ecole` | séance de révision, sept chapitres, jeux d'entraînement |
 | Album | `album` | les vignettes, avec recherche et filtres |
 | Vitrine | `vitrine` | "Mon palmarès" (trophées, succès) et "Ma progression" (courbe, réussite par jeu) |
-| Réglages | `reglages` | préférences, carte de joueur, retour en arrière, remise à zéro |
+| Réglages | `reglages` | une liste de zones, avec la valeur en cours ; chaque zone a son petit écran |
 | Partage | `partage` | défi entre copains, envoi du jeu, duel |
 | Règles et sources | `infos` | règles résumées, précisions, sources et licences |
 
 Trois écrans apparaissent seulement dans certains cas : l'**accueil de bienvenue** (prénom, club, niveau) à la première ouverture, le **cadeau** si l'adresse contient `#pour=`, et le **défi reçu** si elle contient `#defi=`.
 
-La navigation se trouve en bas sur téléphone, en haut sur grand écran. Pendant une partie, elle laisse place à un lien "Quitter". Le bouton retour du téléphone ramène à l'accueil.
+La navigation se trouve en bas sur téléphone, en haut sur grand écran. Pendant une partie, elle laisse place à un lien "Quitter". Le bouton retour du téléphone ramène à l'accueil. Dans une zone des réglages, il ramène d'abord à la liste.
+
+**L'accueil met une seule action en avant**, en jaune : la partie à reprendre s'il y en a une, sinon le défi du jour, sinon le grand mélange quand le défi du jour est fait. Plus bas, trois onglets rangent les parties : "Compétitions" (coupes et championnats), "Défis" (défis et tirs au but), "Jeux" (jeux libres). Le dernier onglet ouvert est retenu jusqu'à la fermeture du jeu. L'école apparaît sur l'accueil quand des exercices sont à revoir.
 
 ## Le déroulé d'une question
 
@@ -377,6 +379,17 @@ Le meilleur état est conservé. Une vignette ouvre la fiche complète, avec un 
 
 ## Les réglages
 
+L'écran s'ouvre sur une liste. Chaque ligne montre la valeur en cours et ouvre sa zone.
+
+| Groupe | Zones |
+|---|---|
+| Jouer | Mon profil, Mes parties, Son et image |
+| Suivre | Ma progression, Temps de jeu, Espace parent |
+| Le jeu | Installer le jeu, Jouer avec un copain, Règles et sources, Autorisations |
+| Effacer | Repartir de zéro |
+
+Les préférences sont dans les trois premières zones :
+
 | Réglage | Clé | Valeurs | Par défaut |
 |---|---|---|---|
 | Ton prénom | `prenom` | 16 caractères au plus | vide |
@@ -427,7 +440,7 @@ La zone "Temps de jeu" des réglages s'adresse au joueur et à ses parents. Elle
 
 ## L'espace parent
 
-Il se trouve dans les réglages, zone "Parents". Il est désactivé au départ : un parent l'active en choisissant un code de 4 à 8 chiffres. Tout se passe sur l'appareil de la personne qui joue.
+Il se trouve dans les réglages, ligne "Espace parent". Il est désactivé au départ : un parent l'active en choisissant un code de 4 à 8 chiffres. Tout se passe sur l'appareil de la personne qui joue.
 
 | Réglage | Choix | Au départ |
 |---|---|---|

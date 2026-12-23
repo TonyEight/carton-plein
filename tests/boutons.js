@@ -1,7 +1,7 @@
 // Chaque controle repond a un vrai appui du doigt, une seule fois, et reste assez grand
 const { ouvre, touche, centre, bilan } = require('./outils');
 const ECRANS = {
-  accueil: 'T.accueil()', ecole: 'T.ecole()', album: 'T.album()', vitrine: 'T.vitrine()', reglages: 'T.reglages()', partage: 'T.partage()', regles: 'T.infos()',
+  accueil: 'T.accueil()', ecole: 'T.ecole()', album: 'T.album()', vitrine: 'T.vitrine()', reglages: 'T.reglages()', ...Object.fromEntries(['profil', 'partie', 'son', 'prog', 'inst', 'auto', 'zero'].map(z => ['reglages ' + z, `T.reglages("${z}")`])), defis: 'T.accueil();document.querySelector("[data-oa=def]").click()', jeux: 'T.accueil();document.querySelector("[data-oa=jeux]").click()', partage: 'T.partage()', regles: 'T.infos()',
   equipes: 'T.choisit("c1")', carriere: 'T.lance("carriere")', gestes: 'T.lance("geste")', lecture: 'T.lance("lecture")', tirs: 'T.tirs(null)', tableau: 'T.commence("cm","France")', defi: 'T.commence("bleus",null)',
   fort: 'T.commence("cm","France");T.M.coupe.fort=[0];T.joue()', choix: 'T.commence("cm","France");T.M.coupe.nq=3;T.joue()', contre: 'T.commence("cm","France");T.M.coupe.att="contre";T.joue()'
 };
@@ -45,8 +45,8 @@ async function doubles() {
     ['le cadeau montre sa surprise', '', '#boite', '!!document.querySelector("#boite.ouvert")', { accueilli: false }, '#pour=Test'],
     ['la coupe ne choisit pas une equipe', 'T.accueil()', '[data-c=c1]', '!T.M.coupe'],
     ['le championnat ne choisit pas une equipe', 'T.accueil()', '[data-c=POR]', '!T.M.coupe'],
-    ['tout effacer demande une confirmation', 'T.reglages()', '[data-zero=tout]', 'T.M.xp===500', { xp: 500 }],
-    ['le tir ne part pas seul', 'T.accueil()', '#tirs', '!document.querySelector("[data-z]:disabled")'],
+    ['tout effacer demande une confirmation', 'T.reglages("zero")', '[data-zero=tout]', 'T.M.xp===500', { xp: 500 }],
+    ['le tir ne part pas seul', 'T.accueil();document.querySelector("[data-oa=def]").click()', '#tirs', '!document.querySelector("[data-z]:disabled")'],
     ['la vignette reste ouverte', 'T.album()', '[data-f]', 'document.querySelector("#fic").open', { album: { 'j:Pelé': 3, 'j:Zinédine Zidane': 3 } }],
     ['la reponse reste affichee', 'T.lance("carriere")', '#passe', '!!document.querySelector(".verdict")'],
     ['le choix tout ou rien ne repond pas a la question', 'T.commence("cm","France");T.M.coupe.nq=3;T.joue()', '#non', '!!T.q&&!T.q.fini&&T.q.err===0'],
@@ -94,6 +94,17 @@ async function divers() {
   const c = await p.evaluate(() => { const r = document.querySelector('#fic').getBoundingClientRect(); return [r.x + 8, r.y + 8]; }); await p.touchscreen.tap(...c); await p.waitForTimeout(60);
   dit(await p.evaluate(() => document.querySelector('#fic').open), 'toucher le bord de la fiche la ferme');
   await p.touchscreen.tap(5, 5); await p.waitForTimeout(60); dit(await p.evaluate(() => !document.querySelector('#fic').open), 'toucher a cote ne ferme pas la fiche');
+  /* reglages : liste, petit ecran, retour du telephone cran par cran */
+  p = await onglet({ xp: 50 }); await p.waitForTimeout(400); await touche(p, '.pied [data-v=reglages]'); await p.waitForTimeout(450); await touche(p, '[data-va=partie]'); await p.waitForTimeout(450); await touche(p, '[data-k=niv][data-x=pro]'); await p.waitForTimeout(100);
+  dit(await p.evaluate(() => T.M.niv === 'pro' && /Mes parties/.test(document.querySelector('.gt').textContent)), 'changer un reglage quitte sa zone');
+  await p.goBack().catch(() => {}); await p.waitForTimeout(450); dit(await p.evaluate(() => /Pro, chrono/.test((document.querySelector('[data-va=partie]') || document.body).textContent) && document.activeElement.dataset.va === 'partie'), 'le retour du telephone ne ramene pas a la liste des reglages');
+  await touche(p, '[data-va=infos]'); await p.waitForTimeout(450); await touche(p, '.retz'); await p.waitForTimeout(450); dit(await p.evaluate(() => !!document.querySelector('[data-va=infos]')), 'les regles ne ramenent pas aux reglages');
+  await p.goBack().catch(() => {}); await p.waitForTimeout(450); dit(await p.evaluate(() => !!document.querySelector('.hero')), 'la liste des reglages ne ramene pas a l\'accueil');
+  /* accueil : l'onglet choisi est retenu, l'action en jaune est la bonne */
+  const jaune = () => p.evaluate(() => [...document.querySelectorAll('.hero .btn:not(.sec)')].map(b => b.id).join()); dit(await jaune() === 'jour', 'le defi du jour n\'est pas mis en avant');
+  await touche(p, '[data-oa=jeux]'); await p.waitForTimeout(450); await touche(p, '[data-m=match]'); await p.waitForTimeout(450); await p.evaluate(() => T.fin(true)); await p.waitForTimeout(450); await touche(p, '.haut [data-v=accueil]'); await p.waitForTimeout(450);
+  dit(await p.evaluate(() => document.querySelector('[data-pa=jeux]').checkVisibility() && !document.querySelector('[data-pa=comp]').checkVisibility()), 'l\'accueil oublie l\'onglet'); dit(await jaune() === 'reprendP', 'la partie a reprendre n\'est pas mise en avant : ' + await jaune());
+  dit(await p.evaluate(() => { const r = document.querySelector('#reprendP').getBoundingClientRect(); return r.bottom < innerHeight - 70; }), 'le bouton Reprendre n\'est pas visible sans defiler');
   await nav.close(); bilan('clavier, retour, indices, fiche', [...pb, ...erreurs]);
 }
 (async () => {

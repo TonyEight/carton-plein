@@ -20,7 +20,7 @@ async function horsReseau(dit) {
 async function progression(dit) {
   const { nav, onglet, erreurs } = await ouvre();
   const p = await onglet({ xp: 700, album: { 'j:Pelé': 3 }, tro: { 'cm-pro': 2 }, suc: { but: 1 } });
-  const objet = () => p.evaluate(() => T.deplie(T.range(T.M, T.clesAlbum()), T.clesAlbum())), texte = await objet(); await p.evaluate(() => T.reglages()); await pause(p);
+  const objet = () => p.evaluate(() => T.deplie(T.range(T.M, T.clesAlbum()), T.clesAlbum())), texte = await objet(); await p.evaluate(() => T.reglages('zero')); await pause(p);
   await p.click('[data-zero=tout]'); await pause(p); await p.click('[data-zero=tout]'); await pause(p);
   dit(await p.evaluate(() => T.M.xp === 0 && !Object.keys(T.M.album).length), 'tout effacer efface');
   await p.click('#annule'); await pause(p); dit(await p.evaluate(() => T.M.xp === 700 && T.M.album['j:Pelé'] === 3), 'annuler retablit');
@@ -46,7 +46,7 @@ async function carte(dit) {
     dit(!r.length, `carte remplie a ${part * 100} % : ${r.join(', ')}`);
   }
   const f = path.join(dossier, 'carte.png'), g = path.join(dossier, 'autre.png'); fs.writeFileSync(f, Buffer.from((await a.evaluate(() => U)).split(',')[1], 'base64')); fs.copyFileSync(path.join(racine, 'icone.png'), g);
-  await a.evaluate(() => T.reglages()); await pause(a); await a.click('#sauve'); await a.waitForSelector('#garder'); dit(await a.evaluate(() => !!T.M.copie), 'la date de la carte est retenue');
+  await a.evaluate(() => T.reglages('prog')); await pause(a); await a.click('#sauve'); await a.waitForSelector('#garder'); dit(await a.evaluate(() => !!T.M.copie), 'la date de la carte est retenue');
   const [t] = await Promise.all([a.waitForEvent('download'), a.click('#garder')]); dit(/^Carton plein, ma carte du \d\d-\d\d-\d{4}\.png$/.test(t.suggestedFilename()), 'nom de l\'image : ' + t.suggestedFilename());
   const b = await onglet({ accueilli: false }); await pause(b); await b.setInputFiles('#fichier', g); await b.waitForFunction(() => /ne reconnais pas/.test(document.querySelector('#etat').textContent)); dit(await b.evaluate(() => T.M.xp === 0), 'une autre image ne change rien');
   await b.setInputFiles('#fichier', f); await b.waitForSelector('#oui'); dit(await b.evaluate(() => T.M.xp === 0), 'rien ne change avant l\'accord'); await pause(b); await b.click('#oui'); await pause(b);
@@ -59,7 +59,7 @@ async function retour(dit) {
   const pose = async (principal, points) => { const p = await onglet(); await p.addInitScript(([a, b]) => { if (sessionStorage.fait) return; sessionStorage.fait = 1; localStorage.setItem('carton-plein', a); localStorage.setItem('carton-plein-secours', JSON.stringify(b)); }, [principal, points]); await p.reload(); return p; };
   const m = xp => ({ accueilli: true, xp, album: {} }), a = await pose(JSON.stringify(m(500)), { date: '2026-01-05', m: m(400) });
   dit(/^\d{4}-\d\d-\d\d:500,2026-01-05:400$/.test(await jours(a)), 'l\'ancienne copie devient un point de retour');
-  await a.evaluate(() => T.reglages()); await pause(a); await a.click('[data-point="1"]'); await pause(a); await a.click('[data-point="1"]'); await pause(a); dit(await a.evaluate(() => T.M.xp === 400), 'le retour en arriere fonctionne'); await a.click('#annule'); await pause(a); dit(await a.evaluate(() => T.M.xp === 500), 'le retour s\'annule');
+  await a.evaluate(() => T.reglages('prog')); await pause(a); await a.click('[data-point="1"]'); await pause(a); await a.click('[data-point="1"]'); await pause(a); dit(await a.evaluate(() => T.M.xp === 400), 'le retour en arriere fonctionne'); await a.click('#annule'); await pause(a); dit(await a.evaluate(() => T.M.xp === 500), 'le retour s\'annule');
   const b = await pose(JSON.stringify(m(900)), { points: [4, 3, 2].map(n => ({ date: `2026-01-0${n}`, m: m(n) })) }); dit(/:900,2026-01-04:4,2026-01-03:3$/.test(await jours(b)), 'trois points au plus');
   const c = await pose('{abime', { points: [{ date: '2026-01-04', m: m(777) }] }); dit(await c.evaluate(() => T.M.xp === 777), 'la progression abimee est retrouvee');
   const d = await onglet(); await d.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('plein'); }; T.lance('mix'); T.fin(true); }); await pause(d, 200); dit(/ne garde pas ta progression/.test(await d.evaluate(() => document.body.innerText)), 'une alerte previent si rien ne s\'enregistre');
@@ -72,8 +72,8 @@ async function mots(dit) {
   const lit = () => { const z = document.querySelector('#app').cloneNode(true); z.querySelectorAll('details').forEach(d => d.remove()); return z.textContent + [...z.querySelectorAll('*')].flatMap(e => ['aria-label', 'placeholder', 'title', 'alt', 'value'].map(a => e.getAttribute(a) || '')).join(' ') + [...document.querySelectorAll('#app textarea')].map(t => t.value).join(' '); };
   const interdits = /json|\{"|"\}|\[object|undefined|\bNaN\b|\bnull\b|navigateur|serveur|fichier|\bcache\b|\bdonnées\b|\bstockage\b|\bURL\b|html|javascript|github|t[ée]l[ée]charg|\bcode source\b/i, voit = (t, ou) => { const m = t.match(interdits); dit(!m, `mot technique (${ou}) : ${m && t.slice(Math.max(0, m.index - 30), m.index + 40)}`); };
   voit(await n.evaluate(lit), 'bienvenue');
-  for (const v of ['accueil', 'ecole', 'album', 'vitrine', 'reglages', 'partage', 'infos']) { await p.evaluate(v => T[v](), v); voit(await p.evaluate(lit), v); }
-  await p.evaluate(() => T.reglages()); await pause(p); await p.click('#sauve'); await p.waitForSelector('#garder'); voit(await p.evaluate(lit), 'carte creee');
+  for (const v of ['accueil', 'ecole', 'album', 'vitrine', 'reglages', 'partage', 'infos']) { await p.evaluate(v => T[v](), v); voit(await p.evaluate(lit), v); } for (const z of ['profil', 'partie', 'son', 'temps', 'inst', 'auto', 'prog', 'zero']) { await p.evaluate(z => T.reglages(z), z); voit(await p.evaluate(lit), z); }
+  await p.evaluate(() => T.reglages('prog')); await pause(p); await p.click('#sauve'); await p.waitForSelector('#garder'); voit(await p.evaluate(lit), 'carte creee');
   voit(lis('index.html').match(/<noscript>([^]*?)<\/noscript>/)[1].replace(/<[^>]+>/g, ''), 'jeu bloque'); await nav.close();
 }
 async function defi(dit) {
@@ -105,7 +105,7 @@ async function surprise(dit) {
   const { nav, onglet, erreurs } = await ouvre({ largeur: 320, hauteur: 640 }), J = 'j:Kylian Mbappé', C = ['c:Monaco', 'c:Paris SG', 'c:Real Madrid'];
   const album = Object.fromEntries([J, ...C, 'c:Lens'].map(k => [k, 2])), hist = n => Object.fromEntries(Array.from({ length: n }, (_, i) => ['2026-11-0' + (i + 1), [10, 1, 2]]));
   const n = await onglet({ hist: hist(4), album }); await n.click('.pied [data-v=vitrine]'); await pause(n, 100);
-  let t = await n.innerText('#app'); dit(!/Trois maillots|Rêve d'enfant/.test(t) && t.includes('sur 35'), 'rien ne trahit la surprise au debut'); await n.evaluate(() => T.reglages()); dit(!(await n.innerText('#app')).includes('Tenue de rêve'), 'pas de reglage avant la surprise');
+  let t = await n.innerText('#app'); dit(!/Trois maillots|Rêve d'enfant/.test(t) && t.includes('sur 35'), 'rien ne trahit la surprise au debut'); await n.evaluate(() => T.reglages('profil')); dit(!(await n.innerText('#app')).includes('Tenue de rêve'), 'pas de reglage avant la surprise');
   const p = await onglet({ prenom: 'Maximilien-Test', grand: true, hist: hist(5), album }); await p.evaluate(() => T.vitrine()); dit((await p.innerText('#app')).includes('Trois maillots'), 'un indice attend la personne qui joue regulierement');
   const suit = l => p.evaluate(l => l.map(k => T.route(k)).join(), l);
   dit(await suit(C) === '0,0,0', 'la route commence par le joueur'); dit(await suit([J, C[1], C[0], C[2]]) === '0,0,0,0', 'un mauvais ordre ne donne rien');
@@ -119,7 +119,7 @@ async function surprise(dit) {
   for (let i = 0; i < 3; i++) { await p.click('#go'); await pause(p); } dit((await p.innerText('#cri')).includes('Hala Madrid'), 'le stade repond'); await large('le cri'); await p.click('#go'); await pause(p); await large('l\'affiche');
   dit((await p.innerHTML('.affiche1')).includes('MAXIMILIEN-TEST'), 'l\'affiche porte le prenom'); await p.click('#go'); await pause(p); dit((await p.innerHTML('.affiche1')).includes('#c9971c'), 'la tenue est portee sur l\'accueil');
   const xp = await p.evaluate(() => T.M.xp); await p.evaluate(() => { T.reve(); T.vitrine(); }); t = await p.innerText('#app'); dit(t.includes('sur 36') && t.includes('Rêve d\'enfant') && await p.evaluate(() => T.M.xp) === xp, 'le succes est compte une seule fois');
-  await p.evaluate(() => T.reglages()); await p.click('[data-k=tenue][data-x=false]'); await p.evaluate(() => T.accueil()); dit(!(await p.innerHTML('.affiche1')).includes('#c9971c'), 'la tenue se retire dans les reglages');
+  await p.evaluate(() => T.reglages('profil')); await p.click('[data-k=tenue][data-x=false]'); await p.evaluate(() => T.accueil()); dit(!(await p.innerHTML('.affiche1')).includes('#c9971c'), 'la tenue se retire dans les reglages');
   await p.evaluate(() => T.album()); await fiche('j', J); await p.click('#revoir'); await pause(p); dit(await p.locator('.scene').count() === 1, 'la surprise se revoit');
   await nav.close(); erreurs.forEach(e => dit(false, e));
 }

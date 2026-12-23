@@ -4,6 +4,13 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 ## 2026-12-23
 
+### Accueil et réglages
+
+- **Accueil** : la partie à reprendre passe en premier, et une seule action est mise en avant.
+- **Choisir une partie** : trois onglets, "Compétitions", "Défis" et "Jeux", remplacent une longue page.
+- **Réglages** : une liste courte montre chaque valeur en cours, et chaque zone a son petit écran.
+- **Bouton retour du téléphone** : dans une zone, il ramène à la liste des réglages.
+
 ### Espace parent
 
 - **Temps de jeu** : de 30 à 45 minutes par jour, libre le week-end si le parent le souhaite.
