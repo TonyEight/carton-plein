@@ -67,6 +67,7 @@ flowchart LR
 | `sw.js` | copie hors réseau, active seulement en ligne |
 | `carton.webmanifest`, `icone-192.png`, `icone-512.png` | fiche et icônes d'installation |
 | `icone.png` | icône de l'écran d'accueil du téléphone |
+| `build/icone.svg` | dessin de l'icône, converti par `tests/images.js` |
 | `build/gabarit.html` | tout le code et tout le style, avec quatre repères remplacés à la construction |
 | `build/construire.py` | croise les données, les contrôle et produit la page |
 | `build/donnees.json` | les données finales, produites par la construction |
@@ -299,6 +300,8 @@ Chaque geste de `gestes.json` décrit des positions clés entre 0 (début) et 1 
 | `tro` | `{compétition-niveau: victoires}` | oui |
 | `suc` | `{succès: 1}` | oui |
 | `tenue` | tenue de l'affiche, voir [La surprise](fonctionnel.md#la-surprise) | non |
+| `jg`, `jp` | duels gagnés et perdus contre Jade | non |
+| `jf`, `jm` | force de Jade, en centièmes, et moyenne de points par question du joueur | non |
 | `raz` | moment de la dernière remise à zéro ou du dernier retour en arrière | non |
 | `xp`, `tab` | points de rang, record aux tirs au but | oui |
 | `stat` | `{jeu: [bonnes, total]}` | oui |

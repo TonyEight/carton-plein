@@ -104,6 +104,19 @@ Une question vaut 100 points au départ et descend jusqu'à 20 à mesure que le 
 
 Une erreur avance le chrono d'un demi-indice. Demander un indice avance le chrono jusqu'à l'indice suivant.
 
+**La zone.** Après trois bonnes réponses de suite, la question suivante rapporte 1,5 fois plus. À partir de cinq, elle rapporte le double. Une erreur en fait sortir. La zone ne joue ni en compétition, ni à l'école, ni en duel sur le même écran.
+
+### Le duel contre Jade
+
+Chaque partie hors compétition, école et défi entre copains est un duel contre Jade, la rivale. Une barre montre les deux scores à chaque question.
+
+- **Un plan tiré d'avance** : les points de Jade sont fixés avant la première question. Elle ne réagit donc pas aux réponses du joueur.
+- **Une force qui s'adapte** : elle part du niveau moyen du joueur, monte après une défaite de Jade et baisse après sa victoire. En simulation, un débutant comme un expert gagne environ six duels sur dix.
+- **Après la partie** : le score final, le bilan des duels et une revanche.
+- **Son histoire** : une page se débloque après 1, 3, 7, 15 et 30 victoires. Elle se relit dans la vitrine. Son ton change avec ces pages et avec le rang.
+
+Une carte de joueur ne garde pas le nombre exact de victoires. Les succès liés à Jade redonnent les paliers de 1, 7 et 30 victoires.
+
 ### Les aides
 
 | Aide | Effet | Disponible |
@@ -304,7 +317,7 @@ Chaque point gagné compte pour le rang. Un but aux tirs au but rapporte 10 poin
 
 ### Les succès
 
-Il y en a 35, plus un succès caché. Chacun se gagne une fois.
+Il y en a 38, plus un succès caché. Chacun se gagne une fois.
 
 | Succès | Identifiant | Comment le gagner |
 |---|---|---|
@@ -343,6 +356,9 @@ Il y en a 35, plus un succès caché. Chacun se gagne une fois.
 | Futur entraîneur | `coach` | Maîtriser tous les exercices de tactique |
 | Esprit d'équipe | `copain` | Envoyer le jeu ou un défi à un copain |
 | Chambrage autorisé | `defi` | Gagner le défi d'un copain |
+| Elle a retenu ton nom | `jade1` | Battre Jade une première fois |
+| Dans son carnet | `jade7` | Battre Jade 7 fois |
+| Deux numéros 10 | `jade30` | Battre Jade 30 fois et finir son histoire |
 
 ### La surprise
 
@@ -362,7 +378,7 @@ Le jeu cache une surprise, pensée pour une personne qui joue régulièrement. L
 
 **Le dosage** :
 
-- Rien ne l'annonce à une personne qui débute. La vitrine compte 35 succès.
+- Rien ne l'annonce à une personne qui débute. La vitrine compte 38 succès.
 - Après cinq jours de jeu, si la vignette du joueur manque encore, il sort un peu plus souvent dans "Carrière mystère" et "Héros du Mondial" en jeu libre.
 - Après cinq jours de jeu et avec sa vignette, une ligne "?" apparaît au bas des succès : "Trois maillots, dans le bon ordre. La route est dans ton album."
 
@@ -447,7 +463,7 @@ En compétition, les tribunes s'ajoutent et montent avec la tension. Le son se t
 - **Arrivée d'une question** : une lame de lumière traverse l'écran et les blocs entrent l'un après l'autre. Les boutons répondent tout de suite.
 - **Réponse** : des traits partent du doigt et la carte tremble. En compétition, un but envoie le ballon vers l'écran.
 - **Moment fort** : trois bandes dessinées, le crampon, le regard et le ballon, entrent avant le titre.
-- **Série** : à partir de deux bonnes réponses de suite, un compteur s'affiche. À trois, un liseré s'anime. La série ne change pas les points. Elle repart à zéro après une erreur ou au début d'une partie.
+- **Série** : à partir de deux bonnes réponses de suite, un compteur s'affiche. À trois, la zone s'ouvre, voir [Les points](#les-points). Elle repart à zéro après une erreur ou au début d'une partie.
 - **Fin du chrono** : un tic par seconde pendant les cinq dernières secondes.
 
 ## Le temps de jeu

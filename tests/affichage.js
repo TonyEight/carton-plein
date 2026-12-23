@@ -10,6 +10,8 @@ const ECRANS = {
   fort: 'T.commence("c1","Borussia Mönchengladbach");T.M.coupe.fort=[0];T.joue()', choix: `T.commence("cm","France");Object.assign(T.M.coupe,{nq:3,sc:[2,2],${FILM}});T.joue()`, contre: `T.commence("cm","France");Object.assign(T.M.coupe,{nq:3,att:"contre",sc:[2,2],${FILM}});T.joue()`,
   temps: `T.commence("cm","France");Object.assign(T.M.coupe,{nq:4,vu:4,sc:[3,2],${FILM}});T.joue()`, championnat: 'T.commence("FRA","Lens");T.joue()', defi: 'T.commence("sifflet",null)',
   victoire: `T.commence("cm","France");Object.assign(T.M.coupe,{nq:5,sc:[4,2],${FILM}});T.joue()`, trophee: 'T.commence("bleus",null);Object.assign(T.M.coupe,{j:10,ok:11,bons:9});T.joue()',
+  duelGagne: 'T.lance("carriere");T.sess.face=Array(8).fill(40);for(let i=0;i<8;i++){T.fin(true);document.querySelector("#suite").click()}', duelPerdu: 'T.lance("match");T.sess.face=Array(8).fill(300);for(let i=0;i<8;i++){T.fin(i<4,"Raté");document.querySelector("#suite").click()}',
+  zone: 'T.lance("carriere");for(let i=0;i<5;i++){T.fin(true);document.querySelector("#suite").click()}', ...Object.fromEntries([0, 1, 2, 3, 4].map(i => ['page ' + (i + 1), `T.vitrine();T.M.jg=30;T.vitrine();document.querySelector('[data-o=tro]').click();document.querySelectorAll("[data-pj]")[${i}].click()`])),
   /* l'espace parent passe par-dessus le jeu : a garder en dernier */
   compteur: 'T.passe(1);localStorage.setItem("carton-plein-parent",JSON.stringify({h:"x",sel:"x",lim:45,we:false,u:{d:T.isoJ(),s:2200,m:0}}));T.lance("carriere")', codeParent: 'T.parent()', panneauParent: 'T.panneauP("Enregistré.")', codeOublie: 'document.querySelector("#verrou [data-p=sort]").click();T.parent();document.querySelector("#verrou [data-p=oubli]").click()',
   tempsFini: 'T.passe(3000);document.querySelector("#verrou [data-p=entre]").click();document.querySelector("#verrou [data-p=sort]").click()', activation: 'localStorage.removeItem("carton-plein-parent");T.parent()'
@@ -28,7 +30,7 @@ const M = { prenom: 'Test', anim: false, vit: 'sans', xp: 2600, tro: { 'cm-espoi
         for (let n; n = w.nextNode();) { if (!n.data.trim() || n.parentNode.closest('svg')) continue; const t = document.createRange(); t.selectNodeContents(n); const a = t.getBoundingClientRect(); if (a.right > b.right + 2 || a.left < b.left - 2) return true; }
         return false;
       }).map(e => e.textContent.trim().slice(0, 30))]);
-      if (w[0] > 1) pb.push(`${nom} ${largeur}px deborde de ${w[0]}px`); w[1].forEach(t => pb.push(`${nom} ${largeur}px, texte trop large : ${t}`));
+      const lv = await p.evaluate(() => innerWidth); if (lv > largeur + 1) pb.push(`${nom} ${largeur}px : un element elargit la page a ${lv}px`); if (w[0] > 1) pb.push(`${nom} ${largeur}px deborde de ${w[0]}px`); w[1].forEach(t => pb.push(`${nom} ${largeur}px, texte trop large : ${t}`));
       if (axe && i > 1) (await p.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] }).then(r => r.violations.flatMap(v => v.nodes.map(n => v.id + ' : ' + n.target.join(' ') + ' ' + (n.any[0] ? n.any[0].message : '').slice(0, 130)))))).forEach(v => a11y.add(v));
     }
     pb.push(...erreurs); await nav.close();

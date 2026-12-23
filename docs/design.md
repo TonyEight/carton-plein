@@ -15,7 +15,8 @@ Quatre principes :
 
 | Élément | Usage |
 |---|---|
-| Deux cartons, jaune et rouge | la marque, l'icône, les repères de titre |
+| Le carton déchiré | la marque et l'icône : un carton jaune se déchire sur un regard dont l'iris est un ballon. Le dessin complet est `build/icone.svg`, une version simple sert dans l'en-tête et l'onglet |
+| Deux cartons, jaune et rouge | les repères de titre |
 | Coupe diagonale | boutons, panneaux, fond, tableau de score |
 | Filet hexagonal | le terrain fermé : fond de page, espaces, cartes de compétition |
 | Trame de points | profondeur de l'affiche et des fiches de réponse |

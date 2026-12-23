@@ -105,7 +105,7 @@ async function surprise(dit) {
   const { nav, onglet, erreurs } = await ouvre({ largeur: 320, hauteur: 640 }), J = 'j:Kylian Mbappé', C = ['c:Monaco', 'c:Paris SG', 'c:Real Madrid'];
   const album = Object.fromEntries([J, ...C, 'c:Lens'].map(k => [k, 2])), hist = n => Object.fromEntries(Array.from({ length: n }, (_, i) => ['2026-11-0' + (i + 1), [10, 1, 2]]));
   const n = await onglet({ hist: hist(4), album }); await n.click('.pied [data-v=vitrine]'); await pause(n, 100);
-  let t = await n.innerText('#app'); dit(!/Trois maillots|Rêve d'enfant/.test(t) && t.includes('sur 35'), 'rien ne trahit la surprise au debut'); await n.evaluate(() => T.reglages('profil')); dit(!(await n.innerText('#app')).includes('Tenue de rêve'), 'pas de reglage avant la surprise');
+  let t = await n.innerText('#app'); dit(!/Trois maillots|Rêve d'enfant/.test(t) && t.includes('sur 38'), 'rien ne trahit la surprise au debut'); await n.evaluate(() => T.reglages('profil')); dit(!(await n.innerText('#app')).includes('Tenue de rêve'), 'pas de reglage avant la surprise');
   const p = await onglet({ prenom: 'Maximilien-Test', grand: true, hist: hist(5), album }); await p.evaluate(() => T.vitrine()); dit((await p.innerText('#app')).includes('Trois maillots'), 'un indice attend la personne qui joue regulierement');
   const suit = l => p.evaluate(l => l.map(k => T.route(k)).join(), l);
   dit(await suit(C) === '0,0,0', 'la route commence par le joueur'); dit(await suit([J, C[1], C[0], C[2]]) === '0,0,0,0', 'un mauvais ordre ne donne rien');
@@ -118,13 +118,26 @@ async function surprise(dit) {
   dit(await p.locator('.scene').count() === 1, 'le troisieme club ouvre l\'histoire'); await large('2012'); await p.click('#go'); await pause(p); await large('2024');
   for (let i = 0; i < 3; i++) { await p.click('#go'); await pause(p); } dit((await p.innerText('#cri')).includes('Hala Madrid'), 'le stade repond'); await large('le cri'); await p.click('#go'); await pause(p); await large('l\'affiche');
   dit((await p.innerHTML('.affiche1')).includes('MAXIMILIEN-TEST'), 'l\'affiche porte le prenom'); await p.click('#go'); await pause(p); dit((await p.innerHTML('.affiche1')).includes('#c9971c'), 'la tenue est portee sur l\'accueil');
-  const xp = await p.evaluate(() => T.M.xp); await p.evaluate(() => { T.reve(); T.vitrine(); }); t = await p.innerText('#app'); dit(t.includes('sur 36') && t.includes('Rêve d\'enfant') && await p.evaluate(() => T.M.xp) === xp, 'le succes est compte une seule fois');
+  const xp = await p.evaluate(() => T.M.xp); await p.evaluate(() => { T.reve(); T.vitrine(); }); t = await p.innerText('#app'); dit(t.includes('sur 39') && t.includes('Rêve d\'enfant') && await p.evaluate(() => T.M.xp) === xp, 'le succes est compte une seule fois');
   await p.evaluate(() => T.reglages('profil')); await p.click('[data-k=tenue][data-x=false]'); await p.evaluate(() => T.accueil()); dit(!(await p.innerHTML('.affiche1')).includes('#c9971c'), 'la tenue se retire dans les reglages');
   await p.evaluate(() => T.album()); await fiche('j', J); await p.click('#revoir'); await pause(p); dit(await p.locator('.scene').count() === 1, 'la surprise se revoit');
   await nav.close(); erreurs.forEach(e => dit(false, e));
 }
+/* le duel : la zone, le score de Jade, la reprise au meme score et la page d'histoire */
+async function duel(dit) {
+  const { nav, onglet, erreurs } = await ouvre({ servi: true }), p = await onglet({ xp: 100 });
+  const suite = () => p.evaluate(() => document.querySelector('#suite').click()), rep = ok => p.evaluate(ok => { T.q.t = 0; T.fin(ok, 'Raté'); return T.sess.res[T.sess.res.length - 1]; }, ok);
+  await p.evaluate(() => { T.lance('carriere'); T.sess.face = [50, 0, 50, 0, 50, 0, 50, 0]; }); const g = [];
+  for (let i = 0; i < 4; i++) { g.push(await rep(true)); await suite(); }
+  dit(g[2].p === g[0].p && g[3].p === Math.round(g[0].p * 1.5), 'la zone donne 1,5 fois les points apres trois bonnes reponses'); dit(g[0].f > 0 && g[1].f === 0, 'le score de Jade suit son plan');
+  const av = await p.innerText('.face2'); await p.reload(); await p.click('#reprendP'); await pause(p); dit(await p.innerText('.face2') === av, 'la partie reprend au meme score');
+  await rep(false); await suite(); dit((await rep(true)).p === g[0].p, 'une erreur fait sortir de la zone'); await suite(); await rep(true); await suite(); await rep(true); await suite(); await pause(p);
+  dit((await p.innerText('.bil h2')).includes('Tu bats Jade') && await p.evaluate(() => T.M.jg === 1 && T.M.jp === 0), 'la victoire est comptee'); await p.click('#hist'); await pause(p); dit(await p.locator('.histo .caseR').count() === 3, 'la premiere page s\'ouvre'); await p.click('#go');
+  await p.evaluate(() => { T.lance('carriere'); T.sess.face = T.sess.face.map(() => 300); for (let i = 0; i < 8; i++) { T.fin(false, 'Raté'); document.querySelector('#suite').click(); } }); dit(await p.evaluate(() => T.M.jp === 1 && T.M.jg === 1) && await p.innerText('#re') === 'Prendre ma revanche', 'la defaite propose une revanche');
+  await p.evaluate(() => { T.lance('ecole'); }); dit(await p.locator('.face2').count() === 0, 'l\'ecole reste sans adversaire'); await nav.close(); erreurs.forEach(e => dit(false, e));
+}
 (async () => {
-  await Promise.all([['cadeau et hors reseau', horsReseau], ['remise a zero et fusion', progression], ['carte de joueur', carte], ['points de retour', retour], ['mots techniques', mots], ['defi entre copains', defi], ['reprise d\'une competition', reprise], ['surprise', surprise]].map(async ([nom, f]) => {
+  await Promise.all([['cadeau et hors reseau', horsReseau], ['remise a zero et fusion', progression], ['carte de joueur', carte], ['points de retour', retour], ['mots techniques', mots], ['defi entre copains', defi], ['reprise d\'une competition', reprise], ['surprise', surprise], ['duel contre Jade', duel]].map(async ([nom, f]) => {
     const pb = []; let n = 0; try { await f((ok, t) => { n++; if (!ok) pb.push(t); }); } catch (e) { pb.push('interrompu : ' + e.message.slice(0, 300)); } bilan(nom, pb, n + ' controles');
   }));
   process.exit(process.exitCode || 0);
