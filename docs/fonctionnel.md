@@ -279,7 +279,7 @@ Chaque point gagné compte pour le rang. Un but aux tirs au but rapporte 10 poin
 
 ### Les succès
 
-Il y en a 35. Chacun se gagne une fois.
+Il y en a 35, plus un succès caché. Chacun se gagne une fois.
 
 | Succès | Identifiant | Comment le gagner |
 |---|---|---|
@@ -318,6 +318,32 @@ Il y en a 35. Chacun se gagne une fois.
 | Futur entraîneur | `coach` | Maîtriser tous les exercices de l'école |
 | Esprit d'équipe | `copain` | Envoyer le jeu ou un défi à un copain |
 | Chambrage autorisé | `defi` | Gagner le défi d'un copain |
+
+### La surprise
+
+Le jeu cache une surprise, pensée pour une personne qui joue régulièrement. Le détail est replié pour ne pas gâcher la découverte.
+
+<details>
+<summary>Dévoiler la surprise</summary>
+
+**Le principe** : refaire la carrière de Kylian Mbappé, maillot après maillot, jusqu'au Real Madrid.
+
+1. Gagner sa vignette, puis celles de Monaco, du Paris SG et du Real Madrid.
+2. Dans l'album, ouvrir la fiche du joueur. Une phrase en italique met sur la voie.
+3. Ouvrir ensuite les fiches des trois clubs, dans l'ordre de sa carrière et sans autre équipe entre eux. Le jeu compte : "Uno...", "Dos...".
+4. Au troisième club, l'histoire commence, en trois tableaux : l'invitation au Real Madrid juste avant ses 14 ans, la présentation au stade Santiago-Bernabéu en 2024, puis l'affiche de la personne qui joue, avec son prénom.
+
+**La récompense** : le succès `reve`, "Rêve d'enfant", et la "Tenue de rêve", un maillot blanc et or pour l'affiche de l'accueil. Elle se change dans les réglages (clé `tenue`). La fiche du joueur permet ensuite de revoir la surprise.
+
+**Le dosage** :
+
+- Rien ne l'annonce à une personne qui débute. La vitrine compte 35 succès.
+- Après cinq jours de jeu, si la vignette du joueur manque encore, il sort un peu plus souvent dans "Carrière mystère" et "Héros du Mondial" en jeu libre.
+- Après cinq jours de jeu et avec sa vignette, une ligne "?" apparaît au bas des succès : "Trois maillots, dans le bon ordre. La route est dans ton album."
+
+**Les faits** : l'invitation, la voiture de Zinédine Zidane et la question des chaussures viennent du [récit de Kylian Mbappé](https://www.managingmadrid.com/2020/2/26/21154240/mbappe-at-14-i-trained-with-real-zidane-picked-us-up-in-his-car-and-i-thought-do-i-take-my-shoes-off) publié en 2020. La présentation du 16 juillet 2024 est racontée par le [Real Madrid](https://www.realmadrid.com/fr-FR/actualites/football/equipe-premiere/latest-news/mbappe-presentado-como-nuevo-jugador-del-real-madrid-16-07-2024) et par [Maxifoot](https://m.maxifoot.fr/football/article-58378.htm). Les dessins ne montrent ni visage ni blason.
+
+</details>
 
 ### Les statistiques
 

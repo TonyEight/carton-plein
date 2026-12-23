@@ -100,8 +100,31 @@ async function reprise(dit) {
   const v = await onglet({ coupe: { id: 'cm', niv: 'espoir', eq: 'France', tour: 1 } }); dit(await v.locator('.hero').count() === 1 && await v.evaluate(() => T.M.coupe === null), 'une competition d\'une ancienne version est ignoree');
   await nav.close(); erreurs.forEach(e => dit(false, e));
 }
+/* la surprise : invisible au depart, atteignable dans l'ordre seulement, gardee ensuite */
+async function surprise(dit) {
+  const { nav, onglet, erreurs } = await ouvre({ largeur: 320, hauteur: 640 }), J = 'j:Kylian Mbappé', C = ['c:Monaco', 'c:Paris SG', 'c:Real Madrid'];
+  const album = Object.fromEntries([J, ...C, 'c:Lens'].map(k => [k, 2])), hist = n => Object.fromEntries(Array.from({ length: n }, (_, i) => ['2026-11-0' + (i + 1), [10, 1, 2]]));
+  const n = await onglet({ hist: hist(4), album }); await n.click('.pied [data-v=vitrine]'); await pause(n, 100);
+  let t = await n.innerText('#app'); dit(!/Trois maillots|Rêve d'enfant/.test(t) && t.includes('sur 35'), 'rien ne trahit la surprise au debut'); await n.evaluate(() => T.reglages()); dit(!(await n.innerText('#app')).includes('Tenue de rêve'), 'pas de reglage avant la surprise');
+  const p = await onglet({ prenom: 'Maximilien-Test', grand: true, hist: hist(5), album }); await p.evaluate(() => T.vitrine()); dit((await p.innerText('#app')).includes('Trois maillots'), 'un indice attend la personne qui joue regulierement');
+  const suit = l => p.evaluate(l => l.map(k => T.route(k)).join(), l);
+  dit(await suit(C) === '0,0,0', 'la route commence par le joueur'); dit(await suit([J, C[1], C[0], C[2]]) === '0,0,0,0', 'un mauvais ordre ne donne rien');
+  dit(await suit([J, C[0], 'c:Lens', C[1], C[2]]) === '0,1,0,0,0', 'une autre equipe coupe la route'); dit(await suit([J, C[0], C[0], C[1]]) === '0,1,1,2', 'le premier club peut etre rouvert');
+  await p.click('.pied [data-v=album]'); await pause(p);
+  const fiche = async (cat, k) => { await p.click(`[data-cat="${cat}"]`); await pause(p); await p.locator('#al .vig', { hasText: k.slice(2) }).click(); await pause(p); };
+  await fiche('j', J); dit((await p.innerText('#fic')).includes('Trois maillots'), 'la fiche donne une piste'); await p.click('#fer'); await pause(p);
+  for (const [i, k] of C.slice(0, 2).entries()) { await fiche('c', k); dit(await p.innerText('.compte') === ['Uno...', 'Dos...'][i], 'le jeu compte ' + (i + 1)); await p.click('#fer'); await pause(p); }
+  await fiche('c', C[2]); const large = async q => dit(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'aucun debordement : ' + q);
+  dit(await p.locator('.scene').count() === 1, 'le troisieme club ouvre l\'histoire'); await large('2012'); await p.click('#go'); await pause(p); await large('2024');
+  for (let i = 0; i < 3; i++) { await p.click('#go'); await pause(p); } dit((await p.innerText('#cri')).includes('Hala Madrid'), 'le stade repond'); await large('le cri'); await p.click('#go'); await pause(p); await large('l\'affiche');
+  dit((await p.innerHTML('.affiche1')).includes('MAXIMILIEN-TEST'), 'l\'affiche porte le prenom'); await p.click('#go'); await pause(p); dit((await p.innerHTML('.affiche1')).includes('#c9971c'), 'la tenue est portee sur l\'accueil');
+  const xp = await p.evaluate(() => T.M.xp); await p.evaluate(() => { T.reve(); T.vitrine(); }); t = await p.innerText('#app'); dit(t.includes('sur 36') && t.includes('Rêve d\'enfant') && await p.evaluate(() => T.M.xp) === xp, 'le succes est compte une seule fois');
+  await p.evaluate(() => T.reglages()); await p.click('[data-k=tenue][data-x=false]'); await p.evaluate(() => T.accueil()); dit(!(await p.innerHTML('.affiche1')).includes('#c9971c'), 'la tenue se retire dans les reglages');
+  await p.evaluate(() => T.album()); await fiche('j', J); await p.click('#revoir'); await pause(p); dit(await p.locator('.scene').count() === 1, 'la surprise se revoit');
+  await nav.close(); erreurs.forEach(e => dit(false, e));
+}
 (async () => {
-  await Promise.all([['cadeau et hors reseau', horsReseau], ['remise a zero et fusion', progression], ['carte de joueur', carte], ['points de retour', retour], ['mots techniques', mots], ['defi entre copains', defi], ['reprise d\'une competition', reprise]].map(async ([nom, f]) => {
+  await Promise.all([['cadeau et hors reseau', horsReseau], ['remise a zero et fusion', progression], ['carte de joueur', carte], ['points de retour', retour], ['mots techniques', mots], ['defi entre copains', defi], ['reprise d\'une competition', reprise], ['surprise', surprise]].map(async ([nom, f]) => {
     const pb = []; let n = 0; try { await f((ok, t) => { n++; if (!ok) pb.push(t); }); } catch (e) { pb.push('interrompu : ' + e.message.slice(0, 300)); } bilan(nom, pb, n + ' controles');
   }));
   process.exit(process.exitCode || 0);

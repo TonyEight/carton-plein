@@ -4,6 +4,10 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 ## 2026-12-23
 
+### Surprise
+
+- Quelque chose se cache dans le jeu. À chacun de le trouver.
+
 ### Licence
 
 - Le jeu passe sous licence GNU GPL 3. Les données et les polices gardent la leur.

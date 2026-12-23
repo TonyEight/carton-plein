@@ -294,6 +294,7 @@ Chaque geste de `gestes.json` décrit des positions clés entre 0 (début) et 1 
 | `jour` | `{date-niveau: score}` | 120 derniers jours |
 | `tro` | `{compétition-niveau: victoires}` | oui |
 | `suc` | `{succès: 1}` | oui |
+| `tenue` | tenue de l'affiche, voir [La surprise](fonctionnel.md#la-surprise) | non |
 | `raz` | moment de la dernière remise à zéro ou du dernier retour en arrière | non |
 | `xp`, `tab` | points de rang, record aux tirs au but | oui |
 | `stat` | `{jeu: [bonnes, total]}` | oui |
