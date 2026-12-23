@@ -4,6 +4,16 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 ## 2026-12-23
 
+### La planche, l'arène passe en manga
+
+- **Nuit noire** : les cartes et les fonds s'assombrissent, la lumière vient des regards et des auras.
+- **Deux personnages** : un héros aux couleurs du club et sa rivale, trait fin, iris lumineux et auras en flammes.
+- **Réactions** : après chaque réponse, une case avec une expression, une bulle et un bruit dessiné.
+- **Buts** : trois cases claquent avant que l'écran se brise. Sur un but adverse, la rivale surgit.
+- **Récit** : un chapitre par jour de jeu, un épisode par match de coupe, "À suivre..." à la fin.
+- **Éveil** : une page entière à chaque nouveau rang.
+- **Correction** : le bandeau du but adverse s'affichait en petit et de travers.
+
 ### L'arène, nouvel habillage
 
 - **Accueil** : le joueur est entouré d'une aura à la couleur du club, qui grandit avec le rang.

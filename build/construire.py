@@ -10,6 +10,8 @@ def page(js):
         for sub,rg in(('latin-ext','U+0100-02BA,U+1E00-1E9F,U+20A0-20C0'),('latin','U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+2000-206F,U+20AC')):
             d=base64.b64encode(open(f'{B}polices/{pk}-{sub}-{w}-{st}.woff2','rb').read()).decode()
             f+=f"@font-face{{font-family:'{fam}';font-weight:{w};font-style:{st};font-display:swap;src:url(data:font/woff2;base64,{d}) format('woff2');unicode-range:{rg}}}\n"
+    d=base64.b64encode(open(f'{B}polices/dela-gothic-one-latin-400-normal.woff2','rb').read()).decode()
+    f+=f"@font-face{{font-family:'Dela Gothic One';font-weight:400;font-display:swap;src:url(data:font/woff2;base64,{d}) format('woff2')}}\n"
     h=h.replace('/*POLICES*/',f).replace('"__DONNEES__"',js.replace('</','<\\/')).replace('"__SECOURS__"',open(B+'secours.json',encoding='utf8').read().strip()).replace('__DATE__',datetime.date.today().strftime('%d/%m/%Y'))
     open(B+'../index.html','w',encoding='utf8').write(h); print('page',len(h.encode()))
 if len(sys.argv)<2: page(open(B+'donnees.json',encoding='utf8').read()); sys.exit()

@@ -30,7 +30,7 @@
 |---|---|
 | Livrable | un fichier `index.html` d'environ 1,1 Mo, données et polices comprises |
 | Langage | HTML, CSS et JavaScript sans bibliothèque ni étape de compilation |
-| Dessins | SVG écrits par le code : maillots, terrains, gestes, trophées, affiche |
+| Dessins | SVG écrits par le code : maillots, terrains, gestes, trophées. Les personnages, les auras et les décors (`ART`) sont convertis en images à la première utilisation, puis réutilisés, pour garder des animations fluides |
 | Sons | créés par le navigateur (Web Audio), sans fichier |
 | Données | un objet JSON inséré dans la page |
 | Construction | un script Python 3, bibliothèque standard seule |

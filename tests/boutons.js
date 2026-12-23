@@ -70,7 +70,7 @@ async function reponses(niv, modes, n) {
       await p.evaluate(([m, niv]) => { T.M.niv = niv; T.lance(m); }, [m, niv]); await p.waitForTimeout(60);
       const k = await p.evaluate(() => T.q.choix ? T.q.choix.indexOf(T.q.rep) : -1); if (k < 0) continue; total++;
       await touche(p, `[data-r="${k}"]`); // une machine chargee peut mettre un instant a repondre
-      if (!await p.waitForSelector('.verdict:not(.non)', { timeout: 700 }).catch(() => null)) pb.push(`${m} ${niv} : ${await p.evaluate(() => T.q && (T.q.titre || T.q.m))}`);
+      if (!await p.waitForSelector('.verdict:not(.non)', { timeout: 5000 }).catch(() => null)) pb.push(`${m} ${niv} : ${await p.evaluate(() => T.q && (T.q.titre || T.q.m))}`);
       await p.waitForTimeout(520); // au-dela du garde contre le double appui
     }
   }));

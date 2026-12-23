@@ -2,11 +2,11 @@
 
 ## L'intention
 
-Le jeu s'adresse d'abord à un public adolescent, et reste agréable pour un adulte. L'habillage s'appelle "l'arène" : un terrain fermé, la nuit, une lueur électrique et l'intensité d'un manga de compétition. Chaque écran dit la même chose : le match se joue sur toi.
+Le jeu s'adresse d'abord à un public adolescent, et reste agréable pour un adulte. L'habillage s'appelle "l'arène" : un terrain fermé, la nuit noire, et l'intensité d'un manga de compétition. L'écran est une planche : cases, bulles, bruits dessinés. La lumière vient des regards et des auras. Chaque écran dit la même chose : le match se joue sur toi.
 
 Quatre principes :
 
-1. **La question d'abord.** Le spectacle entoure la carte. Le texte à lire reste sombre sur fond clair, sans effet.
+1. **La question d'abord.** Le spectacle entoure la carte. Le texte à lire reste clair sur fond sombre, sans effet.
 2. **La tension se voit.** Un moment qui compte plus change l'écran : fond sombre, rayons, grand titre, bord rouge.
 3. **La personne qui joue est le héros.** Son prénom est sur le maillot, son club donne les couleurs.
 4. **Parler à un grand.** Pas de mascotte, pas de ton enfantin, des phrases courtes.
@@ -21,9 +21,15 @@ Quatre principes :
 | Trame de points | profondeur de l'affiche et des fiches de réponse |
 | Lignes de vitesse | affiche de l'accueil, moments forts, but marqué, trophée |
 | Joueur de dos et son aura | affiche de l'accueil. L'aura grandit avec le rang, de "Ramasseur de balles" à "Légende du foot" |
+| Héros et rivale | deux personnages dessinés pour le jeu, de trois quarts : trait fin, menton pointu, iris détaillés, ombres hachurées, contour de lumière. Le héros : longues mèches noires aux pointes de la couleur du club, pansement sur la joue. La rivale : queue de cheval verte, cicatrice sur la joue. Six expressions chacun |
+| Aura | des flammes dégradées, du noir au blanc en passant par la couleur du club, rouges pour la rivale (violettes si le club est rouge). Elle grandit avec la série de bonnes réponses |
+| Trait d'encre et lettres usées | un coup de pinceau aux bords râpés sépare les cases, les bruits dessinés sont rayés |
+| Bulle et bruit dessiné | réaction après chaque réponse, accueil, buts |
+| Chapitre et épisode | un chapitre par jour de jeu sur l'accueil, un épisode par match de coupe, "À suivre..." à la fin |
 | Regard qui s'allume | affiche de l'accueil, moments forts, séries de bonnes réponses |
 | Face-à-face | avant chaque match de coupe et chaque choc de championnat : les deux maillots se percutent |
 | Écran brisé | but, victoire, question en or |
+| Éveil | une page entière à chaque nouveau rang |
 | Bandeau en travers | but, victoire, question en or |
 
 ## Les couleurs
@@ -49,6 +55,7 @@ Quatre principes :
 
 | Police | Usage |
 |---|---|
+| Dela Gothic One | grands titres, bruits dessinés, "But !", chapitres |
 | Barlow Condensed 800 italique | titres, boutons, scores, chiffres |
 | Barlow Condensed 700 | sous-titres, noms, textes dans les dessins |
 | Barlow 400 et 600 | tout ce qui se lit |
@@ -63,7 +70,9 @@ Le rythme est celui d'une page de manga : arrivée brève, arrêt net, choc.
 |---|---|---|
 | Nouvelle question | lame de lumière, blocs en cascade | 0,3 seconde |
 | Bonne réponse | éclair léger, une entaille et des traits partent du doigt | 0,4 seconde |
-| But | l'écran passe au noir, le ballon fonce, le bandeau tranche, puis tout se brise en éclats | 1,15 seconde |
+| But | trois cases claquent (le regard, la frappe, la rivale stupéfaite), le bandeau tranche, puis tout se brise en éclats | 1,65 seconde |
+| But adverse | la rivale surgit avec le score | 1,15 seconde |
+| Éveil, à chaque nouveau rang | le regard, le personnage et son aura, puis le nom du rang. Une touche le referme | 2,6 secondes |
 | Avant-match | les deux camps entrent de chaque côté, la foudre les sépare, "VS" claque | 0,65 seconde |
 | Moment fort | trois bandes, titre qui claque, rayons saccadés | 0,4 seconde, puis en boucle |
 | Série de 3, 5, 8, 12 ou 20 | le regard traverse l'écran | 1,05 seconde |

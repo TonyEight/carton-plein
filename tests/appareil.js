@@ -28,8 +28,8 @@ async function mouvement(dit) {
   await p.evaluate(() => { T.lance('carriere'); for (let i = 0; i < 3; i++) { T.fin(true); document.querySelector('#suite').click(); } }); dit(await p.evaluate(() => T.combo === 3 && !!document.querySelector('.carte.zone .combo')), 'la serie de bonnes reponses s\'affiche'); await p.evaluate(() => T.fin(false, 'x')); dit(await p.evaluate(() => T.combo === 0), 'une erreur arrete la serie');
   await p.evaluate(() => { T.lance('carriere'); for (let i = 0; i < 3; i++) { T.fin(true); if (i < 2) document.querySelector('#suite').click(); } }); dit(await p.evaluate(() => !!document.querySelector('.eclat.serieE .regard')), 'le regard n\'apparait pas a la troisieme bonne reponse');
   await p.evaluate(() => { T.commence('cm', 'France'); T.M.coupe.fort = [1]; T.M.coupe.vu = 0; }); dit(await p.evaluate(() => /France contre /.test(document.querySelector('.face').getAttribute('aria-label'))), 'le face a face n\'annonce pas les deux equipes'); await p.evaluate(() => { T.joue(); T.fin(true); }); dit(await p.evaluate(() => document.querySelectorAll('.eclat.avecB .verre path').length > 8), 'le but ne brise pas l\'ecran');
-  const flamme = xp => p.evaluate(xp => { T.M.xp = xp; T.accueil(); return document.querySelector('.f2').getBBox().width; }, xp); dit(await flamme(0) < await flamme(40000) - 40, 'l\'aura ne grandit pas avec le rang');
-  await pause(p, 1400); dit(await compte(p) === 0, 'les effets se retirent de la page');
+  const flamme = xp => p.evaluate(xp => { T.M.xp = xp; T.accueil(); return document.querySelector('.affiche1 .f2').getBoundingClientRect().width; }, xp); dit(await flamme(0) < await flamme(40000) - 40, 'l\'aura ne grandit pas avec le rang');
+  await pause(p, 1900); dit(await compte(p) === 0, 'les effets se retirent de la page');
   dit(await p.evaluate(() => { const l = [...document.styleSheets].flatMap(s => [...s.cssRules]).filter(r => r.type === CSSRule.KEYFRAMES_RULE); return l.length > 10; }), 'les animations sont chargees');
   await nav.close(); erreurs.forEach(e => dit(false, e));
 }
