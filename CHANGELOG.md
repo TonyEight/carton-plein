@@ -4,6 +4,12 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 ## 2026-12-23
 
+### Les personnages prennent la parole
+
+- **Plus de 260 répliques**, contre une trentaine : une phrase ne revient qu'une fois toutes les autres du même moment passées, même d'un jour à l'autre.
+- **Liées au match** : égalisation, avance, remontée, dernière minute, finale, revanche ou série interrompue.
+- **Une rivale qui évolue** : elle prend le joueur de haut, puis le respecte à mesure qu'il monte en rang.
+
 ### La planche, l'arène passe en manga
 
 - **Nuit noire** : les cartes et les fonds s'assombrissent, la lumière vient des regards et des auras.

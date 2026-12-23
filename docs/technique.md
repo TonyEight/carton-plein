@@ -284,6 +284,7 @@ Chaque geste de `gestes.json` décrit des positions clés entre 0 (début) et 1 
 | `carton-plein-temps` | temps de jeu, voir [Le temps de jeu](#le-temps-de-jeu) |
 | `carton-plein-parent` | réglages de l'espace parent, voir [L'espace parent](#lespace-parent) |
 | `carton-plein-partie` | partie interrompue, voir [La résistance aux pannes](#la-résistance-aux-pannes) |
+| `carton-plein-voix` | répliques déjà dites, par moment du jeu : `{ok: [3, 11]}`. Relue avec contrôle, sans effet sur la progression |
 | `carton-plein-avant` | état avant le dernier changement important : `{date, m}` |
 
 | Champ | Format | Dans la carte |

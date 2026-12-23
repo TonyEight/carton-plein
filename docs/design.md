@@ -22,6 +22,7 @@ Quatre principes :
 | Lignes de vitesse | affiche de l'accueil, moments forts, but marqué, trophée |
 | Joueur de dos et son aura | affiche de l'accueil. L'aura grandit avec le rang, de "Ramasseur de balles" à "Légende du foot" |
 | Héros et rivale | deux personnages dessinés pour le jeu, de trois quarts : trait fin, menton pointu, iris détaillés, ombres hachurées, contour de lumière. Le héros : longues mèches noires aux pointes de la couleur du club, pansement sur la joue. La rivale : queue de cheval verte, cicatrice sur la joue. Six expressions chacun |
+| Répliques | courtes, moins de 45 signes en jeu, avec une image ou une pointe d'humour. Une bonne réponse ne reçoit jamais un simple bravo, une erreur donne envie de rejouer. La rivale provoque sans rabaisser. Une phrase ne revient qu'une fois toutes les autres du même moment passées |
 | Aura | des flammes dégradées, du noir au blanc en passant par la couleur du club, rouges pour la rivale (violettes si le club est rouge). Elle grandit avec la série de bonnes réponses |
 | Trait d'encre et lettres usées | un coup de pinceau aux bords râpés sépare les cases, les bruits dessinés sont rayés |
 | Bulle et bruit dessiné | réaction après chaque réponse, accueil, buts |
