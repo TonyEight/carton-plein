@@ -1,7 +1,7 @@
 // Parcours complets : cadeau, hors reseau, defi entre copains, carte de joueur, retour en arriere, reprise d'une competition
 const fs = require('fs'), os = require('os'), http = require('http'), path = require('path');
 const { chromium, devices } = require('playwright');
-const { ouvre, bilan } = require('./outils');
+const { ouvre, bilan, deballe } = require('./outils');
 const racine = path.join(__dirname, '..'), lis = f => fs.readFileSync(path.join(racine, f), 'utf8'), pause = (p, t = 560) => p.waitForTimeout(t);
 
 async function horsReseau(dit) {
@@ -11,7 +11,7 @@ async function horsReseau(dit) {
   const nav = await chromium.launch(), c = await nav.newContext(devices['Pixel 7']), p = await c.newPage();
   await p.goto(url + '#pour=Test'); await p.evaluate(() => navigator.serviceWorker.ready); await pause(p, 900); await p.reload();
   dit((await p.innerText('h1')).includes('Test'), 'le cadeau porte le prenom');
-  await p.click('#boite'); await pause(p); await p.click('#entre'); await pause(p); await p.click('#go'); await pause(p);
+  await deballe(p); await pause(p); await p.click('#go'); await pause(p);
   dit(await p.locator('.hero').count() === 1, 'le cadeau mene a l\'accueil');
   srv.closeAllConnections(); srv.close(); await c.setOffline(true); await p.reload(); await pause(p, 300);
   dit((await p.innerText('h1')).includes('Test'), 'le jeu s\'ouvre sans reseau et garde la progression');

@@ -42,7 +42,7 @@ async function morts(largeur) {
 async function doubles() {
   const { nav, onglet, erreurs } = await ouvre(), pb = [];
   const cas = [
-    ['le cadeau montre sa surprise', '', '#boite', '!!document.querySelector("#boite.ouvert")', { accueilli: false }, '#pour=Test'],
+    ['le cadeau commence par la plage', '', '#pas', '!!document.querySelector(".nuit.vu #pas[hidden]")', { accueilli: false }, '#pour=Test'],
     ['la coupe ne choisit pas une equipe', 'T.competitions()', '[data-c=c1]', '!T.M.coupe'],
     ['le championnat ne choisit pas une equipe', 'T.competitions();document.querySelector("[data-oa=champ]").click()', '[data-c=POR]', '!T.M.coupe'],
     ['tout effacer demande une confirmation', 'T.reglages("zero")', '[data-zero=tout]', 'T.M.xp===500', { xp: 500 }],

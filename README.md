@@ -30,7 +30,7 @@ Il réunit 1 250 joueurs avec leur carrière, 206 clubs, 61 gestes animés, 184 
 
 - **En ligne**, sur téléphone ou ordinateur : [tonyeight.github.io/carton-plein](https://tonyeight.github.io/carton-plein/). Après une première visite, le jeu marche aussi sans réseau et peut s'ajouter à l'écran d'accueil.
 - **Avec un fichier**, sur ordinateur : télécharger [`index.html`](index.html) et l'ouvrir. Tout est dedans : données, dessins, polices et sons.
-- **En cadeau** : ajouter `#pour=Prénom` à l'adresse affiche un paquet à ouvrir. `&de=Nom` ajoute une signature. Le prénom est lisible dans le lien : mieux vaut l'envoyer en privé.
+- **En cadeau** : ajouter `#pour=Prénom` à l'adresse ouvre le jeu sur une nuit de Noël à jouer, qui se revoit ensuite depuis la vitrine. `&de=Nom` ajoute une signature. Le prénom est lisible dans le lien : mieux vaut l'envoyer en privé.
 
 ## Vie privée
 

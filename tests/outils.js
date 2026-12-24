@@ -5,7 +5,7 @@ const { chromium, devices } = require('playwright');
 const EXPOSE = ['creeLec', 'creeOeil', 'creeHJ', 'LEC', 'MODES', 'COMPS', 'SUCCES', 'CHAP', 'EXOS', 'REGLES', 'SIGN', 'NIV', 'VIT', 'EP', 'RANGS', 'ZERO', 'BASE', 'DEFIS', 'LIBE', 'CIBLE', 'VUES', 'D',
   'N', 'eclair', 'enjeu', 'choisitQ', 'catalogue', 'clesAlbum', 'lance', 'fin', 'commence', 'joue', 'choisit', 'tirs', 'tableau', 'importe', 'range', 'deplie', 'motif', 'litImage', 'creeCarte', 'dessineCarte', 'cleH', 'listeC', 'points', 'PROG',
   'moteur', 'composer', 'DOSE', 'SONS', 'effet', 'ambiance', 'musique', 'annonce', 'ajouteTemps', 'bilanTemps', 'lisTemps', 'duree', 'installe', 'autorise', 'bandes',
-  'accueil', 'competitions', 'quiz', 'ecole', 'espace', 'ESPACES', 'ouvreJeu', 'attente', 'album', 'vitrine', 'reglages', 'partage', 'infos', 'lienDefi', 'SIG', 'pannes', 'coupeOk', 'remplit', 'lisPartie', 'question', 'garde', 'copie', 'envoie', 'reve', 'route', 'tire', 'heros1', 'parent', 'lisPar', 'surveille', 'isoJ', 'finSem', 'reprendPartie', 'passe', 'panneauP'];
+  'accueil', 'competitions', 'quiz', 'ecole', 'espace', 'ESPACES', 'ouvreJeu', 'attente', 'album', 'vitrine', 'reglages', 'partage', 'infos', 'lienDefi', 'SIG', 'pannes', 'coupeOk', 'remplit', 'lisPartie', 'question', 'garde', 'copie', 'envoie', 'reve', 'route', 'tire', 'heros1', 'parent', 'lisPar', 'surveille', 'isoJ', 'finSem', 'reprendPartie', 'passe', 'panneauP', 'cadeau'];
 
 function expose(html, avant = '') {
   const i = html.lastIndexOf('habille();try{if(!saine');
@@ -49,9 +49,12 @@ const centre = (p, sel) => p.evaluate(s => {
 }, sel);
 const touche = async (p, sel) => { const c = await centre(p, sel); if (!c) throw new Error('introuvable : ' + sel); await p.touchscreen.tap(...c); return c; };
 
+/* deroule l'ouverture du cadeau, bouton apres bouton, jusqu'a l'entree du jeu */
+const deballe = p => p.evaluate(async () => { for (let i = 0; i < 400 && !document.querySelector('#entre'); i++) { const b = document.querySelector('#pas'); if (b && !b.hidden) b.click(); await new Promise(o => setTimeout(o, 250)); } document.querySelector('#entre').click(); });
+
 function bilan(nom, problemes, details = '') {
   console.log(`${problemes.length ? 'ECHEC' : 'ok'}  ${nom}${details ? ' : ' + details : ''}`);
   problemes.slice(0, 30).forEach(x => console.log('   - ' + x));
   if (problemes.length) process.exitCode = 1;
 }
-module.exports = { expose, ouvre, touche, centre, bilan };
+module.exports = { expose, ouvre, touche, centre, bilan, deballe };
