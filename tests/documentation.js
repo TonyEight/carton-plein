@@ -6,6 +6,7 @@ const DOCS = ['README.md', ...fs.readdirSync(path.join(racine, 'docs')).filter(f
 const ancre = t => t.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-');
 const pb = [], D = JSON.parse(lis('build/donnees.json')), readme = lis('README.md'); let n = 0;
 for (const c of [D.joueurs.length, D.clubs.length + D.fiches.length, D.geste.length, D.arb.length]) { n++; if (!readme.includes(String(c).replace(/(\d)(\d{3})$/, '$1 $2') + ' ')) pb.push(`chiffre absent du README : ${c}`); }
+n++; if (!/>Version \d+\.\d+\.\d+</.test(lis('index.html'))) pb.push('index.html sans numero de version');
 n++; if (fs.statSync(path.join(racine, 'index.html')).size > 1.25e6) pb.push('index.html depasse 1,25 Mo');
 for (const doc of DOCS) {
   const texte = lis(doc);

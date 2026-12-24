@@ -35,6 +35,18 @@ python3 -I build/construire.py sources
 
 Le script s'arrête sur une incohérence (score, nom en double, joueur inconnu). Les bases évoluent : relire les changements de `build/donnees.json` avant de les garder.
 
+## Numéro de version
+
+Il s'affiche en bas des réglages. La construction compare la page à celle en ligne (`origin/main`) et choisit seule le numéro suivant :
+
+| Part de la page modifiée | Numéro | Exemple |
+|---|---|---|
+| moins de 0,1 % | correction | 1.0.0 devient 1.0.1 |
+| de 0,1 à 10 % | nouveauté | 1.0.1 devient 1.1.0 |
+| 10 % ou plus | refonte | 1.1.0 devient 2.0.0 |
+
+Le numéro avance une seule fois par mise en ligne, même après plusieurs constructions. Il ne bouge pas si le jeu n'a pas changé, par exemple pour une correction de la documentation. Avant de construire, `git fetch` met la comparaison à jour.
+
 ## Tester
 
 Il faut Node.js 20 ou plus récent. Les tests jouent au vrai jeu dans un navigateur, à la taille d'un téléphone.

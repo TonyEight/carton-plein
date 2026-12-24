@@ -2,8 +2,18 @@
 """Construit le jeu.
 python3 -I build/construire.py            assemble index.html avec le code et les donnees deja construites
 python3 -I build/construire.py sources    reconstruit d'abord donnees.json depuis les donnees ouvertes clonees"""
-import sys,os,re,csv,json,base64,unicodedata,collections,datetime
+import sys,os,re,csv,json,base64,unicodedata,collections,subprocess
 B=os.path.dirname(os.path.abspath(__file__))+'/'; sys.path.insert(0,B)
+def version(h):
+    """Numero du jeu : part de la page changee depuis la derniere mise en ligne (origin/main)."""
+    num=lambda t: [int(x) for m in re.findall(r'>Version (\d+)\.(\d+)\.(\d+)<',t) for x in m]
+    try: a=subprocess.run(['git','-C',B,'show','origin/main:index.html'],capture_output=True,check=True).stdout.decode('utf8')
+    except (OSError,subprocess.CalledProcessError): return num(open(B+'../index.html',encoding='utf8').read()) or [1,0,0]
+    v=num(a)
+    if not v: return [1,0,0]
+    x,y=(collections.Counter(re.split(r'[\n;{}\[\]]',t)) for t in (a,h.replace('__VERSION__','.'.join(map(str,v)))))
+    part=(sum((x-y).values())+sum((y-x).values()))/(sum(x.values())+sum(y.values()))
+    return v if not part else [v[0]+1,0,0] if part>=.1 else [v[0],v[1]+1,0] if part>=.001 else [v[0],v[1],v[2]+1]
 def page(js):
     h=open(B+'gabarit.html',encoding='utf8').read(); f=''
     for fam,pk,w,st in(('Barlow','barlow',400,'normal'),('Barlow','barlow',600,'normal'),('Barlow Condensed','barlow-condensed',700,'normal'),('Barlow Condensed','barlow-condensed',800,'italic')):
@@ -12,8 +22,9 @@ def page(js):
             f+=f"@font-face{{font-family:'{fam}';font-weight:{w};font-style:{st};font-display:swap;src:url(data:font/woff2;base64,{d}) format('woff2');unicode-range:{rg}}}\n"
     d=base64.b64encode(open(f'{B}polices/dela-gothic-one-latin-400-normal.woff2','rb').read()).decode()
     f+=f"@font-face{{font-family:'Dela Gothic One';font-weight:400;font-display:swap;src:url(data:font/woff2;base64,{d}) format('woff2')}}\n"
-    h=h.replace('/*POLICES*/',f).replace('"__DONNEES__"',js.replace('</','<\\/')).replace('"__SECOURS__"',open(B+'secours.json',encoding='utf8').read().strip()).replace('__DATE__',datetime.date.today().strftime('%d/%m/%Y'))
-    open(B+'../index.html','w',encoding='utf8').write(h); print('page',len(h.encode()))
+    h=h.replace('/*POLICES*/',f).replace('"__DONNEES__"',js.replace('</','<\\/')).replace('"__SECOURS__"',open(B+'secours.json',encoding='utf8').read().strip())
+    v='.'.join(map(str,version(h))); h=h.replace('__VERSION__',v)
+    open(B+'../index.html','w',encoding='utf8').write(h); print('page',len(h.encode()),'version',v)
 if len(sys.argv)<2: page(open(B+'donnees.json',encoding='utf8').read()); sys.exit()
 S=sys.argv[1].rstrip('/')+'/'
 import titres as T
