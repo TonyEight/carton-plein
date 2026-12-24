@@ -13,7 +13,8 @@ def version(h):
     if not v: return [1,0,0]
     x,y=(collections.Counter(re.split(r'[\n;{}\[\]]',t)) for t in (a,h.replace('__VERSION__','.'.join(map(str,v)))))
     part=(sum((x-y).values())+sum((y-x).values()))/(sum(x.values())+sum(y.values()))
-    return v if not part else [v[0]+1,0,0] if part>=.1 else [v[0],v[1]+1,0] if part>=.001 else [v[0],v[1],v[2]+1]
+    if not subprocess.run(['git','-C',B,'diff','--quiet','origin/main','--',':/',':(top,exclude)index.html']).returncode: return v
+    return [v[0]+1,0,0] if part>=.1 else [v[0],v[1]+1,0] if part>=.001 else [v[0],v[1],v[2]+1]
 def page(js):
     h=open(B+'gabarit.html',encoding='utf8').read(); f=''
     for fam,pk,w,st in(('Barlow','barlow',400,'normal'),('Barlow','barlow',600,'normal'),('Barlow Condensed','barlow-condensed',700,'normal'),('Barlow Condensed','barlow-condensed',800,'italic')):

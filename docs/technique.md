@@ -37,15 +37,20 @@ Le script s'arrête sur une incohérence (score, nom en double, joueur inconnu).
 
 ## Numéro de version
 
-Il s'affiche en bas des réglages. La construction compare la page à celle en ligne (`origin/main`) et choisit seule le numéro suivant :
+Il s'affiche en bas des réglages. À chaque commit, le hook `build/hooks/pre-commit` reconstruit le jeu, compare la page à celle en ligne (`origin/main`) et choisit le numéro suivant. Il s'active une fois par copie du dépôt :
+
+```bash
+git config core.hooksPath build/hooks
+```
+
 
 | Part de la page modifiée | Numéro | Exemple |
 |---|---|---|
-| moins de 0,1 % | correction | 1.0.0 devient 1.0.1 |
+| moins de 0,1 %, ou documentation seule | correction | 1.0.0 devient 1.0.1 |
 | de 0,1 à 10 % | nouveauté | 1.0.1 devient 1.1.0 |
 | 10 % ou plus | refonte | 1.1.0 devient 2.0.0 |
 
-Le numéro avance une seule fois par mise en ligne, même après plusieurs constructions. Il ne bouge pas si le jeu n'a pas changé, par exemple pour une correction de la documentation. Avant de construire, `git fetch` met la comparaison à jour.
+Le numéro avance une seule fois par mise en ligne, même après plusieurs commits. Un changement fait depuis le site de GitHub ne passe pas par le hook.
 
 ## Tester
 

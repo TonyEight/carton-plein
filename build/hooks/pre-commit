@@ -1,0 +1,3 @@
+#!/bin/sh
+# Reconstruit le jeu et son numero de version a chaque commit
+python3 -B -I build/construire.py && git add index.html
