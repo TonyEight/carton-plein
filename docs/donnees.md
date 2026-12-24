@@ -122,9 +122,10 @@ Le niveau `t` va de 1 (très connu) à 3 (rare). Pour les joueurs, il vient d'un
 | Champions nationaux et titres des sélections | recoupés avec d'autres bases ouvertes |
 | Vainqueurs et scores des finales de Ligue des champions | cohérence vérifiée par le script |
 | Citations du mode extrême | recherchées une par une |
-| Nouveautés d'arbitrage 2026-2027 | recoupées en ligne |
-| Buteurs des finales de Ligue des champions, coupes C2 et C3, Coupe de France avant 2026 | rédigés sans second contrôle |
-| Fiches tactiques, conseils, histoires des gestes, leçons, règles d'arbitrage classiques | rédigés sans second contrôle |
+| Règles d'arbitrage | relues, points sensibles comparés aux [Lois du jeu 2026-2027](https://downloads.theifab.com/downloads/lois-du-jeu-202627-pages-simples?l=fr) |
+| Buteurs des finales de Ligue des champions, coupes C2 et C3, Coupe de France | comparés à Wikipédia |
+| Anecdotes des joueurs et histoires des gestes | recoupées en ligne pour la plupart ; une dizaine, sur les jeunes joueurs, reste sans source |
+| Fiches tactiques, conseils, leçons | relus, sans source externe |
 
 Une erreur se corrige dans le fichier saisi, puis par une nouvelle construction.
 
