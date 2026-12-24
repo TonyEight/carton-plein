@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banniere.png" width="100%" alt="Carton plein : plus de 50 ans de football à deviner, à arbitrer et à comprendre. Un joueur de dos, un point d'interrogation sur son maillot.">
+  <img src="docs/images/banniere.jpg" width="100%" alt="Carton plein : plus de 50 ans de football à deviner, à arbitrer et à comprendre. Un joueur de dos, un point d'interrogation sur son maillot.">
 </p>
 
 <p align="center">
@@ -11,7 +11,7 @@
 Il est gratuit et en français. Il ne demande ni compte ni installation, n'affiche aucune publicité et n'envoie aucune donnée.
 
 <p align="center">
-  <img src="docs/images/ecrans.png" width="100%" alt="Quatre écrans du jeu : retrouver un joueur par ses maillots, reconnaître un geste animé, vivre un moment fort en Coupe du monde, trouver le partenaire libre.">
+  <img src="docs/images/ecrans.jpg" width="100%" alt="Quatre écrans du jeu : retrouver un joueur par ses maillots, reconnaître un geste animé, vivre un moment fort en Coupe du monde, trouver le partenaire libre.">
 </p>
 
 ## Ce qu'on peut y faire
@@ -24,19 +24,7 @@ Il est gratuit et en français. Il ne demande ni compte ni installation, n'affic
 
 Trois niveaux, un chrono réglable et un mode grand texte permettent de jouer à tout âge.
 
-<p align="center">
-  <img src="docs/images/chiffres.png" width="100%" alt="21 jeux de questions, 18 compétitions, 1 250 joueurs, 206 clubs, 61 gestes animés, 2 211 vignettes.">
-</p>
-
-| En détail | |
-|---|---|
-| Jeux de questions | 21, plus les tirs au but |
-| Compétitions | 18 : 3 coupes, 7 championnats, 8 défis |
-| Joueurs et clubs | 1 250 joueurs avec leur carrière, 206 clubs avec leur fiche |
-| Gestes techniques | 61, animés |
-| Arbitrage | 184 situations et règles, 13 signaux |
-| Tactique | 219 exercices en 7 chapitres |
-| Album | 2 211 vignettes |
+Il réunit 1 250 joueurs avec leur carrière, 206 clubs, 61 gestes animés, 184 situations et règles d'arbitrage, et plus de 200 exercices de tactique.
 
 ## Jouer
 
@@ -56,13 +44,11 @@ Le détail se trouve dans [Sécurité et vie privée](docs/technique.md#sécurit
 
 | Document | Pour savoir |
 |---|---|
-| [Documentation fonctionnelle](docs/fonctionnel.md) | ce que fait le jeu : écrans, règles, points, compétitions, réglages |
-| [Documentation technique](docs/technique.md) | comment il est construit, et comment le modifier |
-| [Données](docs/donnees.md) | le format de chaque fichier et ce qui a été vérifié |
+| [Fonctionnement](docs/fonctionnel.md) | les règles, les points, les compétitions, l'espace parent |
+| [Technique](docs/technique.md) | construire, modifier, tester et mettre en ligne |
+| [Données](docs/donnees.md) | le format des fichiers et ce qui a été vérifié |
+| [Design](docs/design.md) | les principes graphiques |
 | [Sources et licences](docs/licences.md) | d'où viennent les données, et ce que l'on peut en faire |
-| [Design](docs/design.md) | les couleurs, la typographie et les principes graphiques |
-| [Tests](docs/tests.md) | ce qui est vérifié, et comment lancer les tests |
-| [Journal des changements](CHANGELOG.md) | ce qui a changé, et quand |
 
 ## Modifier le jeu
 
@@ -75,7 +61,7 @@ Il faut Python 3.9 ou plus récent, sans rien installer d'autre.
    python3 -I build/construire.py
    ```
 
-3. Lancer les [tests](docs/tests.md).
+3. Lancer les [tests](docs/technique.md#tester).
 
 `index.html` est un fichier produit : une modification faite directement dedans disparaît à la construction suivante. Pour changer les données, suivre [Construire le jeu](docs/technique.md#construire-le-jeu).
 

@@ -1,10 +1,5 @@
 # Sources et licences
 
-- [Les sources](#les-sources)
-- [Ce que l'on peut réutiliser](#ce-que-lon-peut-réutiliser)
-- [Les noms et les marques](#les-noms-et-les-marques)
-- [Licence MIT de Ballon d'ata](#licence-mit-de-ballon-data)
-
 Les mêmes crédits figurent dans le jeu, en bas de l'écran "Règles et sources".
 
 ## Les sources

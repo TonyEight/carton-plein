@@ -1,12 +1,5 @@
 # Données
 
-- [Vue d'ensemble](#vue-densemble)
-- [Fichiers saisis](#fichiers-saisis)
-- [Données finales](#données-finales)
-- [Conventions](#conventions)
-- [Niveau de vérification](#niveau-de-vérification)
-- [Sources et licences](#sources-et-licences)
-
 ## Vue d'ensemble
 
 Le jeu croise des bases ouvertes, clonées dans `sources/`, et des fichiers saisis à la main dans `build/`. `build/construire.py` les assemble dans `build/donnees.json`.
@@ -21,26 +14,26 @@ Les fichiers `.txt` contiennent une entrée par ligne, avec des champs séparés
 
 Une carrière est une suite de passages séparés par `;`. Un passage s'écrit `Club début-fin`. Une fin vide signale un club actuel, une seule année un passage court, et ` p` un prêt.
 
-| Fichier | Entrées | Champs |
-|---|---|---|
-| `legendes.txt` | 226 | nom, pays, poste (`G`, `D`, `M`, `A`), carrière |
-| `carrieres.txt` | 342 | nom, pays, poste, année de naissance, notoriété, carrière |
-| `transferts.txt` | 109 | nom, passages à ajouter à la suite |
-| `jeunes.txt` | 61 | nom, pays, poste détaillé, ligne, année de naissance, carrière, fait marquant |
-| `iconiques.txt` | 93 | nom, un mot, une phrase (entre guillemets si c'est une citation), l'histoire |
+| Fichier | Champs |
+|---|---|
+| `legendes.txt` | nom, pays, poste (`G`, `D`, `M`, `A`), carrière |
+| `carrieres.txt` | nom, pays, poste, année de naissance, notoriété, carrière |
+| `transferts.txt` | nom, passages à ajouter à la suite |
+| `jeunes.txt` | nom, pays, poste détaillé, ligne, année de naissance, carrière, fait marquant |
+| `iconiques.txt` | nom, un mot, une phrase (entre guillemets si c'est une citation), l'histoire |
 
 ### Clubs et championnats
 
-| Fichier | Entrées | Champs |
-|---|---|---|
-| `clubs.txt` | 206 | nom, pays, couleurs en toutes lettres, stade, surnom, deux couleurs |
-| `couleurs.txt` | 139 | nom, deux couleurs, pour les clubs sans fiche |
-| `ligues.txt` | 7 | code du championnat, clubs séparés par des virgules |
-| `clubs_saisons.txt` | 114 | `nom d'origine=nom du jeu`, pour les classements |
-| `saisons.json` | 314 | par championnat puis par année : trois premiers, buts du champion, nombre d'équipes, fiabilité du total |
-| `finales.txt` | 57 | finales de Ligue des champions : année, vainqueur, finaliste, score, tirs au but, ville, buteurs des deux équipes, détail |
-| `mls.txt` | 31 | finales de MLS : année, vainqueur, finaliste, score, tirs au but |
-| `titres.py` | | palmarès des championnats, des coupes d'Europe, de la Coupe de France et des sélections |
+| Fichier | Champs |
+|---|---|
+| `clubs.txt` | nom, pays, couleurs en toutes lettres, stade, surnom, deux couleurs |
+| `couleurs.txt` | nom, deux couleurs, pour les clubs sans fiche |
+| `ligues.txt` | code du championnat, clubs séparés par des virgules |
+| `clubs_saisons.txt` | `nom d'origine=nom du jeu`, pour les classements |
+| `saisons.json` | par championnat puis par année : trois premiers, buts du champion, nombre d'équipes, fiabilité du total |
+| `finales.txt` | finales de Ligue des champions : année, vainqueur, finaliste, score, tirs au but, ville, buteurs des deux équipes, détail |
+| `mls.txt` | finales de MLS : année, vainqueur, finaliste, score, tirs au but |
+| `titres.py` | palmarès des championnats, des coupes d'Europe, de la Coupe de France et des sélections |
 
 ### Traductions et divers
 
@@ -54,11 +47,9 @@ Une carrière est une suite de passages séparés par `;`. Un passage s'écrit `
 
 ### tactiques.json
 
-23 systèmes de jeu : `nom`, `schema` (par exemple `4-3-3`), `an`, `exemple`, `indices` (cinq, du plus vague au plus précis), `fiche`.
+Un système de jeu par entrée : `nom`, `schema` (par exemple `4-3-3`), `an`, `exemple`, `indices` (cinq, du plus vague au plus précis), `fiche`.
 
 ### gestes.json
-
-61 gestes.
 
 | Champ | Sens |
 |---|---|
@@ -77,38 +68,38 @@ Une position clé commence par l'instant, de 0 à 1. En vue du ciel, elle contin
 
 ### arbitre.json
 
-184 entrées, sous forme de listes : question, réponse, mauvaises réponses, explication, niveau, titre court, genre. Le genre vaut `s` pour une règle à connaître et `v` pour un vrai ou faux. Sans genre, c'est une décision à prendre. Les 13 signaux sont dessinés dans le code (`SIGN`).
+Des listes : question, réponse, mauvaises réponses, explication, niveau, titre court, genre. Le genre vaut `s` pour une règle à connaître et `v` pour un vrai ou faux. Sans genre, c'est une décision à prendre. Les signaux sont dessinés dans le code (`SIGN`).
 
 ### ecole.json
 
-| Clé | Entrées | Contenu |
-|---|---|---|
-| `postes` | 14 | nom, numéro, position, rôle, exemples de joueurs |
-| `scenes` | 47 | un choix de jeu : `id`, chapitre `ch`, titre `mot`, question `q`, coéquipiers `b`, adversaires `r`, ballon `ball`, quatre options `o` dont la première est la bonne, déplacements `av`, flèches `fl`, explication `ex` |
-| `sys` | 12 | système et description |
-| `tacq` | 16 | titre, question, réponse, trois mauvaises réponses, explication |
-| `mots` | 41 | mot, définition, précision |
+| Clé | Contenu |
+|---|---|
+| `postes` | nom, numéro, position, rôle, exemples de joueurs |
+| `scenes` | un choix de jeu : `id`, chapitre `ch`, titre `mot`, question `q`, coéquipiers `b`, adversaires `r`, ballon `ball`, quatre options `o` dont la première est la bonne, déplacements `av`, flèches `fl`, explication `ex` |
+| `sys` | système et description |
+| `tacq` | titre, question, réponse, trois mauvaises réponses, explication |
+| `mots` | mot, définition, précision |
 
 ## Données finales
 
 `donnees.json` contient un objet. Les noms sont courts car il est inclus dans la page.
 
-| Clé | Entrées | Contenu |
-|---|---|---|
-| `joueurs` | 1 250 | `n` nom, `p` pays, `o` poste, `a` année de naissance, `t` niveau, `b` Ballon d'Or (classements, meilleure place, année), `m` Coupe du monde (éditions, buts avant 2026, buts en 2026), `c` carrière |
-| `clubs` | 64 | clubs titrés : fiche et palmarès (`l` championnat, `c1` à `c4` coupes d'Europe, `cf` Coupe de France) |
-| `fiches` | 142 | autres clubs : `co` couleurs, `s` stade, `su` surnom |
-| `sel` | 36 | sélections : `z` continent, `w` Coupe du monde, `eu` Europe, `ca` Copa América, `af` Afrique, `f` finales perdues, `d` demi-finales, `bt` meilleur buteur |
-| `tac` | 23 | systèmes de jeu |
-| `onze` | 76 | onze de demi-finales et de finales de Coupe du monde, avec les remplaçants |
-| `matchs` | 177 | matchs à élimination directe de Coupe du monde et de Championnat d'Europe, avec les buteurs |
-| `coul` | 278 | couleurs des maillots |
-| `c1`, `mlsc` | 57 et 31 | finales de Ligue des champions et de MLS |
-| `ligues`, `saisons`, `titres` | 7, 314 et 11 | clubs, classements et vainqueurs |
-| `bo`, `ed` | 56 et 15 | podiums du Ballon d'Or, éditions de la Coupe du monde |
-| `jeunes`, `ico` | 61 et 93 | jeunes joueurs, mode extrême |
-| `geste`, `arb`, `eco` | 61, 184 et 5 | contenus de `gestes.json`, `arbitre.json` et `ecole.json` |
-| `qr` | | code à scanner |
+| Clé | Contenu |
+|---|---|
+| `joueurs` | `n` nom, `p` pays, `o` poste, `a` année de naissance, `t` niveau, `b` Ballon d'Or (classements, meilleure place, année), `m` Coupe du monde (éditions, buts avant 2026, buts en 2026), `c` carrière |
+| `clubs` | clubs titrés : fiche et palmarès (`l` championnat, `c1` à `c4` coupes d'Europe, `cf` Coupe de France) |
+| `fiches` | autres clubs : `co` couleurs, `s` stade, `su` surnom |
+| `sel` | sélections : `z` continent, `w` Coupe du monde, `eu` Europe, `ca` Copa América, `af` Afrique, `f` finales perdues, `d` demi-finales, `bt` meilleur buteur |
+| `tac` | systèmes de jeu |
+| `onze` | onze de demi-finales et de finales de Coupe du monde, avec les remplaçants |
+| `matchs` | matchs à élimination directe de Coupe du monde et de Championnat d'Europe, avec les buteurs |
+| `coul` | couleurs des maillots |
+| `c1`, `mlsc` | finales de Ligue des champions et de MLS |
+| `ligues`, `saisons`, `titres` | clubs, classements et vainqueurs |
+| `bo`, `ed` | podiums du Ballon d'Or, éditions de la Coupe du monde |
+| `jeunes`, `ico` | jeunes joueurs, mode extrême |
+| `geste`, `arb`, `eco` | contenus de `gestes.json`, `arbitre.json` et `ecole.json` |
+| `qr` | code à scanner |
 
 Le niveau `t` va de 1 (très connu) à 3 (rare). Pour les joueurs, il vient d'un score de notoriété : classements au Ballon d'Or, matchs et buts en Coupe du monde, présence dans la liste des légendes.
 
@@ -137,6 +128,4 @@ Le niveau `t` va de 1 (très connu) à 3 (rare). Pour les joueurs, il vient d'un
 
 Une erreur se corrige dans le fichier saisi, puis par une nouvelle construction.
 
-## Sources et licences
-
-La liste des sources, leurs licences et leurs conditions sont dans [Sources et licences](licences.md).
+Les sources et leurs conditions sont dans [Sources et licences](licences.md).
