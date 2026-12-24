@@ -24,7 +24,9 @@ const STYLE = `<style>body{margin:0;background:none}body::before,body::after{dis
   await p.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode())]));
   for (const [id, nom] of [['ban', 'banniere'], ['jou', 'jouer'], ['chi', 'chiffres'], ['ecr', 'ecrans']]) { await p.locator('#' + id).screenshot({ path: path.join(sortie, nom + '.png'), omitBackground: true }); console.log('image   ' + nom + '.png'); }
   /* les icones d'installation, tirees du dessin build/icone.svg */
-  const svg = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(racine, 'build', 'icone.svg')).toString('base64');
-  for (const [nom, t] of [['icone', 180], ['icone-192', 192], ['icone-512', 512]]) { const i = await nav.newPage({ viewport: { width: t, height: t } }); await i.setContent(`<body style="margin:0"><img src="${svg}" width="${t}" height="${t}" style="display:block">`); await i.evaluate(() => document.images[0].decode()); await i.screenshot({ path: path.join(racine, nom + '.png') }); await i.close(); console.log('image   ' + nom + '.png'); }
+  const dessin = fs.readFileSync(path.join(racine, 'build', 'icone.svg'), 'utf8'), adresse = x => 'data:image/svg+xml;base64,' + Buffer.from(x).toString('base64');
+  // icone-ronde garde une marge : Android la decoupe en rond
+  const svgs = nom => adresse(nom === 'icone-ronde' ? dessin.replace('viewBox="0 0 1000 1000"', 'viewBox="-90 -90 1180 1180"') : dessin);
+  for (const [nom, t] of [['icone', 180], ['icone-192', 192], ['icone-512', 512], ['icone-ronde', 512]]) { const i = await nav.newPage({ viewport: { width: t, height: t } }); await i.setContent(`<body style="margin:0"><img src="${svgs(nom)}" width="${t}" height="${t}" style="display:block">`); await i.evaluate(() => document.images[0].decode()); await i.screenshot({ path: path.join(racine, nom + '.png') }); await i.close(); console.log('image   ' + nom + '.png'); }
   await nav.close();
 })();

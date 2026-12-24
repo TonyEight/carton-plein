@@ -2,7 +2,7 @@
 // Garde une copie du jeu pour jouer sans reseau.
 // Le reseau passe en premier. S'il ne repond pas en 2,5 secondes, la copie s'affiche et la mise a jour se fait en arriere-plan.
 // Une reponse en erreur ou une page incomplete ne remplace jamais la copie.
-const C = 'carton-plein', FICHIERS = ['./', 'carton.webmanifest', 'icone.png', 'icone-192.png', 'icone-512.png'];
+const C = 'carton-plein', FICHIERS = ['./', 'carton.webmanifest', 'icone.png', 'icone-192.png', 'icone-512.png', 'icone-ronde.png'];
 const estJeu = async r => { const t = await r.text(); return t.includes('id="donnees"') && t.trimEnd().endsWith('</html>'); };
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(FICHIERS))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));

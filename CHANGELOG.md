@@ -10,7 +10,7 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 - **Son histoire** : cinq pages à débloquer en gagnant des duels, à relire dans la vitrine. Trois succès de plus.
 - **La zone** : trois bonnes réponses de suite donnent des points x1,5, puis x2 à partir de cinq.
 - **Rythme** : le bouton "Question suivante" reste toujours visible.
-- **Icône** : un carton jaune se déchire sur un regard dont l'iris est un ballon.
+- **Icône** : un retourné acrobatique devant un ballon géant, aux couleurs des deux cartons.
 - **Correction** : en enchaînant vite, la question suivante pouvait s'afficher déjà défilée.
 
 ### Les personnages prennent la parole
