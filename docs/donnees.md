@@ -42,7 +42,7 @@ Une carrière est une suite de passages séparés par `;`. Un passage s'écrit `
 | `clubs_fr.py` | nom français des clubs venus des bases ouvertes |
 | `pays.py` | nom français des pays et des villes |
 | `qr.txt` | code à scanner : largeur, puis tracé SVG |
-| `polices/` | polices Barlow et Dela Gothic One au format woff2, avec leurs licences |
+| `polices/` | polices Barlow et Dela Gothic One au format woff2, réduites aux lettres latines, avec leurs licences |
 | `gabarit.html`, `construire.py` | code du jeu et script de construction, voir [Documentation technique](technique.md) |
 
 ### tactiques.json

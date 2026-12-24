@@ -1,6 +1,6 @@
 # Documentation technique
 
-Un seul fichier `index.html` d'environ 1,3 Mo, en HTML, CSS et JavaScript sans bibliothèque. Données, polices et dessins sont dedans, et les sons sont créés par le navigateur.
+Un seul fichier `index.html` d'environ 1,2 Mo (400 Ko compressés), en HTML, CSS et JavaScript sans bibliothèque. Données, polices et dessins sont dedans, et les sons sont créés par le navigateur.
 
 | Chemin | Rôle |
 |---|---|
@@ -109,7 +109,26 @@ Pour une autre adresse, il faut les fichiers de la racine, puis adapter `ADR` da
 - **Scores et espace parent** : une personne qui sait modifier la mémoire de son navigateur peut les changer.
 - **Dépôt** : `documentation.js` refuse les adresses mail, les chemins personnels et les prénoms dans les liens.
 
+## Sobriété
+
+Le jeu suit les bases du [référentiel général d'écoconception (RGESN 2024)](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/). Ce n'est pas un audit complet.
+
+| Critères | Ce que fait le jeu |
+|---|---|
+| Poids et requêtes (6.1, 6.7) | une page, au même endroit que toutes ses ressources. `documentation.js` refuse une page de plus de 1,25 Mo |
+| Cache et compression (6.2, 6.3) | une copie reste sur l'appareil, GitHub Pages compresse l'envoi |
+| Services tiers et données (1.6, 2.10) | aucun service tiers, aucune donnée collectée |
+| Terminaux et réseau (2.2 à 2.5) | jouable sans connexion, dès 320 pixels de large |
+| Polices (4.8) | trois familles, réduites aux caractères utiles |
+| Images (5.1) | dessins vectoriels, aucune vidéo |
+| Animations et sons (4.1, 4.6) | les flammes s'arrêtent après une dizaine de secondes. Tout se coupe dans les réglages |
+| Maîtrise de l'usage (4.13 à 4.15) | aucune notification, temps de jeu visible et limitable |
+
+**Deux écarts assumés** : la musique démarre au premier appui, et une partie des animations est décorative. Elles font l'ambiance du jeu.
+
+**L'hébergement (8.1 à 8.7)** dépend de GitHub et n'a pas été évalué.
+
 ## Dette connue
 
-- Le gabarit est un seul fichier, avec des lignes longues et quatre couches de style superposées.
+- Le gabarit est un seul fichier, avec des lignes longues. Un même élément peut y être stylé à plusieurs endroits.
 - Les transferts se mettent à jour à la main, à chaque période.

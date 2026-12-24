@@ -14,8 +14,8 @@ Les mêmes crédits figurent dans le jeu, en bas de l'écran "Règles et sources
 | [openfootball](https://github.com/openfootball) | classements des championnats, contrôle | CC0 |
 | [engsoccerdata](https://github.com/jalapic/engsoccerdata) | classements des championnats, contrôle | GPL 2 ou plus récente |
 | [Wikidata](https://www.wikidata.org) | carrières ajoutées, transferts, contrôle | CC0 |
-| [Barlow](https://github.com/jpt/barlow) | polices | [OFL 1.1](../build/polices/LICENSE-OFL.txt) |
-| [Dela Gothic One](https://github.com/syakuzen/DelaGothic) | police des grands titres | [OFL 1.1](../build/polices/LICENSE-OFL-dela.txt) |
+| [Barlow](https://github.com/jpt/barlow) | polices, réduites aux lettres latines | [OFL 1.1](../build/polices/LICENSE-OFL.txt) |
+| [Dela Gothic One](https://github.com/syakuzen/DelaGothic) | police des grands titres, réduite aux lettres latines | [OFL 1.1](../build/polices/LICENSE-OFL-dela.txt) |
 
 D'engsoccerdata et d'openfootball, le jeu reprend seulement des faits : classements, points et buts par saison. Aucun code de ces projets n'est utilisé.
 

@@ -52,18 +52,7 @@ Le détail se trouve dans [Sécurité et vie privée](docs/technique.md#sécurit
 
 ## Modifier le jeu
 
-Il faut Python 3.9 ou plus récent, sans rien installer d'autre.
-
-1. Changer le code dans `build/gabarit.html`.
-2. Reconstruire la page :
-
-   ```bash
-   python3 -I build/construire.py
-   ```
-
-3. Lancer les [tests](docs/technique.md#tester).
-
-`index.html` est un fichier produit : une modification faite directement dedans disparaît à la construction suivante. Pour changer les données, suivre [Construire le jeu](docs/technique.md#construire-le-jeu).
+Le code est dans `build/gabarit.html`. `python3 -I build/construire.py` produit ensuite `index.html`, sans rien installer d'autre que Python. La suite est dans la [documentation technique](docs/technique.md).
 
 ## Signaler une erreur
 
