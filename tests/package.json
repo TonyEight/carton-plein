@@ -4,7 +4,7 @@
   "license": "GPL-3.0-only",
   "description": "Tests automatiques de Carton plein, joues dans un vrai navigateur",
   "scripts": {
-    "test": "node boutons.js && node competitions.js && node questions.js && node parcours.js && node appareil.js && node robustesse.js && node parent.js && node affichage.js && node documentation.js",
+    "test": "node boutons.js && node competitions.js && node questions.js && node parcours.js && node appareil.js && node robustesse.js && node parent.js && node depannage.js && node affichage.js && node documentation.js",
     "webkit": "node webkit.js"
   },
   "devDependencies": {

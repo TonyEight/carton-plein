@@ -103,6 +103,13 @@ Tout est dans le `localStorage` du navigateur, sous des clés qui commencent par
 - **Carte de joueur** : changer son format demande un nouveau numéro de version dans `range`, et la lecture de l'ancien dans `deplie`. Les éléments y sont désignés par une empreinte de leur nom (`cleH`) : renommer un succès ou une vignette le fait perdre aux anciennes cartes.
 - **Défis entre copains** : le lien contient une signature du contenu (`SIG`). Après un ajout, les anciens liens affichent un avertissement.
 
+## La page de dépannage
+
+`depannage.html` ne dépend pas du jeu, et `sw.js` n'en garde pas de copie : une correction y arrive donc même chez une personne bloquée sur une ancienne version.
+
+- **Réparer** : la nouvelle page est reçue en entier avant de retirer la copie hors réseau. Si le réseau manque, rien ne change.
+- **Réinitialiser** : toutes les clés `carton-plein` partent, sauf `-parent` et `-temps`. Une nouvelle clé qui touche à l'espace parent doit être ajoutée à cette liste.
+
 ## Les codes de secours
 
 L'espace parent accepte 400 codes à usage unique. Le dépôt est public : il contient seulement leurs empreintes, dans `build/secours.json`.

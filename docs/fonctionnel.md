@@ -64,6 +64,16 @@ Désactivé au départ, il s'ouvre dans les réglages avec un code choisi par le
 - **Code oublié** : le jeu affiche un numéro. La personne qui a envoyé le jeu répond avec un code de secours, valable une fois.
 - **Ce qui le contourne** : effacer les données du navigateur, une navigation privée ou un autre appareil. Hors connexion, avancer la date aussi. Pour un blocage plus solide, ajouter le contrôle parental du téléphone.
 
+## Dépanner le jeu
+
+Réglages, "En cas de souci", ou directement `depannage.html`, qui s'ouvre même si le jeu est bloqué. Trois étapes, à faire dans l'ordre et sans aide :
+
+1. **Réparer le jeu** : il est retéléchargé en entier. Rien ne se perd.
+2. **Mettre sa progression à l'abri** : créer sa carte de joueur.
+3. **Tout réinitialiser** : la mémoire du jeu est vidée sur l'appareil, après confirmation. La carte rend ensuite la progression.
+
+L'espace parent et le temps de jeu restent en place à chaque étape. "Repartir de zéro", dans les réglages, est autre chose : il efface la progression, en tout ou en partie, et peut s'annuler.
+
 ## Garder sa progression
 
 Elle vit sur l'appareil. Une partie interrompue se reprend pendant trois jours.
