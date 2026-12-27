@@ -1616,10 +1616,12 @@ Kylian Mbappé|Erling Haaland|Ousmane Dembélé|Mohamed Salah|Kevin De Bruyne|Ha
 const RANG=['Icône','Star','Confirmé','Joueur'],rangJ=j=>ICONES.has(j.n)?0:j.t;
 /* l'edition : 1 a revoir, 2 base, 3 argent, 4 or, 5 ultime. Le niveau la fixe, le premier indice ajoute un cran */
 const EDI=['','à revoir','Base','Argent','Or','Ultime'],edi=(niv,un)=>2+Object.keys(NIV).indexOf(niv)+(un?1:0);
-const quoi=(k,v)=>{const j=k.startsWith('j:')&&[...D.joueurs,...D.pion].find(j=>'j:'+j.n===k);return j?RANG[rangJ(j)]+', '+EDI[v]:v===1?'À revoir':EDI[v]},plusHaut=v=>v>=5?'La plus belle édition.':v<3?'Pour l\'Argent : niveau Pro, ou premier indice.':v===3?'Pour l\'Or : niveau Légende, ou premier indice au niveau Pro.':'Pour l\'Ultime : premier indice au niveau Légende.';
+/* l'exception : une pepite qui est deja une star */
+const PRODIGE='Lamine Yamal';
+const quoi=(k,v)=>{if(k==='y:'+PRODIGE)return'Star et pépite, '+EDI[v];const j=k.startsWith('j:')&&[...D.joueurs,...D.pion].find(j=>'j:'+j.n===k);return j?RANG[rangJ(j)]+', '+EDI[v]:v===1?'À revoir':EDI[v]},plusHaut=v=>v>=5?'La plus belle édition.':v<3?'Pour l\'Argent : niveau Pro, ou premier indice.':v===3?'Pour l\'Or : niveau Légende, ou premier indice au niveau Pro.':'Pour l\'Ultime : premier indice au niveau Légende.';
 let CAT=null;
 const catalogue=()=>CAT=CAT||{j:['Joueurs',D.joueurs.filter(j=>j.c.length>1).concat(D.pion).map(j=>({k:'j:'+j.n,n:j.n,t:j.t,g:rangJ(j),i:`${POSTE[j.o]}, ${j.p}`,d:()=>maiClub([...j.c].sort((x,y)=>((y[2]||2027)-y[1])-((x[2]||2027)-x[1]))[0][0]),f:()=>ficheJ(j)}))],
- y:['Jeunes pépites',D.jeunes.map(j=>({k:'y:'+j.n,n:j.n,t:1,i:`${j.r}, ${j.p}`,d:()=>maiClub(j.c[j.c.length-1][0]),f:()=>ficheY(j)}))],
+ y:['Jeunes pépites',D.jeunes.map(j=>({k:'y:'+j.n,n:j.n,t:1,g:j.n===PRODIGE?1:undefined,i:`${j.r}, ${j.p}`,d:()=>maiClub(j.c[j.c.length-1][0]),f:()=>ficheY(j)}))],
  c:['Équipes',[...TOUSC,...D.sel].map(c=>({k:'c:'+c.n,n:c.n,t:c.t,i:c.z?`sélection, ${c.z}`:`club, ${c.p}`,d:()=>c.z?maiEq(c.n):maiClub(c.n),f:()=>ficheC(c)}))],
  m:['Matchs',D.matchs.map(m=>({k:'m:'+m.c+' '+m.s+' '+nomM(m),n:nomM(m),t:m.t,i:`${m.s}, ${m.c}`,d:()=>petit('#0b1026',m.r.join('-'),'#ffde3b'),f:()=>ficheM(m)}))],
  o:['Onze de départ',D.onze.map(o=>({k:'o:'+o.e+' '+o.y+' '+o.s,n:`${o.e} ${o.y}`,t:2,i:`Coupe du monde, ${o.s}`,d:()=>maiEq(o.e),f:()=>`<p>${E(o.e)} - ${E(o.v)} : ${E(o.r)}, ${o.s} de la Coupe du monde ${o.y}.</p>${terrain11(o.j)}`}))],

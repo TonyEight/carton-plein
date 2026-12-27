@@ -66,7 +66,7 @@ Désactivé au départ, il s'ouvre dans les réglages avec un code choisi par le
 
 ## Les vignettes
 
-- **Le rang** dit qui est le joueur : Icône, Star, Confirmé ou Joueur. Il y a 10 à 13 icônes par génération (`ICONES`), chacun étant comparé aux joueurs de son temps.
+- **Le rang** dit qui est le joueur : Icône, Star, Confirmé ou Joueur. Il y a 10 à 13 icônes par génération (`ICONES`), chacun étant comparé aux joueurs de son temps. Lamine Yamal est la seule jeune pépite à avoir un rang : il est aussi Star.
 - **L'édition** dit comment il a été trouvé : Base au niveau Espoir, Argent au niveau Pro, Or au niveau Légende. Le premier indice ajoute un cran, jusqu'à Ultime. Elle peut monter, sans jamais redescendre.
 - **La brillance** combine les deux.
 
