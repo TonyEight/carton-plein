@@ -4,7 +4,7 @@
 
 Le jeu croise des bases ouvertes, clonées dans `sources/`, et des fichiers saisis à la main dans `build/`. `build/construire.py` les assemble dans `build/donnees.json`.
 
-Périmètre : football masculin, de 1970 à décembre 2026.
+Périmètre : football masculin, de 1970 à décembre 2026, plus 14 pionniers. Leurs carrières suivent leur page Wikipédia en anglais ([exemple](https://en.wikipedia.org/wiki/Just_Fontaine)), et leurs Ballons d'Or la [liste de l'UEFA](https://www.uefa.com/ballondor/news/0287-195e642735da-0594342b9554-1000--history-of-the-ball-on-d-or-all-the-winners/).
 
 ## Fichiers saisis
 
@@ -16,7 +16,7 @@ Une carrière est une suite de passages séparés par `;`. Un passage s'écrit `
 
 | Fichier | Champs |
 |---|---|
-| `legendes.txt` | nom, pays, poste (`G`, `D`, `M`, `A`), carrière |
+| `legendes.txt` | nom, pays, poste (`G`, `D`, `M`, `A`), carrière. Pour un pionnier d'avant 1970 : aussi l'année de naissance et un fait marquant |
 | `carrieres.txt` | nom, pays, poste, année de naissance, notoriété, carrière |
 | `transferts.txt` | nom, passages à ajouter à la suite |
 | `jeunes.txt` | nom, pays, poste détaillé, ligne, année de naissance, carrière, fait marquant |

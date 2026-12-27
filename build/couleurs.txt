@@ -137,3 +137,6 @@ Marítimo|#0f7a43|#d8202c
 Moreirense|#0f8a4a|#ffffff
 Famalicão|#1a4fb4|#ffffff
 Estoril|#fbe122|#1a4fb4
+Honvéd|#c8102e|#111111
+Ferencváros|#0f7a43|#ffffff
+Varese|#d3202c|#ffffff

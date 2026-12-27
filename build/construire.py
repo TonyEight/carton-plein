@@ -76,7 +76,7 @@ def fusion(sp):
         else: out.append([c,s,e,p])
     return out
 for l in open(B+'legendes.txt',encoding='utf8'):
-    if l[0]=='#' or not l.strip(): continue
+    if l[0]=='#' or not l.strip() or l.count('|')==5: continue
     a,b,c,d=l.strip().split('|'); sp=[]
     for x in d.split(';'):
         m=re.match(r'(.+) (\d{4})(?:(-)(\d{4})?)?( p)?$',x); s=int(m[2])
@@ -345,6 +345,7 @@ for y in ED:
 print('editions',plus['ed'])
 plus['jeunes']=[dict(n=a[0],p=a[1],r=a[2],o=a[3],a=int(a[4]),c=[[c[0],c[1],0 if c[2]==9999 else c[2]]+([1] if c[3] else []) for c in fusion(passages(a[5]))],f=a[6]) for a in lignes('jeunes.txt')]
 assert len({j['n'] for j in plus['jeunes']})==len(plus['jeunes']); print('jeunes',len(plus['jeunes']))
+plus['pion']=[dict(n=a[0],p=a[1],o=a[2],a=int(a[4]),c=[[c[0],c[1],c[2]]+([1] if c[3] else []) for c in fusion(passages(a[3]))],f=a[5]) for a in lignes('legendes.txt') if len(a)==6]; assert not {j['n'] for j in plus['pion']}&{j['n'] for j in joueurs}
 NOMS={j['n'] for j in joueurs}|{j['n'] for j in plus['jeunes']}
 a=open(B+'qr.txt').read().strip().split('|'); plus['qr']=[int(a[0]),a[1]]
 plus['ico']=lignes('iconiques.txt'); assert all(len(a)==4 and a[0] in NOMS for a in plus['ico']),[a[0] for a in plus['ico'] if len(a)!=4 or a[0] not in NOMS]

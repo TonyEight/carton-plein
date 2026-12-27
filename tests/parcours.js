@@ -32,19 +32,22 @@ async function progression(dit) {
 /* la carte de joueur : dessin, relecture apres recompression, reduction ou capture d'ecran, puis reprise sur un autre appareil */
 async function carte(dit) {
   const { nav, onglet, erreurs } = await ouvre(), dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'carte-'));
-  const a = await onglet({ prenom: 'Zoé', club: 'Lens', niv: 'pro', xp: 5200, tab: 9, anim: false, grand: true });
+  const a = await onglet({ prenom: 'Zoé', club: 'Lens', niv: 'pro', ep: 'p', xp: 5200, tab: 9, anim: false, grand: true });
   dit(await a.evaluate(() => Object.values(T.listeC(T.clesAlbum())).concat([T.D.clubs.map(c => c.n)]).every(l => new Set(l.map(T.cleH)).size === l.length)), 'deux elements ont la meme empreinte');
   for (const [part, reduite] of [[0.2, 0.5], [1, 0.68]]) {
     const r = await a.evaluate(async ([part, reduite]) => {
       const cles = T.clesAlbum(), L = T.listeC(cles), M = T.M, tri = o => JSON.stringify(Object.entries(o).sort((x, y) => x[0] < y[0] ? -1 : 1)), pris = l => l.filter((_, i) => i % 100 < part * 100), jour = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
-      pris(L.album).forEach((k, i) => M.album[k] = 1 + i % 3); pris(L.eco).forEach((k, i) => M.eco[k] = [i % 6, jour(-1 - i % 35)]); pris(L.suc).forEach(k => M.suc[k] = 1); pris(L.tro).forEach((k, i) => M.tro[k] = 1 + i); pris(L.rec).forEach((k, i) => M.rec[k] = i * 37); pris(L.stat).forEach((k, i) => M.stat[k] = [i, 40 + i]);
+      pris(L.album).forEach((k, i) => M.album[k] = 1 + i % 5); pris(L.eco).forEach((k, i) => M.eco[k] = [i % 6, jour(-1 - i % 35)]); pris(L.suc).forEach(k => M.suc[k] = 1); pris(L.tro).forEach((k, i) => M.tro[k] = 1 + i); pris(L.rec).forEach((k, i) => M.rec[k] = i * 37); pris(L.stat).forEach((k, i) => M.stat[k] = [i, 40 + i]);
       for (let i = 1; i < 110 * part; i++) { M.hist[jour(i)] = [i * 9, i % 20, 20]; M.jour[jour(i) + '-pro'] = i * 5; }
       const c = await T.creeCarte(); if (!c) return ['carte non creee']; window.U = c.url; const im = new Image(); im.src = c.url; await im.decode(); const pb = [];
-      const essai = async (nom, W, H, x, y, l, q) => { const k = document.createElement('canvas'); k.width = W; k.height = H; const g = k.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(im, x, y, l, l * im.height / im.width); const d = await T.litImage(await new Promise(o => k.toBlob(o, 'image/jpeg', q)), cles); if (!d) return pb.push(nom + ' : illisible'); for (const z of T.PROG) if (typeof M[z] === 'object' ? tri(M[z]) !== tri(d[z]) : M[z] !== d[z]) pb.push(nom + ' : ' + z); if (d.prenom !== M.prenom || d.club !== M.club || d.niv !== 'pro' || d.grand !== true) pb.push(nom + ' : profil'); };
+      const essai = async (nom, W, H, x, y, l, q) => { const k = document.createElement('canvas'); k.width = W; k.height = H; const g = k.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(im, x, y, l, l * im.height / im.width); const d = await T.litImage(await new Promise(o => k.toBlob(o, 'image/jpeg', q)), cles); if (!d) return pb.push(nom + ' : illisible'); for (const z of T.PROG) if (typeof M[z] === 'object' ? tri(M[z]) !== tri(d[z]) : M[z] !== d[z]) pb.push(nom + ' : ' + z); if (d.prenom !== M.prenom || d.club !== M.club || d.niv !== 'pro' || d.ep !== 'p' || d.grand !== true) pb.push(nom + ' : profil'); };
       await essai('recompressee', 1200, 1880, 0, 0, 1200, 0.6); await essai('reduite', Math.round(1200 * reduite), Math.round(1880 * reduite), 0, 0, 1200 * reduite, 0.75); await essai('capture d\'ecran', 1080, 2340, 56.5, 180.3, 968, 0.92); return pb;
     }, [part, reduite]);
     dit(!r.length, `carte remplie a ${part * 100} % : ${r.join(', ')}`);
   }
+  // une carte d'avant les editions : memes vignettes, et l'epoque 1970-1989 devient depuis 1970
+  const v2 = await a.evaluate(t => T.deplie(Array.from(atob(t), c => c.charCodeAt(0)), T.clesAlbum()), 'IJ+BFpvw6kAAAZepgYAAyTlvBKMudRdgAAARcKQAFLvAEAAAAAAAAJ+AAA==');
+  dit(v2.ep === 'tout' && v2.xp === 900 && v2.album['j:Pelé'] === 3 && v2.album['j:Zico'] === 2 && v2.album['c:Nice'] === 1 && v2.tro['cm-pro'] === 2, 'une ancienne carte se relit sans perte');
   const f = path.join(dossier, 'carte.png'), g = path.join(dossier, 'autre.png'); fs.writeFileSync(f, Buffer.from((await a.evaluate(() => U)).split(',')[1], 'base64')); fs.copyFileSync(path.join(racine, 'icone.png'), g);
   await a.evaluate(() => T.reglages('prog')); await pause(a); await a.click('#sauve'); await a.waitForSelector('#garder'); dit(await a.evaluate(() => !!T.M.copie), 'la date de la carte est retenue');
   const [t] = await Promise.all([a.waitForEvent('download'), a.click('#garder')]); dit(/^Carton plein, ma carte du \d\d-\d\d-\d{4}\.png$/.test(t.suggestedFilename()), 'nom de l\'image : ' + t.suggestedFilename());

@@ -64,6 +64,14 @@ Désactivé au départ, il s'ouvre dans les réglages avec un code choisi par le
 - **Code oublié** : le jeu affiche un numéro. La personne qui a envoyé le jeu répond avec un code de secours, valable une fois.
 - **Ce qui le contourne** : effacer les données du navigateur, une navigation privée ou un autre appareil. Hors connexion, avancer la date aussi. Pour un blocage plus solide, ajouter le contrôle parental du téléphone.
 
+## Les vignettes
+
+- **Le rang** dit qui est le joueur : Icône, Star, Confirmé ou Joueur. Il y a 10 à 13 icônes par génération (`ICONES`), chacun étant comparé aux joueurs de son temps.
+- **L'édition** dit comment il a été trouvé : Base au niveau Espoir, Argent au niveau Pro, Or au niveau Légende. Le premier indice ajoute un cran, jusqu'à Ultime. Elle peut monter, sans jamais redescendre.
+- **La brillance** combine les deux.
+
+Une époque garde toujours les plus récentes. Après une partie réussie à 75 %, le jeu propose de remonter d'un cran.
+
 ## Dépanner le jeu
 
 Réglages, "En cas de souci", ou directement `depannage.html`, qui s'ouvre même si le jeu est bloqué. Trois étapes, à faire dans l'ordre et sans aide :

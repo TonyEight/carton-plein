@@ -17,7 +17,7 @@ const ECRANS = {
   compteur: 'T.passe(1);localStorage.setItem("carton-plein-parent",JSON.stringify({h:"x",sel:"x",lim:45,we:false,u:{d:T.isoJ(),s:2200,m:0}}));T.lance("carriere")', codeParent: 'T.parent()', panneauParent: 'T.panneauP("Enregistré.")', codeOublie: 'document.querySelector("#verrou [data-p=sort]").click();T.parent();document.querySelector("#verrou [data-p=oubli]").click()',
   tempsFini: 'T.passe(3000);document.querySelector("#verrou [data-p=entre]").click();document.querySelector("#verrou [data-p=sort]").click()', activation: 'localStorage.removeItem("carton-plein-parent");T.parent()'
 };
-const M = { prenom: 'Test', anim: false, vit: 'sans', xp: 2600, tro: { 'cm-espoir': 1 }, suc: { but: 1 }, album: { 'j:Pelé': 3, 'j:Zinédine Zidane': 1 }, stat: { carriere: [5, 9], onze: [1, 6] }, hist: { '2026-12-22': [100, 3, 5] } };
+const M = { prenom: 'Test', anim: false, vit: 'sans', xp: 2600, tro: { 'cm-espoir': 1 }, suc: { but: 1 }, album: { 'j:Pelé': 3, 'j:Zinédine Zidane': 1, 'j:Lionel Messi': 2, 'j:Zico': 4, 'j:Kylian Mbappé': 5, 'j:Jens Lehmann': 4, 'j:Achraf Hakimi': 5, 'j:Joelinton': 2 }, stat: { carriere: [5, 9], onze: [1, 6] }, hist: { '2026-12-22': [100, 3, 5] } };
 (async () => {
   const L = [[320, true], [360, true], [412, true], [1280, false]], pb = [], a11y = new Set();
   await Promise.all(L.map(async ([largeur, mobile], i) => {
